@@ -1,0 +1,10 @@
+.auth-modal-mask{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999}
+.auth-modal-content{width:85%;max-width:350px;background:#fff;border-radius:12px;padding:24px;box-sizing:border-box}
+.auth-modal-title{font-size:18px;font-weight:600;color:#333;text-align:center;margin-bottom:16px}
+.auth-modal-desc{font-size:14px;color:#666;line-height:1.5;text-align:center;margin-bottom:24px}
+.auth-modal-buttons{display:flex;gap:12px}
+.auth-modal-btn{flex:1;height:44px;border-radius:8px;border:none;font-size:16px;cursor:pointer;transition:background-color .2s}
+.auth-modal-btn-cancel{background:#f5f5f5;color:#666}
+.auth-modal-btn-cancel:hover{background:#e8e8e8}
+.auth-modal-btn-confirm{background:#07c160;color:#fff}
+.auth-modal-btn-confirm:hover{background:#06b058}

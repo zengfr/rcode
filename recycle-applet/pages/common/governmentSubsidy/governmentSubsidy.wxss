@@ -1,0 +1,49 @@
+.subsidy-container {
+  width: 100%;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.subsidy-banner {
+  width: 100%;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+}
+
+.subsidy-content {
+  width: 100%;
+  padding: 20rpx 15rpx;
+  box-sizing: border-box;
+}
+
+.subsidy-title {
+  font-size: 18px;
+  color: #333333;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #E0E0E0;
+}
+
+.subsidy-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 16px;
+  color: #2E7D32;
+  font-weight: 500;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.section-content {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.8;
+  white-space: pre-line;
+}

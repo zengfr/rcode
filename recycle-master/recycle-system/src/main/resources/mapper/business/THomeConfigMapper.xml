@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.THomeConfigMapper">
+    
+    <resultMap type="THomeConfig" id="THomeConfigResult">
+        <result property="id"    column="id"    />
+        <result property="configName"    column="config_name"    />
+        <result property="configType"    column="config_type"    />
+        <result property="imgPath"    column="img_path"    />
+        <result property="target"    column="target"    />
+        <result property="pageUrl"    column="page_url"    />
+        <result property="content"    column="content"    />
+        <result property="sort"    column="sort"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectTHomeConfigVo">
+        select id, config_name, config_type, img_path, target, page_url, content, sort, status, create_by, create_time, update_by, update_time, remark from t_home_config
+    </sql>
+
+    <select id="selectTHomeConfigList" parameterType="THomeConfig" resultMap="THomeConfigResult">
+        <include refid="selectTHomeConfigVo"/>
+        <where>  
+            <if test="configName != null  and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+            <if test="configType != null  and configType != ''"> and config_type = #{configType}</if>
+            <if test="imgPath != null  and imgPath != ''"> and img_path = #{imgPath}</if>
+            <if test="target != null  and target != ''"> and target = #{target}</if>
+            <if test="pageUrl != null  and pageUrl != ''"> and page_url = #{pageUrl}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="sort != null "> and sort = #{sort}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+         order by sort,id asc
+    </select>
+    
+    <select id="selectTHomeConfigById" parameterType="Long" resultMap="THomeConfigResult">
+        <include refid="selectTHomeConfigVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTHomeConfig" parameterType="THomeConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into t_home_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="configName != null">config_name,</if>
+            <if test="configType != null">config_type,</if>
+            <if test="imgPath != null and imgPath != ''">img_path,</if>
+            <if test="target != null">target,</if>
+            <if test="pageUrl != null">page_url,</if>
+            <if test="content != null">content,</if>
+            <if test="sort != null">sort,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="configName != null">#{configName},</if>
+            <if test="configType != null">#{configType},</if>
+            <if test="imgPath != null and imgPath != ''">#{imgPath},</if>
+            <if test="target != null">#{target},</if>
+            <if test="pageUrl != null">#{pageUrl},</if>
+            <if test="content != null">#{content},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTHomeConfig" parameterType="THomeConfig">
+        update t_home_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configName != null">config_name = #{configName},</if>
+            <if test="configType != null">config_type = #{configType},</if>
+            <if test="imgPath != null and imgPath != ''">img_path = #{imgPath},</if>
+            <if test="target != null">target = #{target},</if>
+            <if test="pageUrl != null">page_url = #{pageUrl},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTHomeConfigById" parameterType="Long">
+        delete from t_home_config where id = #{id}
+    </delete>
+
+    <delete id="deleteTHomeConfigByIds" parameterType="String">
+        delete from t_home_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

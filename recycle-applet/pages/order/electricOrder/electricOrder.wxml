@@ -1,0 +1,61 @@
+<view class="order-container">
+  <!-- 订单状态筛选 -->
+  <view class="order-filter">
+    <block wx:for="{{statusList}}" wx:key="type">
+      <view class="filter-item {{activeStatus === item.type ? 'active' : ''}}" bindtap="changeStatus" data-type="{{item.type}}">
+        <text>{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <block wx:for="{{filterOrderList}}" wx:key="orderNo">
+      <view class="order-item">
+        <!-- 订单头部 -->
+        <view class="order-header">
+          <text class="order-no">订单编号：{{item.orderNo}}</text>
+          <text class="order-status" style="{{getStatusColor(item.status)}}">{{getStatusName(item.status)}}</text>
+        </view>
+
+        <!-- 订单信息 -->
+        <view class="order-info">
+          <view class="info-row">
+            <text class="label">车架号：</text>
+            <text class="value">{{item.frameNo}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">门店名称：</text>
+            <text class="value">{{item.storeName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">车辆类型：</text>
+            <text class="value">{{item.carType}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">电池类型/数量：</text>
+            <text class="value">{{item.batteryType}} / {{item.batteryNum}}个</text>
+          </view>
+          <view class="info-row">
+            <text class="label">下单时间：</text>
+            <text class="value">{{item.createTime}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="order-operation">
+          <button class="op-btn" bindtap="gotoDetail" data-order="{{item}}">查看详情</button>
+          <button class="op-btn cancel" wx:if="{{item.status === 'pending_quote'}}" bindtap="cancelOrder" data-orderNo="{{item.orderNo}}">
+            取消订单
+          </button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空数据提示 -->
+  <view class="empty-tip" wx:if="{{filterOrderList.length === 0}}">
+    <image src="/images/empty.png"></image>
+    <text>暂无对应状态订单</text>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TAppleConfigMapper">
+    
+    <resultMap type="TAppleConfig" id="TAppleConfigResult">
+        <result property="id"    column="id"    />
+        <result property="configKey"    column="config_key"    />
+        <result property="configValue"    column="config_value"    />
+        <result property="configDesc"    column="config_desc"    />
+        <result property="configType"    column="config_type"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTAppleConfigVo">
+        select id, config_key, config_value, config_desc, config_type, create_time, update_time from t_apple_config
+    </sql>
+
+    <select id="selectTAppleConfigList" parameterType="TAppleConfig" resultMap="TAppleConfigResult">
+        <include refid="selectTAppleConfigVo"/>
+        <where>  
+            <if test="configKey != null and configKey != ''"> and config_key = #{configKey}</if>
+            <if test="configValue != null and configValue != ''"> and config_value = #{configValue}</if>
+            <if test="configDesc != null and configDesc != ''"> and config_desc = #{configDesc}</if>
+            <if test="configType != null and configType != ''"> and config_type = #{configType}</if>
+        </where>
+    </select>
+    
+    <select id="selectTAppleConfigById" parameterType="Long" resultMap="TAppleConfigResult">
+        <include refid="selectTAppleConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTAppleConfig" parameterType="TAppleConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into t_apple_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="configKey != null and configKey != ''">config_key,</if>
+            <if test="configValue != null">config_value,</if>
+            <if test="configDesc != null">config_desc,</if>
+            <if test="configType != null">config_type,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="configKey != null and configKey != ''">#{configKey},</if>
+            <if test="configValue != null">#{configValue},</if>
+            <if test="configDesc != null">#{configDesc},</if>
+            <if test="configType != null">#{configType},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTAppleConfig" parameterType="TAppleConfig">
+        update t_apple_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="configKey != null and configKey != ''">config_key = #{configKey},</if>
+            <if test="configValue != null">config_value = #{configValue},</if>
+            <if test="configDesc != null">config_desc = #{configDesc},</if>
+            <if test="configType != null">config_type = #{configType},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTAppleConfigById" parameterType="Long">
+        delete from t_apple_config where id = #{id}
+    </delete>
+
+    <delete id="deleteTAppleConfigByIds" parameterType="String">
+        delete from t_apple_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

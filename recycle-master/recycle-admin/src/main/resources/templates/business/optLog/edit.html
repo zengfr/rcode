@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改操作日志')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-optLog-edit" th:object="${tOperateLog}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">操作人ID：</label>
+                    <div class="col-sm-8">
+                        <input name="userId" th:field="*{userId}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">操作模块：</label>
+                    <div class="col-sm-8">
+                        <input name="module" th:field="*{module}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">操作动作：</label>
+                    <div class="col-sm-8">
+                        <input name="action" th:field="*{action}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">请求地址：</label>
+                    <div class="col-sm-8">
+                        <input name="requestUrl" th:field="*{requestUrl}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">请求方法：</label>
+                    <div class="col-sm-8">
+                        <input name="requestMethod" th:field="*{requestMethod}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">请求参数：</label>
+                    <div class="col-sm-8">
+                        <textarea name="requestParams" class="form-control">[[*{requestParams}]]</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">IP地址：</label>
+                    <div class="col-sm-8">
+                        <input name="ip" th:field="*{ip}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">用户代理：</label>
+                    <div class="col-sm-8">
+                        <textarea name="userAgent" class="form-control">[[*{userAgent}]]</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">执行时间(毫秒)：</label>
+                    <div class="col-sm-8">
+                        <input name="executeTime" th:field="*{executeTime}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">错误信息：</label>
+                    <div class="col-sm-8">
+                        <textarea name="errorMsg" class="form-control">[[*{errorMsg}]]</textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var prefix = ctx + "business/optLog";
+        $("#form-optLog-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/edit", $('#form-optLog-edit').serialize());
+            }
+        }
+    </script>
+</body>
+</html>

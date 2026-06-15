@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TFinanceFlowMapper">
+    
+    <resultMap type="TFinanceFlow" id="TFinanceFlowResult">
+        <result property="id"    column="id"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="flowType"    column="flow_type"    />
+        <result property="amount"    column="amount"    />
+        <result property="targetType"    column="target_type"    />
+        <result property="targetId"    column="target_id"    />
+        <result property="voucher"    column="voucher"    />
+        <result property="remark"    column="remark"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTFinanceFlowVo">
+        select id, order_id, flow_type, amount, target_type, target_id, voucher, remark, create_time from t_finance_flow
+    </sql>
+
+    <select id="selectTFinanceFlowList" parameterType="TFinanceFlow" resultMap="TFinanceFlowResult">
+        <include refid="selectTFinanceFlowVo"/>
+        <where>  
+            <if test="orderId != null "> and order_id = #{orderId}</if>
+            <if test="flowType != null "> and flow_type = #{flowType}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="targetType != null "> and target_type = #{targetType}</if>
+            <if test="targetId != null "> and target_id = #{targetId}</if>
+            <if test="voucher != null and voucher != ''"> and voucher = #{voucher}</if>
+        </where>
+    </select>
+    
+    <select id="selectTFinanceFlowById" parameterType="Long" resultMap="TFinanceFlowResult">
+        <include refid="selectTFinanceFlowVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTFinanceFlow" parameterType="TFinanceFlow" useGeneratedKeys="true" keyProperty="id">
+        insert into t_finance_flow
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">order_id,</if>
+            <if test="flowType != null">flow_type,</if>
+            <if test="amount != null">amount,</if>
+            <if test="targetType != null">target_type,</if>
+            <if test="targetId != null">target_id,</if>
+            <if test="voucher != null">voucher,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderId != null">#{orderId},</if>
+            <if test="flowType != null">#{flowType},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="targetType != null">#{targetType},</if>
+            <if test="targetId != null">#{targetId},</if>
+            <if test="voucher != null">#{voucher},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTFinanceFlow" parameterType="TFinanceFlow">
+        update t_finance_flow
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="flowType != null">flow_type = #{flowType},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="targetType != null">target_type = #{targetType},</if>
+            <if test="targetId != null">target_id = #{targetId},</if>
+            <if test="voucher != null">voucher = #{voucher},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTFinanceFlowById" parameterType="Long">
+        delete from t_finance_flow where id = #{id}
+    </delete>
+
+    <delete id="deleteTFinanceFlowByIds" parameterType="String">
+        delete from t_finance_flow where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

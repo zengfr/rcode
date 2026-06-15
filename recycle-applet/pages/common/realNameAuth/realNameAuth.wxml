@@ -1,0 +1,40 @@
+<view class="form-container">
+  <form bindsubmit="submitRealName">
+    <!-- 真实姓名 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">真实姓名</text>
+      <input class="input" placeholder="请输入身份证上的真实姓名" name="realName" required></input>
+    </view>
+
+    <!-- 身份证号 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">身份证号码</text>
+      <input class="input" placeholder="请输入18位身份证号码" name="idCardNo" required></input>
+    </view>
+
+    <!-- 身份证正面 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">身份证正面</text>
+      <button class="upload-btn big" bindtap="uploadImg" data-type="front">
+        <image src="{{idCardImgs.front || '/images/upload.png'}}" class="upload-img big"></image>
+        <text class="upload-text" wx:if="{{!idCardImgs.front}}">点击上传</text>
+      </button>
+    </view>
+
+    <!-- 身份证反面 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">身份证反面</text>
+      <button class="upload-btn big" bindtap="uploadImg" data-type="back">
+        <image src="{{idCardImgs.back || '/images/upload.png'}}" class="upload-img big"></image>
+        <text class="upload-text" wx:if="{{!idCardImgs.back}}">点击上传</text>
+      </button>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交实名认证</button>
+  </form>
+</view>

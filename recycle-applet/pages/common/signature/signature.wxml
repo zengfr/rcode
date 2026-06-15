@@ -1,0 +1,10 @@
+<view class="signature-container">
+  <!-- 签名画布 -->
+  <canvas type="2d" id="signatureCanvas" class="signature-canvas" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd"></canvas>
+
+  <!-- 操作按钮 -->
+  <view class="signature-operation">
+    <button class="op-btn reset" bindtap="resetSignature">清空签名</button>
+    <button class="op-btn confirm" bindtap="confirmSignature">确认签名</button>
+  </view>
+</view>

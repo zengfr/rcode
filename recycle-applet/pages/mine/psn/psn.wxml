@@ -1,0 +1,23 @@
+<!--pages/mine/psn/psn.wxml-->
+<view class="userinfo-avatar">
+  <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+    <image class="head-img" src="{{avatarUrl}}" wx:if="{{avatarUrl}}"></image>
+    <image class="head-img" src="../../img/logo.jpg" wx:else></image>
+  </button> 
+</view>
+<view class="info-view">
+  <view class="info-left">昵称:</view>
+  <view class="info-center">
+    <input type="nickname" class="nick-name" value="{{nickName}}" bindinput="bindNickName"/>
+  </view>
+</view>
+<view class="info-view">
+  <view class="info-left">手机号:</view>
+  <view class="info-center">
+    <input type="number" class="nick-name" value="{{phoneNum}}" bindinput="bindPhoneNum"/>
+  </view>
+  <view class="info-right">
+    <button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">点击获取</button>
+  </view>
+</view>
+<button class="info-btn" bindtap="submitBtn">提交</button>

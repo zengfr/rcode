@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>微信地图选点（弹窗修复版）</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{padding:20px;font-size:16px}
+
+        .btn{
+            padding:14px 26px;
+            background:#07C160;
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        #result{
+            margin-top:20px;
+            line-height:2;
+            white-space:pre-line;
+        }
+
+        /* 遮罩 */
+        .mask{
+            position:fixed;
+            top:0;left:0;right:0;bottom:0;
+            background:rgba(0,0,0,0.7);
+            z-index:9999;
+            display:none;
+        }
+
+        /* 弹窗 */
+        .popup{
+            position:fixed;
+            left:0;bottom:0;
+            width:100%;height:90vh;
+            background:#fff;
+            border-radius:12px 12px 0 0;
+            z-index:10000;
+            transform:translateY(100%);
+            transition:transform 0.3s ease;
+        }
+        .popup.show{
+            transform:translateY(0);
+        }
+
+        .header{
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-bottom:1px solid #eee;
+        }
+        .header h3{font-size:18px}
+        .close{
+            font-size:22px;
+            border:none;
+            background:none;
+            padding:5px;
+        }
+
+        #mapFrame{
+            width:100%;
+            height:calc(100% - 55px);
+            border:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<button class="btn" onclick="openMap()">选择位置</button>
+<div id="result"></div>
+
+<!-- 地图弹窗 -->
+<div class="mask" id="mask">
+    <div class="popup" id="popup">
+        <div class="header">
+            <h3>选择地址</h3>
+            <button class="close" onclick="closeMap()">关闭</button>
+        </div>
+        <iframe id="mapFrame"></iframe>
+    </div>
+</div>
+
+<script>
+    // ======================
+    // 填写你的腾讯地图 WebService Key
+    // ======================
+    const MAP_KEY = "3GPBZ-NW2WB-7HSUK-JUPPU-7YWY3-3EBOQ";
+
+    let currentResult = null;
+
+    // 打开地图弹窗
+    function openMap() {
+        const backUrl = encodeURIComponent(location.href.split('#')[0]);
+        const mapUrl = `https://apis.map.qq.com/tools/locpicker?search=1&type=1&backurl=${backUrl}&key=${MAP_KEY}&referer=myapp`;
+
+        document.getElementById("mapFrame").src = mapUrl;
+        document.getElementById("mask").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("popup").classList.add("show");
+        }, 10);
+    }
+
+    // 关闭弹窗
+    function closeMap() {
+        document.getElementById("popup").classList.remove("show");
+        setTimeout(() => {
+            document.getElementById("mask").style.display = "none";
+            document.getElementById("mapFrame").src = "";
+        }, 300);
+    }
+
+    // 监听地址选择（微信稳定版）
+    window.addEventListener("message", function(e) {
+        try {
+            const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+            if (data && data.latlng) {
+                currentResult = data;
+                showResult(data);
+                closeMap();
+            }
+
+        } catch (err) {
+            console.log("解析地址失败", err);
+        }
+    }, false);
+
+    // 显示结果
+    function showResult(data) {
+        document.getElementById("result").innerText =
+            `✅ 已选择地址
+名称：${data.poiname}
+地址：${data.poiaddress}
+纬度：${data.latlng.lat}
+经度：${data.latlng.lng}`;
+    }
+</script>
+
+</body>
+</html>

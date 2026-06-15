@@ -1,0 +1,44 @@
+<!--pages/store/store.wxml-->
+<view class="store-container">
+  <!-- 门店搜索 -->
+  <view class="store-search">
+    <input class="search-input" placeholder="搜索门店名称" bindinput="searchStore" value="{{searchKey}}"></input>
+  </view>
+
+  <!-- 门店列表 -->
+  <view class="store-list">
+    <block wx:for="{{filterStoreList}}" wx:key="id">
+      <view class="store-item">
+        <!-- 门店基础信息 -->
+        <view class="store-base">
+          <text class="store-name">{{item.name}}</text>
+          <text class="store-status" style="{{item.status === '营业中' ? 'color:#2E7D32;background:#E8F5E9;' : 'color:#F44336;background:#FFEBEE;'}}">
+            {{item.status}}
+          </text>
+        </view>
+
+        <!-- 门店详情 -->
+        <view class="store-info">
+          <text class="info-item">营业时间：{{item.businessTime}}</text>
+          <text class="info-item">距离：{{item.distance}}km</text>
+        </view>
+
+        <!-- 门店地址 -->
+        <view class="store-address">{{item.address}}</view>
+
+        <!-- 操作按钮 -->
+        <view class="store-operation">
+          <button class="op-btn" bindtap="gotoNavigation" data-store="{{item}}">导航</button>
+          <button class="op-btn" bindtap="makePhoneCall" data-phone="{{item.phone}}">电话</button>
+          <button class="op-btn primary" bindtap="gotoOrder" data-store="{{item}}">立即下单</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空数据提示 -->
+  <view class="empty-tip" wx:if="{{filterStoreList.length === 0}}">
+    <image src="/images/empty.png"></image>
+    <text>暂无门店信息</text>
+  </view>
+</view>

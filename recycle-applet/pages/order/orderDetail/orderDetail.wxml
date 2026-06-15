@@ -1,0 +1,125 @@
+<view class="detail-container">
+  <!-- 订单头部（区分电动车订单和其他订单） -->
+  <view class="order-header" wx:if="{{isElectricOrder}}">
+    <text class="order-no">订单编号：{{order.orderNo}}</text>
+    <text class="order-status" style="{{getStatusColor(order.status)}}">{{getStatusName(order.status)}}</text>
+  </view>
+  <view class="order-header" wx:else>
+    <text class="order-no">订单编号：{{order.orderNo}}</text>
+    <text class="order-status" style="{{getStatusColor(order.status)}}">{{getStatusName(order.status)}}</text>
+  </view>
+
+  <!-- 电动车订单详情 -->
+  <view class="detail-content" wx:if="{{isElectricOrder}}">
+    <view class="detail-section">
+      <text class="section-title">基础信息</text>
+      <view class="info-row">
+        <text class="label">车架号：</text>
+        <text class="value">{{order.frameNo}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">门店名称：</text>
+        <text class="value">{{order.storeName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">车辆类型：</text>
+        <text class="value">{{order.carType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">电池类型：</text>
+        <text class="value">{{order.batteryType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">电池数量：</text>
+        <text class="value">{{order.batteryNum}}个</text>
+      </view>
+      <view class="info-row">
+        <text class="label">下单时间：</text>
+        <text class="value">{{order.createTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.cancelTime}}">
+        <text class="label">取消时间：</text>
+        <text class="value">{{order.cancelTime}}</text>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <text class="section-title">价格信息</text>
+      <view class="info-row">
+        <text class="label">回收预价：</text>
+        <text class="value">{{order.quotePrice || "待门店报价"}}</text>
+      </view>
+    </view>
+
+    <view class="detail-section" wx:if="{{order.imgList}}">
+      <text class="section-title">车辆照片</text>
+      <view class="photo-group">
+        <view class="photo-item" wx:if="{{order.imgList.front}}">
+          <text class="photo-title">正前脸</text>
+          <image src="{{order.imgList.front}}" class="photo-img" mode="widthFix"></image>
+        </view>
+        <view class="photo-item" wx:if="{{order.imgList.side}}">
+          <text class="photo-title">侧前脸</text>
+          <image src="{{order.imgList.side}}" class="photo-img" mode="widthFix"></image>
+        </view>
+        <view class="photo-item" wx:if="{{order.imgList.frame}}">
+          <text class="photo-title">车架号</text>
+          <image src="{{order.imgList.frame}}" class="photo-img" mode="widthFix"></image>
+        </view>
+        <view class="photo-item" wx:if="{{order.imgList.battery}}">
+          <text class="photo-title">电池照</text>
+          <image src="{{order.imgList.battery}}" class="photo-img" mode="widthFix"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他品类订单详情 -->
+  <view class="detail-content" wx:else>
+    <view class="detail-section">
+      <text class="section-title">基础信息</text>
+      <view class="info-row">
+        <text class="label">回收品类：</text>
+        <text class="value">{{order.recycleType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">上门时间：</text>
+        <text class="value">{{order.visitTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">回收员：</text>
+        <text class="value">{{order.recyclerName || "待分配"}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">下单时间：</text>
+        <text class="value">{{order.createTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.cancelTime}}">
+        <text class="label">取消时间：</text>
+        <text class="value">{{order.cancelTime}}</text>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <text class="section-title">价格信息</text>
+      <view class="info-row">
+        <text class="label">回收报价：</text>
+        <text class="value">{{order.quotePrice || "待报价"}}</text>
+      </view>
+    </view>
+
+    <view class="detail-section" wx:if="{{order.photos}}">
+      <text class="section-title">回收照片</text>
+      <view class="photo-group">
+        <view class="photo-item" wx:if="{{order.photos.before}}">
+          <text class="photo-title">回收前</text>
+          <image src="{{order.photos.before}}" class="photo-img" mode="widthFix"></image>
+        </view>
+        <view class="photo-item" wx:if="{{order.photos.after}}">
+          <text class="photo-title">回收后</text>
+          <image src="{{order.photos.after}}" class="photo-img" mode="widthFix"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

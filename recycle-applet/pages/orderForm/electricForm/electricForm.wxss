@@ -1,0 +1,31 @@
+/* 签名样式补充 */
+.signature-box {
+  width: 100%;
+  height: 150rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FAFAFA;
+  position: relative;
+}
+
+.signature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.signature-tip {
+  position: absolute;
+  font-size: 14px;
+  color: #999999;
+}
+
+/* 身份证组样式 */
+.idcard-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 10rpx;
+}

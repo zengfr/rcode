@@ -1,0 +1,80 @@
+<view class="mine-container">
+  <!-- 用户基本信息 -->
+  <view class="user-info">
+    <view class="avatar-box" bindtap="editUserInfo">
+      <image src="{{userInfo.avatar || '/images/avatar.png'}}" class="avatar"></image>
+    </view>
+    <view class="user-base" bindtap="editUserInfo">
+      <text class="nickname">{{userInfo.nickname || "未设置昵称"}}</text>
+      <text class="user-id">手机号：{{userInfo.phone || "未绑定"}}</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="func-list">
+    <!-- 实名认证 -->
+    <view class="func-item" bindtap="gotoRealNameAuth">
+      <image src="/images/func/realname.png" class="func-icon"></image>
+      <text class="func-text">实名认证</text>
+      <text class="func-tag" wx:if="{{isRealName =='未认证'}}">{{isRealName}}</text>
+      <text class="func-tag success" wx:if="{{isRealName =='已认证'}}">{{isRealName}}</text>
+    </view>
+
+    <!-- 收款信息 -->
+    <view class="func-item" bindtap="gotoPaymentInfo">
+      <image src="/images/func/payment.png" class="func-icon"></image>
+      <text class="func-text">收款信息</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 我的发票 -->
+    <view class="func-item" bindtap="gotoInvoiceList">
+      <image src="/images/func/invoice.png" class="func-icon"></image>
+      <text class="func-text">我的发票</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 客服电话 -->
+    <view class="func-item" bindtap="callService">
+      <image src="/images/func/phone.png" class="func-icon"></image>
+      <text class="func-text">客服电话</text>
+      <text class="func-desc">400-123-4567</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 在线客服 -->
+    <view class="func-item" bindtap="openOnlineService">
+      <image src="/images/func/service.png" class="func-icon"></image>
+      <text class="func-text">在线客服</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 关于我们 -->
+    <view class="func-item" bindtap="gotoAboutUs">
+      <image src="/images/func/about.png" class="func-icon"></image>
+      <text class="func-text">关于我们</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 隐私协议 -->
+    <view class="func-item" bindtap="gotoPrivacy">
+      <image src="/images/func/privacy.png" class="func-icon"></image>
+      <text class="func-text">隐私协议</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 门店申请 -->
+    <view class="func-item" bindtap="gotoStoreApply">
+      <image src="/images/func/store_apply.png" class="func-icon"></image>
+      <text class="func-text">门店申请</text>
+      <view class="arrow"></view>
+    </view>
+
+    <!-- 回收员申请 -->
+    <view class="func-item" bindtap="gotoRecyclerApply">
+      <image src="/images/func/recycler.png" class="func-icon"></image>
+      <text class="func-text">回收员申请</text>
+      <view class="arrow"></view>
+    </view>
+  </view>
+</view>

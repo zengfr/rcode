@@ -1,0 +1,122 @@
+<view class="form-container">
+  <form bindsubmit="submitOrder">
+    <!-- 门店选择（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店选择</text>
+      <view class="input-box" bindtap="chooseStore">
+        <text class="input-text">{{selectedStore.name || "请选择门店（地图门店列表）"}}</text>
+        <icon type="arrowright" size="14" color="#999"></icon>
+      </view>
+    </view>
+
+    <!-- 车架号（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车架号</text>
+      <input class="input" placeholder="请输入车辆唯一车架号" name="frameNo" required></input>
+    </view>
+
+    <!-- 车辆类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆类型</text>
+      <picker mode="selector" range="{{carTypeList}}" bindchange="carTypeChange" name="carType">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedCarType || "请选择车辆类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 用户姓名/收款信息 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">用户姓名</text>
+      <input class="input" placeholder="请输入收款用户姓名" name="userName" value="{{userInfo.nickName || ''}}" required></input>
+    </view>
+
+    <!-- 电池类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">电池类型</text>
+      <picker mode="selector" range="{{batteryTypeList}}" bindchange="batteryTypeChange" name="batteryType">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedBatteryType || "请选择电池类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 电池数量（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">电池数量</text>
+      <input class="input" type="number" placeholder="请输入电池数量" name="batteryNum" required></input>
+    </view>
+
+    <!-- 车辆照片上传 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆照片上传</text>
+      <view class="upload-list">
+        <view class="upload-item">
+          <text class="upload-title">正前脸</text>
+          <button class="upload-btn" bindtap="uploadImg" data-type="front">
+            <image src="{{imgList.front || '/images/upload.png'}}" class="upload-img"></image>
+          </button>
+        </view>
+        <view class="upload-item">
+          <text class="upload-title">侧前脸</text>
+          <button class="upload-btn" bindtap="uploadImg" data-type="side">
+            <image src="{{imgList.side || '/images/upload.png'}}" class="upload-img"></image>
+          </button>
+        </view>
+        <view class="upload-item">
+          <text class="upload-title">车架号</text>
+          <button class="upload-btn" bindtap="uploadImg" data-type="frame">
+            <image src="{{imgList.frame || '/images/upload.png'}}" class="upload-img"></image>
+          </button>
+        </view>
+        <view class="upload-item">
+          <text class="upload-title">电池照</text>
+          <button class="upload-btn" bindtap="uploadImg" data-type="battery">
+            <image src="{{imgList.battery || '/images/upload.png'}}" class="upload-img"></image>
+          </button>
+        </view>
+        <view class="upload-item">
+          <text class="upload-title">补充材料</text>
+          <button class="upload-btn" bindtap="uploadImg" data-type="supplement">
+            <image src="{{imgList.supplement || '/images/upload.png'}}" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <view class="upload-tip" style="margin-top:10rpx;font-size:12px;color:#999;">
+        身份证正反面（已实名，无需重复上传）
+      </view>
+      <view class="idcard-group" style="display:flex;gap:20rpx;margin-top:10rpx;">
+        <image src="{{idCardImgs.front || '/images/idcard.png'}}" class="upload-img" style="width:140rpx;height:80rpx;"></image>
+        <image src="{{idCardImgs.back || '/images/idcard.png'}}" class="upload-img" style="width:140rpx;height:80rpx;"></image>
+      </view>
+    </view>
+
+    <!-- 电子签名 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">订单协议电子签名</text>
+      <view class="signature-box" bindtap="openSignature">
+        <image src="{{signatureImg || '/images/signature.png'}}" class="signature-img"></image>
+        <text class="signature-tip" wx:if="{{!signatureImg}}">点击进行电子签名</text>
+      </view>
+    </view>
+
+    <!-- 回收预价 -->
+    <view class="form-item">
+      <text class="label">回收预价</text>
+      <text class="price-tip" style="color:#999;font-size:13px;">由门店审核后填写，用户无需输入</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交订单</button>
+  </form>
+</view>

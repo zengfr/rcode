@@ -1,0 +1,65 @@
+.guide-container {
+  width: 100%;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+  padding-bottom: 30rpx;
+  box-sizing: border-box;
+}
+
+.guide-swiper {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.guide-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.guide-img {
+  width: 80%;
+  height: auto;
+  margin-bottom: 20rpx;
+}
+
+.guide-desc {
+  width: 100%;
+  text-align: center;
+}
+
+.guide-title {
+  font-size: 16px;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.guide-text {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.guide-entrance {
+  width: 100%;
+  padding: 0 15rpx;
+  box-sizing: border-box;
+}
+
+.entrance-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 16px;
+  border-radius: 10rpx;
+  background-color: #2E7D32 !important;
+  color: #FFFFFF;
+  border: none;
+}

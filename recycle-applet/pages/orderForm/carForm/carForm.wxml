@@ -1,0 +1,82 @@
+<view class="form-container">
+  <form bindsubmit="submitOrder">
+    <!-- 车辆类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆类型</text>
+      <picker mode="selector" range="{{carTypeList}}" bindchange="carTypeChange" name="carType">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedCarType || "请选择车辆类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 车牌号码（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车牌号码</text>
+      <input class="input" placeholder="如：京A12345" name="carNo" required></input>
+    </view>
+
+    <!-- 车辆品牌型号（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆品牌型号</text>
+      <input class="input" placeholder="如：大众 帕萨特 2018款" name="carModel" required></input>
+    </view>
+
+    <!-- 车辆登记日期（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆登记日期</text>
+      <picker mode="date" bindchange="registerDateChange" name="registerDate">
+        <view class="picker-box">
+          <text class="picker-text">{{registerDate || "请选择登记日期"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 车辆状况（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆状况</text>
+      <picker mode="selector" range="{{carStatusList}}" bindchange="carStatusChange" name="carStatus">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedCarStatus || "请选择车辆状况"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 车辆照片上传（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">车辆照片上传</text>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{carImgs}}" wx:key="index" wx:for-item="img">
+          <button class="upload-btn" bindtap="deleteImg" data-index="{{index}}">
+            <image src="{{img}}" class="upload-img"></image>
+            <view class="delete-mask">×</view>
+          </button>
+        </view>
+        <view class="upload-item" wx:if="{{carImgs.length < 4}}">
+          <button class="upload-btn" bindtap="uploadCarImg">
+            <image src="/images/upload.png" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <text class="form-tip">最多上传4张（正面、侧面、行驶证、车辆识别码）</text>
+    </view>
+
+    <!-- 备注信息（选填） -->
+    <view class="form-item">
+      <text class="label">备注信息</text>
+      <textarea class="textarea" placeholder="请输入车辆报废原因、停放位置等特殊说明" name="remark" maxlength="200"></textarea>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交报废机动车回收订单</button>
+  </form>
+</view>

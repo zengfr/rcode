@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TRecycleOrderMapper">
+    
+    <resultMap type="TRecycleOrder" id="TRecycleOrderResult">
+        <result property="id"    column="id"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="userId"    column="user_id"    />
+        <result property="orderType"    column="order_type"    />
+        <result property="recycleType"    column="recycle_type"    />
+        <result property="recyclerId"    column="recycler_id"    />
+        <result property="status"    column="status"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="shopCommission"    column="shop_commission"    />
+        <result property="recyclerCommission"    column="recycler_commission"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="cancelTime"    column="cancel_time"    />
+        <result property="completeTime"    column="complete_time"    />
+        <result property="cancelReason"    column="cancel_reason"    />
+        <result property="recycleCategory"    column="recycle_category"    />
+        <result property="recycleDesc"    column="recycle_desc"    />
+        <result property="photosBefore"    column="photos_before"    />
+        <result property="photosAfter"    column="photos_after"    />
+        <result property="scheduledTime"    column="scheduled_time"    />
+        <result property="actualTime"    column="actual_time"    />
+        <result property="offerPrice"    column="offer_price"    />
+        <result property="payAmount"    column="pay_amount"    />
+        <result property="payTime"    column="pay_time"    />
+        <result property="payVoucher"    column="pay_voucher"    />
+        <result property="isPaid"    column="is_paid"    />
+        <result property="isRecyclerCommissionPaid"    column="is_recycler_commission_paid"    />
+        <result property="recyclerCommissionTime"    column="recycler_commission_time"    />
+    </resultMap>
+
+    <sql id="selectTRecycleOrderVo">
+        select id, order_no, user_id, order_type, recycle_type, recycler_id, status, total_amount, shop_commission, recycler_commission, create_time, cancel_time, complete_time, cancel_reason, recycle_category, recycle_desc, photos_before, photos_after, scheduled_time, actual_time, offer_price, pay_amount, pay_time, pay_voucher, is_paid, is_recycler_commission_paid, recycler_commission_time from t_recycle_order
+    </sql>
+
+    <select id="selectTRecycleOrderList" parameterType="TRecycleOrder" resultMap="TRecycleOrderResult">
+        <include refid="selectTRecycleOrderVo"/>
+        <where>  
+            <if test="orderNo != null  and orderNo != ''"> and order_no = #{orderNo}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="orderType != null "> and order_type = #{orderType}</if>
+            <if test="recycleType != null  and recycleType != ''"> and recycle_type = #{recycleType}</if>
+            <if test="recyclerId != null "> and recycler_id = #{recyclerId}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="shopCommission != null "> and shop_commission = #{shopCommission}</if>
+            <if test="recyclerCommission != null "> and recycler_commission = #{recyclerCommission}</if>
+            <if test="cancelTime != null "> and cancel_time = #{cancelTime}</if>
+            <if test="completeTime != null "> and complete_time = #{completeTime}</if>
+            <if test="cancelReason != null  and cancelReason != ''"> and cancel_reason = #{cancelReason}</if>
+            <if test="recycleCategory != null  and recycleCategory != ''"> and recycle_category = #{recycleCategory}</if>
+            <if test="recycleDesc != null  and recycleDesc != ''"> and recycle_desc = #{recycleDesc}</if>
+            <if test="photosBefore != null  and photosBefore != ''"> and photos_before = #{photosBefore}</if>
+            <if test="photosAfter != null  and photosAfter != ''"> and photos_after = #{photosAfter}</if>
+            <if test="scheduledTime != null "> and scheduled_time = #{scheduledTime}</if>
+            <if test="actualTime != null "> and actual_time = #{actualTime}</if>
+            <if test="offerPrice != null "> and offer_price = #{offerPrice}</if>
+            <if test="payAmount != null "> and pay_amount = #{payAmount}</if>
+            <if test="payTime != null "> and pay_time = #{payTime}</if>
+            <if test="payVoucher != null  and payVoucher != ''"> and pay_voucher = #{payVoucher}</if>
+            <if test="isPaid != null "> and is_paid = #{isPaid}</if>
+            <if test="isRecyclerCommissionPaid != null "> and is_recycler_commission_paid = #{isRecyclerCommissionPaid}</if>
+            <if test="recyclerCommissionTime != null "> and recycler_commission_time = #{recyclerCommissionTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTRecycleOrderById" parameterType="Long" resultMap="TRecycleOrderResult">
+        <include refid="selectTRecycleOrderVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTRecycleOrder" parameterType="TRecycleOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into t_recycle_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="orderType != null">order_type,</if>
+            <if test="recycleType != null">recycle_type,</if>
+            <if test="recyclerId != null">recycler_id,</if>
+            <if test="status != null">status,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="shopCommission != null">shop_commission,</if>
+            <if test="recyclerCommission != null">recycler_commission,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="cancelTime != null">cancel_time,</if>
+            <if test="completeTime != null">complete_time,</if>
+            <if test="cancelReason != null">cancel_reason,</if>
+            <if test="recycleCategory != null">recycle_category,</if>
+            <if test="recycleDesc != null">recycle_desc,</if>
+            <if test="photosBefore != null">photos_before,</if>
+            <if test="photosAfter != null">photos_after,</if>
+            <if test="scheduledTime != null">scheduled_time,</if>
+            <if test="actualTime != null">actual_time,</if>
+            <if test="offerPrice != null">offer_price,</if>
+            <if test="payAmount != null">pay_amount,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="payVoucher != null">pay_voucher,</if>
+            <if test="isPaid != null">is_paid,</if>
+            <if test="isRecyclerCommissionPaid != null">is_recycler_commission_paid,</if>
+            <if test="recyclerCommissionTime != null">recycler_commission_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="orderType != null">#{orderType},</if>
+            <if test="recycleType != null">#{recycleType},</if>
+            <if test="recyclerId != null">#{recyclerId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="shopCommission != null">#{shopCommission},</if>
+            <if test="recyclerCommission != null">#{recyclerCommission},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="cancelTime != null">#{cancelTime},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+            <if test="cancelReason != null">#{cancelReason},</if>
+            <if test="recycleCategory != null">#{recycleCategory},</if>
+            <if test="recycleDesc != null">#{recycleDesc},</if>
+            <if test="photosBefore != null">#{photosBefore},</if>
+            <if test="photosAfter != null">#{photosAfter},</if>
+            <if test="scheduledTime != null">#{scheduledTime},</if>
+            <if test="actualTime != null">#{actualTime},</if>
+            <if test="offerPrice != null">#{offerPrice},</if>
+            <if test="payAmount != null">#{payAmount},</if>
+            <if test="payTime != null">#{payTime},</if>
+            <if test="payVoucher != null">#{payVoucher},</if>
+            <if test="isPaid != null">#{isPaid},</if>
+            <if test="isRecyclerCommissionPaid != null">#{isRecyclerCommissionPaid},</if>
+            <if test="recyclerCommissionTime != null">#{recyclerCommissionTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTRecycleOrder" parameterType="TRecycleOrder">
+        update t_recycle_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="orderType != null">order_type = #{orderType},</if>
+            <if test="recycleType != null">recycle_type = #{recycleType},</if>
+            <if test="recyclerId != null">recycler_id = #{recyclerId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="shopCommission != null">shop_commission = #{shopCommission},</if>
+            <if test="recyclerCommission != null">recycler_commission = #{recyclerCommission},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="cancelTime != null">cancel_time = #{cancelTime},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="cancelReason != null">cancel_reason = #{cancelReason},</if>
+            <if test="recycleCategory != null">recycle_category = #{recycleCategory},</if>
+            <if test="recycleDesc != null">recycle_desc = #{recycleDesc},</if>
+            <if test="photosBefore != null">photos_before = #{photosBefore},</if>
+            <if test="photosAfter != null">photos_after = #{photosAfter},</if>
+            <if test="scheduledTime != null">scheduled_time = #{scheduledTime},</if>
+            <if test="actualTime != null">actual_time = #{actualTime},</if>
+            <if test="offerPrice != null">offer_price = #{offerPrice},</if>
+            <if test="payAmount != null">pay_amount = #{payAmount},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="payVoucher != null">pay_voucher = #{payVoucher},</if>
+            <if test="isPaid != null">is_paid = #{isPaid},</if>
+            <if test="isRecyclerCommissionPaid != null">is_recycler_commission_paid = #{isRecyclerCommissionPaid},</if>
+            <if test="recyclerCommissionTime != null">recycler_commission_time = #{recyclerCommissionTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTRecycleOrderById" parameterType="Long">
+        delete from t_recycle_order where id = #{id}
+    </delete>
+
+    <delete id="deleteTRecycleOrderByIds" parameterType="String">
+        delete from t_recycle_order where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

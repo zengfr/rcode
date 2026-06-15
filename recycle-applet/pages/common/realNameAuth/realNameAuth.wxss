@@ -1,0 +1,24 @@
+/* 身份证上传样式补充 */
+.upload-btn.big {
+  width: 100%;
+  height: 200rpx;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #FAFAFA;
+  border: 1rpx dashed #E0E0E0;
+  border-radius: 8rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.upload-img.big {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 10rpx;
+}
+
+.upload-text {
+  font-size: 14px;
+  color: #999999;
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html  lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="renderer" content="webkit">
+	<link th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+	<script th:src="@{/js/jquery.min.js}"></script>
+	<script th:src="@{/ajax/libs/report/echarts/echarts-all.min.js?v=4.2.1}"></script>
+	<style>
+		*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei","PingFang SC",sans-serif}
+		body{background:linear-gradient(135deg,#f5f7fa 0,#e4eaf5 100%);min-height:100vh;padding:20px}
+		.container{margin:0 auto}
+		h1{text-align:center;color:#2d3748;margin-bottom:30px;font-size:26px;font-weight:600;position:relative;padding-bottom:12px}
+		h1::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70px;height:3px;background:linear-gradient(90deg,#4299e1,#9f7aea);border-radius:3px}
+		.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:30px}
+		.card{background:#fff;border-radius:10px;padding:15px 12px;box-shadow:0 3px 15px rgba(0,0,0,.06);border:1px solid #f0f4f9;transition:all .3s ease;position:relative;overflow:hidden}
+		.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,#4299e1,#9f7aea)}
+		.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+		.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+		.card-header h3{color:#4a5568;font-size:12px;font-weight:500;margin:0;line-height:1.2}
+		.card-header .icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(66,153,225,.1);color:#4299e1;font-size:14px}
+		.card .value{font-size:20px;font-weight:700;color:#2d3748;margin-bottom:4px;letter-spacing:.3px;line-height:1.1}
+		.card .unit{font-size:10px;color:#718096}
+		.chart-section{background:#fff;border-radius:12px;padding:25px 20px;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid #f0f4f9;margin-bottom:30px}
+		.chart-section h2{color:#2d3748;font-size:18px;font-weight:600;margin-bottom:20px;border-bottom:2px solid #f0f4f9;padding-bottom:10px;display:flex;align-items:center}
+		.chart-section h2 i{color:#4299e1;margin-right:8px;font-size:16px}
+		.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+		.chart-item{height:300px;border-radius:8px;background:#fafbfc;padding:8px}
+		.data-tables{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+		.table-section{background:#fff;border-radius:12px;padding:25px 20px;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid #f0f4f9}
+		.table-section h2{color:#2d3748;font-size:18px;font-weight:600;margin-bottom:20px;border-bottom:2px solid #f0f4f9;padding-bottom:10px;display:flex;align-items:center}
+		.table-section h2 i{color:#9f7aea;margin-right:8px;font-size:16px}
+		table{width:100%;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden}
+		th{padding:12px 15px;text-align:left;background:linear-gradient(180deg,#f8f9fc 0,#f0f4f9 100%);color:#4a5568;font-weight:600;font-size:13px;border-bottom:2px solid #e2e8f0}
+		td{padding:12px 15px;text-align:left;color:#2d3748;font-size:13px;border-bottom:1px solid #f0f4f9;transition:background .2s ease}
+		tr:last-child td{border-bottom:none}
+		tr:hover td{background:#f8f9fc}
+		td .num{font-weight:700;color:#4299e1;font-size:14px}
+		.card:first-child .icon{background:rgba(66,153,225,.1);color:#4299e1}
+		.card:nth-child(2) .icon{background:rgba(16,185,129,.1);color:#10b981}
+		.card:nth-child(3) .icon{background:rgba(159,122,234,.1);color:#9f7aea}
+		.card:nth-child(4) .icon{background:rgba(249,115,22,.1);color:#f97316}
+		.card:nth-child(5) .icon{background:rgba(236,72,153,.1);color:#ec4899}
+		@media (max-width:768px){.charts,.data-tables{grid-template-columns:1fr}
+			.summary-cards{grid-template-columns:repeat(2,1fr)}
+			h1{font-size:22px}
+			.chart-item{height:260px}
+		}
+		@media (max-width:480px){.summary-cards{grid-template-columns:1fr}
+			.chart-item{height:240px}
+		}
+	</style>
+</head>
+<body>
+<div class="container">
+	<!-- 缩小后的汇总数据卡片 -->
+	<div class="summary-cards">
+		<div class="card">
+			<div class="card-header">
+				<h3>累计成交数</h3>
+				<div class="icon"><i class="fa fa-shopping-cart"></i></div>
+			</div>
+			<div class="value" id="totalOrders">12,890</div>
+			<div class="unit">笔</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3>累计成交金额</h3>
+				<div class="icon"><i class="fa fa-yen"></i></div>
+			</div>
+			<div class="value" id="totalAmount">¥8,956,780</div>
+			<div class="unit">元</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3>累计用户</h3>
+				<div class="icon"><i class="fa fa-users"></i></div>
+			</div>
+			<div class="value" id="totalUsers">56,789</div>
+			<div class="unit">人</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3>累计商家佣金</h3>
+				<div class="icon"><i class="fa fa-handshake-o"></i></div>
+			</div>
+			<div class="value" id="totalMerchantCommission">¥456,890</div>
+			<div class="unit">元</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3>累计回收佣金</h3>
+				<div class="icon"><i class="fa fa-recycle"></i></div>
+			</div>
+			<div class="value" id="totalRecycleCommission">¥128,760</div>
+			<div class="unit">元</div>
+		</div>
+	</div>
+
+	<!-- 优化后的近7日数据图表 -->
+	<div class="chart-section">
+		<h2><i class="fa fa-chart-line"></i> 近7日数据汇总</h2>
+		<div class="charts">
+			<div class="chart-item" id="orderChart"></div>
+			<div class="chart-item" id="userChart"></div>
+		</div>
+	</div>
+
+	<!-- 订单数据和基础数据 -->
+	<div class="data-tables">
+		<div class="table-section">
+			<h2><i class="fa fa-navicon"></i> 订单数据</h2>
+			<table>
+				<tr>
+					<th>订单状态</th>
+					<th>数量</th>
+				</tr>
+				<tr>
+					<td>待打款数</td>
+					<td><span class="num">156</span></td>
+				</tr>
+				<tr>
+					<td>待回收数</td>
+					<td><span class="num">289</span></td>
+				</tr>
+				<tr>
+					<td>已回收数</td>
+					<td><span class="num">8,976</span></td>
+				</tr>
+				<tr>
+					<td>已成交数</td>
+					<td><span class="num">12,890</span></td>
+				</tr>
+				<tr>
+					<td>已取消数</td>
+					<td><span class="num">1,256</span></td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="table-section">
+			<h2><i class="fa fa-database"></i> 基础数据</h2>
+			<table>
+				<tr>
+					<th>数据类型</th>
+					<th>数量</th>
+				</tr>
+				<tr>
+					<td>注册用户</td>
+					<td><span class="num">89,765</span></td>
+				</tr>
+				<tr>
+					<td>实名用户</td>
+					<td><span class="num">68,987</span></td>
+				</tr>
+				<tr>
+					<td>下单用户</td>
+					<td><span class="num">72,345</span></td>
+				</tr>
+				<tr>
+					<td>成交用户</td>
+					<td><span class="num">56,789</span></td>
+				</tr>
+				<tr>
+					<td>门店数量</td>
+					<td><span class="num">1,289</span></td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+
+<script>
+	// 页面加载完成后初始化
+	$(document).ready(function() {
+		// 1. 模拟近7日日期数据
+		const days = ['7天前', '6天前', '5天前', '4天前', '3天前', '2天前', '1天前'];
+
+		// 2. 模拟近7日成交数据（订单数、金额数）
+		const orderData = {
+			orderCount: [1200, 1500, 1350, 1800, 1600, 1900, 2100],
+			orderAmount: [85000, 98000, 92000, 110000, 105000, 120000, 135000]
+		};
+
+		// 3. 模拟近7日用户增长数据
+		const userGrowthData = [500, 650, 480, 720, 680, 800, 950];
+
+		// 4. 初始化成交数据图表
+		const orderChartDom = document.getElementById('orderChart');
+		const orderChart = echarts.init(orderChartDom);
+		const orderOption = {
+			title: { text: '近7日成交数据', left: 'center', fontSize: 14, fontWeight: 500, color: '#4a5568' },
+			tooltip: {
+				trigger: 'axis',
+				backgroundColor: 'rgba(255,255,255,0.95)',
+				borderColor: '#e2e8f0',
+				borderWidth: 1,
+				textStyle: { color: '#2d3748' },
+				padding: 10,
+				borderRadius: 6
+			},
+			legend: {
+				data: ['订单数', '成交金额(百元)'],
+				bottom: 8,
+				textStyle: { color: '#4a5568', fontSize: 11 }
+			},
+			grid: { left: '5%', right: '5%', bottom: '18%', top: '12%', containLabel: true },
+			xAxis: {
+				type: 'category',
+				boundaryGap: false,
+				data: days,
+				axisLine: { lineStyle: { color: '#e2e8f0' } },
+				axisLabel: { color: '#718096', fontSize: 11 }
+			},
+			yAxis: {
+				type: 'value',
+				axisLine: { show: false },
+				axisTick: { show: false },
+				splitLine: { lineStyle: { color: '#f0f4f9' } },
+				axisLabel: { color: '#718096', fontSize: 11 }
+			},
+			series: [
+				{
+					name: '订单数',
+					type: 'line',
+					data: orderData.orderCount,
+					smooth: true,
+					itemStyle: { color: '#4299e1' },
+					lineStyle: { width: 2.5 },
+					symbol: 'circle',
+					symbolSize: 5,
+					areaStyle: {
+						color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+							{ offset: 0, color: 'rgba(66, 153, 225, 0.3)' },
+							{ offset: 1, color: 'rgba(66, 153, 225, 0.05)' }
+						])
+					}
+				},
+				{
+					name: '成交金额(百元)',
+					type: 'line',
+					data: orderData.orderAmount.map(v => v/100),
+					smooth: true,
+					itemStyle: { color: '#10b981' },
+					lineStyle: { width: 2.5 },
+					symbol: 'circle',
+					symbolSize: 5,
+					areaStyle: {
+						color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+							{ offset: 0, color: 'rgba(16, 185, 129, 0.3)' },
+							{ offset: 1, color: 'rgba(16, 185, 129, 0.05)' }
+						])
+					}
+				}
+			]
+		};
+		orderChart.setOption(orderOption);
+
+		// 5. 优化用户增长图表 - 增加数据标签+调整配色
+		const userChartDom = document.getElementById('userChart');
+		const userChart = echarts.init(userChartDom);
+		const userOption = {
+			title: { text: '近7日用户增长数据', left: 'center', fontSize: 14, fontWeight: 500, color: '#4a5568' },
+			tooltip: {
+				trigger: 'axis',
+				backgroundColor: 'rgba(255,255,255,0.95)',
+				borderColor: '#e2e8f0',
+				borderWidth: 1,
+				textStyle: { color: '#2d3748' },
+				padding: 10,
+				borderRadius: 6
+			},
+			grid: { left: '5%', right: '5%', bottom: '12%', top: '12%', containLabel: true },
+			xAxis: {
+				type: 'category',
+				boundaryGap: true, // 柱状图开启间距
+				data: days,
+				axisLine: { lineStyle: { color: '#e2e8f0' } },
+				axisLabel: { color: '#718096', fontSize: 11 }
+			},
+			yAxis: {
+				type: 'value',
+				axisLine: { show: false },
+				axisTick: { show: false },
+				splitLine: { lineStyle: { color: '#f0f4f9' } },
+				axisLabel: { color: '#718096', fontSize: 11 }
+			},
+			series: [
+				{
+					name: '用户增长数',
+					type: 'bar',
+					data: userGrowthData,
+					itemStyle: {
+						color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+							{ offset: 0, color: '#9f7aea' },
+							{ offset: 1, color: '#7472FE' }
+						])
+					},
+					barWidth: '50%', // 调整柱子宽度
+					borderRadius: [4, 4, 0, 0],
+					// 增加数据标签，直观显示数值
+					label: {
+						show: true,
+						position: 'top',
+						color: '#2d3748',
+						fontSize: 11,
+						fontWeight: 500
+					}
+				}
+			]
+		};
+		userChart.setOption(userOption);
+
+		// 6. 响应窗口大小变化，自适应图表
+		window.addEventListener('resize', function() {
+			orderChart.resize();
+			userChart.resize();
+		});
+	});
+</script>
+</body>
+</html>

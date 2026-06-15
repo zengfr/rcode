@@ -1,0 +1,90 @@
+<view class="form-container">
+  <form bindsubmit="submitStoreApply">
+    <!-- 门店名称 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店名称</text>
+      <input class="input" placeholder="请输入门店全称" name="storeName" required></input>
+    </view>
+
+    <!-- 门店图片 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店图片</text>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{storeImgs}}" wx:key="index" wx:for-item="img">
+          <button class="upload-btn" bindtap="deleteImg" data-index="{{index}}">
+            <image src="{{img}}" class="upload-img"></image>
+            <view class="delete-mask">×</view>
+          </button>
+        </view>
+        <view class="upload-item" wx:if="{{storeImgs.length < 3}}">
+          <button class="upload-btn" bindtap="uploadStoreImg">
+            <image src="/images/upload.png" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <text class="form-tip">最多上传3张门店实景图</text>
+    </view>
+
+    <!-- 门店位置 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店位置</text>
+      <view class="input-box" bindtap="chooseStoreLocation">
+        <text class="input-text">{{storeAddress || "请选择门店具体位置"}}</text>
+        <icon type="arrowright" size="14" color="#999"></icon>
+      </view>
+    </view>
+
+    <!-- 营业执照 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">营业执照</text>
+      <button class="upload-btn big" bindtap="uploadImg" data-type="license">
+        <image src="{{licenseImg || '/images/upload.png'}}" class="upload-img big"></image>
+        <text class="upload-text" wx:if="{{!licenseImg}}">点击上传营业执照照片</text>
+      </button>
+    </view>
+
+    <!-- 门店电话 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店电话</text>
+      <input class="input" type="number" placeholder="请输入门店联系电话" name="storePhone" required></input>
+    </view>
+
+    <!-- 门店联系人 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">门店联系人</text>
+      <input class="input" placeholder="请输入联系人姓名" name="contactName" required></input>
+    </view>
+
+    <!-- 联系人身份证 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">联系人身份证</text>
+      <view class="idcard-upload">
+        <button class="upload-btn big" bindtap="uploadImg" data-type="idFront">
+          <image src="{{contactIdImgs.front || '/images/upload.png'}}" class="upload-img big"></image>
+          <text class="upload-text" wx:if="{{!contactIdImgs.front}}">身份证正面</text>
+        </button>
+        <button class="upload-btn big" bindtap="uploadImg" data-type="idBack" style="margin-top:20rpx;">
+          <image src="{{contactIdImgs.back || '/images/upload.png'}}" class="upload-img big"></image>
+          <text class="upload-text" wx:if="{{!contactIdImgs.back}}">身份证反面</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 所属品牌 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">所属品牌</text>
+      <input class="input" placeholder="如：小牛、雅迪、爱玛" name="brandName" required></input>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交门店申请</button>
+  </form>
+</view>

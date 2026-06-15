@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html  lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <title>授权中...</title>
+    <script th:src="@{/js/jquery.min.js?v=3.6.0}"></script>
+    <script th:src="@{/js/jweixin-1.6.0.js}"></script>
+    <link th:href="@{/h5/js/userAuth.css}" rel="stylesheet"/>
+    <script th:src="@{/h5/js/userAuth.js}"></script>
+    <script>
+        if (!navigator.userAgent.match(/MicroMessenger/i)) {window.location.href = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=uovoo16888"}
+    </script>
+</head>
+<body>
+<script>
+    // 初始化授权模块，自动处理code并获取用户信息
+    UserAuth.init({
+        // 可覆盖默认配置
+        api: {
+            getAuthUrl: '/h5/wxApi/getAuthUrl',
+            getUserInfoByCode: '/h5/wxApi/getUserInfo'
+        },
+        redirectUri: window.location.origin + '/h5/wxApi/callback'
+    });
+    // 自定义用户信息获取成功后的逻辑
+    UserAuth.onUserInfoReady = function(userInfo) {
+        // 授权成功后跳转回原页面（可根据需求调整）
+        const redirectUrl = localStorage.getItem('redirect_before_auth');
+        window.location.href = redirectUrl;
+    };
+</script>
+</body>
+</html>

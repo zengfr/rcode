@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改首页图片')" />
+    <link th:href="@{/css/uploadImg.css}" rel="stylesheet"/>
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-homeImg-edit" th:object="${tHomeImg}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="form-group">
+                <label class="col-sm-3 control-label is-required">名称：</label>
+                <div class="col-sm-8">
+                    <input name="imgName" th:field="*{imgName}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">图片类型：</label>
+                <div class="col-sm-8">
+                    <select name="imgType" class="form-control" th:with="type=${@dict.getType('img_type')}">
+                        <option value="">请选择</option>
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{imgType}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label ">店铺：</label>
+                <div class="col-sm-8">
+                    <select id="shopId" name="shopId" class="form-control" onchange="checkShopId()">
+                        <option value="">请选择店铺</option>
+                        <option th:each="list : ${shopList}" th:text="${list['storeName']}" th:value="${list['id']}" th:field="*{shopId}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">序号：</label>
+                <div class="col-sm-8">
+                    <input name="sort" th:field="*{sort}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">备注：</label>
+                <div class="col-sm-8">
+                    <textarea name="remark" class="form-control">[[*{remark}]]</textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">图片：</label>
+                <div class="col-sm-4">
+                    <div class="new-contentarea tc">
+                        <a href="javascript:void(0)" class="upload-img"><label for="inputImage">上传图片</label> </a>
+                        <input type="file" id="inputImage" multiple="multiple" accept="image/*"/>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <input name="imgPath" id="imgPath" type="hidden" th:field="*{imgPath}">
+                    <img style="width: 160px;height: 100px;" id="imgUrl" th:src="*{imgPath}">
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var homeImg = [[${tHomeImg}]];
+        var prefix = ctx + "club/homeImg";
+        $("#form-homeImg-edit").validate({
+            focusCleanup: true
+        });
+        checkShopId();
+        function submitHandler() {
+            if ($.validate.form()) {
+                var imgPath = $("#imgPath").val();
+                if($.common.isNotEmpty(imgPath)){
+                    $.operate.save(prefix + "/edit", $('#form-homeImg-edit').serialize());
+                }else {
+                    $.modal.alertWarning("请上传图片");
+                }
+            }
+        }
+
+        function checkShopId(){
+            var roomId = homeImg.roomId;
+            $.ajax({
+                cache : true,
+                type : 'post',
+                url : "/business/shopRoom/list",
+                data: {"shopId":$("#shopId").val()},
+                dataType: "json",
+                error : function(request) {
+                    $.modal.msgError("系统错误");
+                },
+                success : function(res) {
+                    let roomList = res.rows;
+                    $("#roomId").empty();
+                    $("#roomId").append("<option value=''>请选择</option>");
+                    for (let i = 0; i < roomList.length; i++) {
+                        if(roomId == roomList[i].id){
+                            $("#roomId").append("<option value='"+roomList[i].id+"' selected='selected'>"+roomList[i].roomName+"</option>");
+                        }else {
+                            $("#roomId").append("<option value='"+roomList[i].id+"'>"+roomList[i].roomName+"</option>");
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * 上传图片
+         */
+        $('#inputImage').on('change', function() {
+            var file = $('#inputImage')[0].files[0];
+            if (/^image\/\w+$/.test(file.type)) {
+                var formData = new FormData();
+                formData.append('file', file);
+                $.ajax({
+                    type: "POST",
+                    url: "/common/upload",
+                    data: formData,
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    dataType: 'json',
+                    success: function(result) {
+                        if (result.code == web_status.SUCCESS) {
+                            $('#imgPath').val(result.url);
+                            $('#imgUrl').attr('src', result.url);
+                        } else {
+                            $.modal.alertError(result.msg);
+                        }
+                    },
+                    error: function(error) {
+                        $.modal.alertWarning("图片上传失败。");
+                    }
+                });
+            } else {
+                $.modal.alertWarning('请选择一个图片文件。');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('门店端-登录')" />
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+        body{background-color:#f5f7f6;min-height:100vh;padding:20px}
+        .login-box{max-width:400px;margin:60px auto;background:#fff;padding:30px 25px;border-radius:12px;box-shadow:0 2px 15px rgba(0,0,0,.08)}
+        .title{text-align:center;margin-bottom:30px;color:#2e7d32}
+        .title h2{font-size:24px;margin-bottom:8px}
+        .title p{color:#666;font-size:14px}
+        .form-item{margin-bottom:20px}
+        .form-item label{display:block;margin-bottom:8px;color:#333;font-size:15px}
+        .form-item input{width:100%;height:48px;padding:0 15px;border:1px solid #e0e0e0;border-radius:8px;font-size:15px;outline:0;transition:border .3s}
+        .form-item input:focus{border-color:#2e7d32}
+        .btn{width:100%;height:50px;border:none;border-radius:8px;font-size:16px;cursor:pointer;transition:background .3s}
+        .login-btn{background-color:#2e7d32;color:#fff;margin-bottom:15px}
+        .login-btn:active{background-color:#1b5e20}
+        .register-btn{background-color:transparent;color:#2e7d32;border:1px solid #2e7d32}
+        .register-btn:active{background-color:#f1f8e9}
+        .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;padding:12px 20px;border-radius:6px;font-size:14px;display:none;z-index:999}
+    </style>
+    <script>
+        // 保存当前页面地址，供授权回调后返回
+        localStorage.setItem('redirect_before_auth', window.location.href);
+        // 初始化授权模块
+        UserAuth.init({
+            api: {
+                getAuthUrl: '/h5/wxApi/getAuthUrl',
+                getUserInfoByCode: '/h5/wxApi/getUserInfo'
+            },
+            redirectUri: window.location.origin+'/h5/wxApi/callback'
+        });
+    </script>
+</head>
+<body>
+    <div class="login-box">
+        <div class="title">
+            <h2>收立宝再生资源回收</h2>
+            <p>门店端</p>
+        </div>
+        <form id="loginForm">
+            <div class="form-item">
+                <label>门店账号</label>
+                <input type="text" id="account" placeholder="请输入门店账号" required>
+            </div>
+            <div class="form-item">
+                <label>登录密码</label>
+                <input type="password" id="password" placeholder="请输入登录密码" required>
+            </div>
+            <button type="submit" class="btn login-btn">立即登录</button>
+            <button type="button" class="btn register-btn" id="goRegister">入驻申请</button>
+        </form>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        $(function(){
+            // 登录提交
+            $("#loginForm").submit(function(e){
+                e.preventDefault();
+                let account = $("#account").val().trim();
+                let pwd = $("#password").val().trim();
+                
+                if(!account || !pwd){
+                    showToast("请输入账号和密码");
+                    return;
+                }
+                // 这里可对接后端登录接口
+                showToast("登录成功！");
+            });
+
+            // 跳转到注册页
+            $("#goRegister").click(function(){
+                window.location.href = "/h5/store/register";
+            });
+
+            // 提示框函数
+            function showToast(msg){
+                $("#toast").text(msg).fadeIn();
+                setTimeout(()=>{
+                    $("#toast").fadeOut();
+                },1500);
+            }
+        });
+    </script>
+</body>
+</html>

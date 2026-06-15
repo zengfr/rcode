@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('门店中心')" />
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+        body{background-color:#f5f7f6;padding-bottom:30px}
+        .header{background-color:#2e7d32;color:#fff;padding:20px 15px;text-align:center;font-size:18px;font-weight:700}
+        .card{background:#fff;border-radius:12px;margin:15px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+        .card-title{font-size:16px;color:#333;margin-bottom:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+        .card-title a{font-size:14px;color:#2e7d32;text-decoration:none;font-weight:400}
+        .shop-info{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+        .shop-avatar{width:70px;height:70px;border-radius:8px;object-fit:cover;background:#eee}
+        .shop-base-text{flex:1}
+        .shop-name{font-size:17px;font-weight:700;color:#222;margin-bottom:4px}
+        .shop-item{font-size:14px;color:#666;margin-bottom:6px;display:flex;align-items:center}
+        .shop-item span{color:#333;min-width:70px;display:inline-block}
+        .data-box{display:flex;gap:10px;margin-top:10px}
+        .data-item{flex:1;background-color:#f1f8e9;border-radius:10px;padding:18px 10px;text-align:center}
+        .data-label{font-size:13px;color:#555;margin-bottom:6px}
+        .data-num{font-size:19px;font-weight:700;color:#2e7d32}
+        .btn{display:block;width:100%;height:48px;line-height:48px;text-align:center;background-color:#2e7d32;color:#fff;border-radius:8px;text-decoration:none;margin-top:10px;font-size:15px}
+        .btn:active{background-color:#1b5e20}
+        .logout-btn{background-color:#fff;color:#f44336;border:1px solid #f44336;margin-top:20px}
+        .logout-btn:active{background-color:#ffebee}
+    </style>
+</head>
+<body>
+    <div class="header">
+        门店中心
+    </div>
+    <!-- 门店基础信息 -->
+    <div class="card">
+        <div class="card-title">
+            门店基础信息
+            <a href="edit-shop.html">编辑资料</a>
+        </div>
+        <div class="shop-info">
+            <img src="https://picsum.photos/200/200" class="shop-avatar" id="shopAvatar">
+            <div class="shop-base-text">
+                <div class="shop-name" id="shopName">小牛再生资源回收店</div>
+                <div class="shop-item"><span>所属品牌：</span>小牛</div>
+            </div>
+        </div>
+        <div class="shop-item"><span>门店地址：</span><span id="shopAddress">杭州市西湖区XX路88号</span></div>
+        <div class="shop-item"><span>营业时间：</span><span id="workTime">08:00 - 20:00</span></div>
+        <div class="shop-item"><span>联系电话：</span><span id="shopPhone">13800138000</span></div>
+    </div>
+    <!-- 业务数据 -->
+    <div class="card">
+        <div class="card-title">业务数据</div>
+        <div class="data-box">
+            <div class="data-item">
+                <div class="data-label">现有金额</div>
+                <div class="data-num" id="currentMoney">3,680.00</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">累计回收款</div>
+                <div class="data-num" id="totalMoney">286,520.00</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">盈利金额</div>
+                <div class="data-num" id="profitMoney">42,790.00</div>
+            </div>
+        </div>
+    </div>
+    <!-- 功能按钮 -->
+    <div class="card">
+        <a href="javascript:;" class="btn">回收车辆录入</a>
+        <a href="javascript:;" class="btn">回收记录查询</a>
+        <a href="login.html" class="btn logout-btn">退出登录</a>
+    </div>
+
+    <script>
+        $(function () {
+            // 这里可以从登录缓存/接口加载门店信息
+            // 示例：模拟赋值
+            $("#shopName").text("小牛再生资源回收店");
+            $("#shopAddress").text("杭州市西湖区XX路88号");
+            $("#workTime").text("08:00 - 20:00");
+            $("#shopPhone").text("13800138000");
+
+            // 金额数据
+            $("#currentMoney").text("3,680.00");
+            $("#totalMoney").text("286,520.00");
+            $("#profitMoney").text("42,790.00");
+        });
+    </script>
+
+</body>
+</html>

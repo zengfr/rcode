@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('首页配置')" />
+    <link href="../static/css/home-config.css" th:href="@{/css/home-config.css}" rel="stylesheet"/>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="info">
+        <div class="mb">
+            <div class="info-tips">
+                点击相应模块进行编辑
+            </div>
+            <div class="top-div">
+                收立宝
+            </div>
+            <div class="show-info">
+                <div class="one-div banner1">
+                    <div class="items" onclick="carouselImg()">
+                        <img th:each="list : ${imgList}" th:src="${list['imgPath']}">
+                    </div>
+                    <div class="controls">
+                        <img class="prev direction" src="../static/img/prev.png" th:src="@{/img/prev.png}">
+                        <img class="next direction" src="../static/img/next.png" th:src="@{/img/next.png}">
+                    </div>
+                    <ul class="points"></ul>
+                </div>
+                <div class="tow-div">
+                    <div class="mr5">
+                        <img th:src="${module1.imgPath}" th:onclick="editConfig([[${module1.id}]])">
+                    </div>
+                    <div class="ml5">
+                        <img th:src="${module2.imgPath}" th:onclick="editConfig([[${module2.id}]])">
+                    </div>
+                </div>
+                <div class="three-div">
+                    <div class="mr5">
+                        <img th:src="${module3.imgPath}" th:onclick="editConfig([[${module3.id}]])">
+                    </div>
+                    <div>
+                        <img th:src="${module4.imgPath}" th:onclick="editConfig([[${module4.id}]])">
+                    </div>
+                    <div class="ml5">
+                        <img th:src="${module5.imgPath}" th:onclick="editConfig([[${module5.id}]])">
+                    </div>
+                    <div class="ml5">
+                        <img th:src="${module6.imgPath}" th:onclick="editConfig([[${module6.id}]])">
+                    </div>
+                </div>
+                <div class="four-div">
+                    <img th:src="${module7.imgPath}" th:onclick="editConfig([[${module7.id}]])">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:include="include :: footer" />
+<script src="../static/recycle/home-config" th:src="@{/recycle/home-config.js}"></script>
+<script th:inline="javascript">
+    $('.banner1').fade({
+        box:$(".one-div"),
+        imgs: $('.banner1').find('.items').find('img'), // 必选
+        prev: $('.banner1').find('.prev'), // 必选，上一页按钮
+        next: $('.banner1').find('.next'), // 必选, 下一页按钮
+        points: $('.banner1').find('.points'), // 可选，小圆点
+        autoplay: true,  // 可选, 默认为true
+        delay: 2000, // 可选，默认为3000
+        current: 0, // 可选， 默认是第0张图片显示
+        duration: 300 // 可选， 默认为300 -- 动画时长
+    });
+
+    function editConfig(id){
+        var url = "/business/homeConfig/edit/" + id;
+        var title = "修改首页配置";
+        $.modal.popupRightBtn(title,url);
+        // $.modal.openTab(title,url);
+    }
+    function carouselImg(){
+        var url = "/business/homeImg";
+        var title = "修改首页轮播图";
+        $.modal.openTab(title,url);
+    }
+    //刷新
+    function refreshPage() {
+        location.reload();
+    }
+</script>
+</body>
+</html>

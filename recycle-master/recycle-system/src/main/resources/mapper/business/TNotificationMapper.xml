@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TNotificationMapper">
+    
+    <resultMap type="TNotification" id="TNotificationResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userType"    column="user_type"    />
+        <result property="title"    column="title"    />
+        <result property="content"    column="content"    />
+        <result property="notificationType"    column="notification_type"    />
+        <result property="relatedId"    column="related_id"    />
+        <result property="isRead"    column="is_read"    />
+        <result property="readTime"    column="read_time"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTNotificationVo">
+        select id, user_id, user_type, title, content, notification_type, related_id, is_read, read_time, create_time from t_notification
+    </sql>
+
+    <select id="selectTNotificationList" parameterType="TNotification" resultMap="TNotificationResult">
+        <include refid="selectTNotificationVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userType != null "> and user_type = #{userType}</if>
+            <if test="title != null and title != ''"> and title = #{title}</if>
+            <if test="content != null and content != ''"> and content = #{content}</if>
+            <if test="notificationType != null "> and notification_type = #{notificationType}</if>
+            <if test="relatedId != null "> and related_id = #{relatedId}</if>
+            <if test="isRead != null "> and is_read = #{isRead}</if>
+            <if test="readTime != null "> and read_time = #{readTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTNotificationById" parameterType="Long" resultMap="TNotificationResult">
+        <include refid="selectTNotificationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTNotification" parameterType="TNotification" useGeneratedKeys="true" keyProperty="id">
+        insert into t_notification
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userType != null">user_type,</if>
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="notificationType != null">notification_type,</if>
+            <if test="relatedId != null">related_id,</if>
+            <if test="isRead != null">is_read,</if>
+            <if test="readTime != null">read_time,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userType != null">#{userType},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="notificationType != null">#{notificationType},</if>
+            <if test="relatedId != null">#{relatedId},</if>
+            <if test="isRead != null">#{isRead},</if>
+            <if test="readTime != null">#{readTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTNotification" parameterType="TNotification">
+        update t_notification
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userType != null">user_type = #{userType},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="notificationType != null">notification_type = #{notificationType},</if>
+            <if test="relatedId != null">related_id = #{relatedId},</if>
+            <if test="isRead != null">is_read = #{isRead},</if>
+            <if test="readTime != null">read_time = #{readTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTNotificationById" parameterType="Long">
+        delete from t_notification where id = #{id}
+    </delete>
+
+    <delete id="deleteTNotificationByIds" parameterType="String">
+        delete from t_notification where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

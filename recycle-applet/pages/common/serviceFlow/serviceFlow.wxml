@@ -1,0 +1,20 @@
+<view class="flow-container">
+  <view class="flow-title">再生资源回收服务流程</view>
+
+  <!-- 流程步骤 -->
+  <view class="flow-steps">
+    <block wx:for="{{flowList}}" wx:key="id">
+      <view class="flow-step {{index !== flowList.length - 1 ? 'has-next' : ''}}">
+        <view class="step-icon">
+          <text class="icon-text">{{index + 1}}</text>
+        </view>
+        <view class="step-content">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-desc">{{item.desc}}</text>
+        </view>
+        <!-- 步骤连线 -->
+        <view class="step-line" wx:if="{{index !== flowList.length - 1}}"></view>
+      </view>
+    </block>
+  </view>
+</view>

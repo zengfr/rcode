@@ -1,0 +1,30 @@
+/* 门店申请样式补充 */
+.form-tip {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 10rpx;
+}
+
+.idcard-upload {
+  width: 100%;
+}
+
+.upload-item {
+  position: relative;
+}
+
+.delete-mask {
+  position: absolute;
+  top: -5rpx;
+  right: -5rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: #F44336;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}

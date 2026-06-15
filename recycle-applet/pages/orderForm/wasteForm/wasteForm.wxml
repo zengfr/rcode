@@ -1,0 +1,68 @@
+<view class="form-container">
+  <form bindsubmit="submitOrder">
+    <!-- 废品类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">废品类型</text>
+      <picker mode="multiSelector" range="{{wasteTypeList}}" bindchange="wasteTypeChange" name="wasteTypes">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedWasteTypes.join("、") || "请选择废品类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 可上门收取时间（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">可上门收取时间</text>
+      <picker mode="date" bindchange="dateChange" name="visitDate">
+        <view class="picker-box">
+          <text class="picker-text">{{visitDate || "请选择日期"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+      <picker mode="time" bindchange="timeChange" name="visitTime" style="margin-top:15rpx;">
+        <view class="picker-box">
+          <text class="picker-text">{{visitTime || "请选择时间段"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 废品数量/重量（选填） -->
+    <view class="form-item">
+      <text class="label">废品数量/重量</text>
+      <input class="input" placeholder="如：50斤、3袋" name="wasteNum"></input>
+    </view>
+
+    <!-- 废品照片上传（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">废品照片上传</text>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{wasteImgs}}" wx:key="index" wx:for-item="img">
+          <button class="upload-btn" bindtap="deleteImg" data-index="{{index}}">
+            <image src="{{img}}" class="upload-img"></image>
+            <view class="delete-mask">×</view>
+          </button>
+        </view>
+        <view class="upload-item" wx:if="{{wasteImgs.length < 3}}">
+          <button class="upload-btn" bindtap="uploadWasteImg">
+            <image src="/images/upload.png" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <text class="form-tip">最多上传3张废品实景图</text>
+    </view>
+
+    <!-- 备注信息（选填） -->
+    <view class="form-item">
+      <text class="label">备注信息</text>
+      <textarea class="textarea" placeholder="请输入特殊说明（如：楼层、有无电梯等）" name="remark" maxlength="200"></textarea>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交废品回收订单</button>
+  </form>
+</view>

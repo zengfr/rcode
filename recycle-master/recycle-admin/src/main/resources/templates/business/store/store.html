@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('门店信息列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li>
+                                <label>门店名称：</label>
+                                <input type="text" name="storeName"/>
+                            </li>
+                            <li>
+                                <label>联系人：</label>
+                                <input type="text" name="contactName"/>
+                            </li>
+                            <li>
+                                <label>联系电话：</label>
+                                <input type="text" name="contactPhone"/>
+                            </li>
+
+                            <li>
+                                <label>是否直营：</label>
+                                <select name="isSelfOperated">
+                                    <option value="">所有</option>
+                                    <option value="否">否</option>
+                                    <option value="是">是</option>
+                                </select>
+                            </li>
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="business:store:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="business:store:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="business:store:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="business:store:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('business:store:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('business:store:remove')}]];
+        var prefix = ctx + "business/store";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "门店信息",
+                columns: [{
+                    checkbox: true
+                },
+                {field: 'id',title: '门店ID',visible: false},
+                {field: 'storeName',title: '门店名称'},
+                {field: 'storeImg',title: '门店图片'},
+                {field: 'brandName',title: '品牌'},
+                {field: 'province',title: '所属地区',
+                    formatter: function (value, row, index) {
+                        return row.province+"-"+row.city+"-"+row.district;
+                    }
+                },
+                {field: 'address',title: '详细地址'},
+                {field: 'latitude',title: '经纬度',
+                    formatter: function (value, row, index) {
+                        var label = "<p>经度:"+row.longitude+"</p>";
+                        label += "<p>纬度:"+row.latitude+"</p>";
+                        return label;
+                    }
+                },
+                {field: 'contactName',title: '联系人'},
+                {field: 'contactPhone',title: '联系电话'},
+                {field: 'businessLicense',title: '营业执照图片',
+                    formatter: function (value, row, index) {
+                        if ($.common.isEmpty(value)) {
+                            return "图片不存在";
+                        }
+                        value = value.replace(/\\/g,"/");
+                        if ($.common.isEmpty(value)) {
+                            return "-";
+                        }
+                        value = value.replace(/\\/g,"/");
+                        return $.table.imageView(value);
+                    }
+                },
+                {field: 'businessHours',title: '营业时间'},
+                {field: 'status',title: '状态',
+                    formatter: function (value, row, index) {
+                        var labelClass = "label-success";//待审核
+                        if(value =='已通过'){labelClass = "label-primary";}
+                        if(value =='已拒绝'){labelClass = "label-warning";}
+                        if(value =='已解约'){labelClass = "label-danger";}
+                        return " <span class=\"label "+labelClass+"\">"+value+"</span>";;
+                    }
+                },
+                {field: 'applyTime',title: '申请时间'},
+                {field: 'passTime',title: '通过时间'},
+                {field: 'isSelfOperated',title: '是否直营',
+                    formatter: function (value, row, index) {
+                        var label = " <span class=\"label\" style=\"background: #18a689;color: white\">是</span>";
+                        if(value =='否'){
+                            label = " <span class=\"label\" style=\"background: #ec4758;color: white\">否</span>";
+                        }
+                        return label;
+                    }
+                },
+                {field: 'pendingCount',title: '待报价数量'},
+                {field: 'currentVehicles',title: '现有车辆数'},
+                {field: 'totalDealCount',title: '累计成交数'},
+                {field: 'totalDealAmount',title: '累计成交金额'},
+                {field: 'totalCommission',title: '累计佣金'},
+                {title: '操作',align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

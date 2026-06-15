@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # MariaDB 数据库
+  recycle-mariadb:
+    image: mariadb:10.11
+    container_name: recycle-mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      - MARIADB_ROOT_PASSWORD=root123456
+      - MARIADB_DATABASE=recycle_platform
+      - MARIADB_USER=recycle_platform
+      - MARIADB_PASSWORD=yKP7KYJxj4aepTc6
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./mariadb/sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - s_net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # 应用服务
+  recycle-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recycle-admin
+    expose:
+      - "8092"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JAVA_OPTS=-Xms512m -Xmx1024m
+      # 数据库连接配置（通过环境变量注入）
+      - MASTER_DB_URL=jdbc:mysql://recycle-mariadb:3306/recycle_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
+      - MASTER_DB_USERNAME=recycle_platform
+      - MASTER_DB_PASSWORD=yKP7KYJxj4aepTc6
+    depends_on:
+      recycle-mariadb:
+        condition: service_healthy
+    networks:
+      - s_net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8092/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # MariaDB Web 管理界面 (Adminer)
+  adminer:
+    image: adminer:latest
+    container_name: recycle-adminer
+    expose:
+      - "8080"
+    networks:
+      - s_net
+    restart: unless-stopped
+
+  # Nginx Proxy Manager (反向代理 + SSL)
+  nginx-pm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-pm
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
+    volumes:
+      - ./nginx-pm/data:/data
+      - ./nginx-pm/letsencrypt:/etc/letsencrypt
+    networks:
+      - s_net
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+
+networks:
+  s_net:
+    external: true

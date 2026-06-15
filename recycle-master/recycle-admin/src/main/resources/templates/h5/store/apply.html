@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('门店-入驻申请')" />
+    <link th:href="@{/h5/css/storeApply.css}" rel="stylesheet"/>
+</head>
+<body>
+<!-- 返回按钮 -->
+<a th:href="@{'/h5/wxApi/penCenter'}" class="home-btn">
+    <i class="fa fa-user text-lg"></i>
+</a>
+<input type="hidden" id="mapKey" th:value="${mapKey}">
+<div class="register-box">
+    <form id="registerForm">
+        <!-- 门店名称 -->
+        <div class="form-item">
+            <label><span>*</span>门店名称</label>
+            <input type="text" id="storeName" placeholder="请输入门店全称" required>
+        </div>
+        <!-- 门店图片 -->
+        <div class="form-item">
+            <label><span>*</span>门店图片</label>
+            <div class="upload-box">
+                <div class="upload-item">
+                    <div class="icon">+</div>
+                    <input type="file" id="storeImg" accept="image/*">
+                    <img id="storeImgPreview">
+                </div>
+            </div>
+        </div>
+        <!-- 门店位置 -->
+        <div class="form-item">
+            <label><span>*</span>门店位置</label><label onclick="openMap()" class="get-address">获取地址</label>
+            <input type="text" id="address" placeholder="请输入详细地址" required>
+            <div class="position-div">
+                <label>经度：<span id="longitude"></span></label>
+                <label>纬度：<span id="latitude"></span></label>
+            </div>
+        </div>
+        <!-- 营业执照 -->
+        <div class="form-item">
+            <label><span>*</span>营业执照</label>
+            <div class="upload-box">
+                <div class="upload-item" id="licenseBox">
+                    <div class="icon">+</div>
+                    <input type="file" id="businessLicense" accept="image/*">
+                    <img id="businessLicensePreview">
+                </div>
+            </div>
+        </div>
+        <!-- 联系电话 -->
+        <div class="form-item">
+            <label><span>*</span>门店电话</label>
+            <input type="tel" id="contactPhone" placeholder="请输入联系电话" required>
+        </div>
+        <!-- 门店联系人 -->
+        <div class="form-item">
+            <label><span>*</span>门店联系人</label>
+            <input type="text" id="contactName" placeholder="请输入联系人姓名" required>
+        </div>
+        <!-- 联系人身份证 -->
+        <div class="form-item">
+            <label><span>*</span>联系人身份证</label>
+            <input type="text" id="idCard" placeholder="请输入18位身份证号码" required>
+        </div>
+        <!-- 所属品牌 -->
+        <div class="form-item">
+            <label>所属品牌</label>
+            <select id="brand" class="form-control " th:with="type=${@dict.getType('brand_type')}">
+                <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+            </select>
+        </div>
+        <button type="submit" class="submit-btn">提交申请</button>
+    </form>
+</div>
+
+<!-- 地图弹窗 -->
+<div class="mask" id="mask">
+    <div class="popup" id="popup">
+        <div class="header">
+            <h3>选择地址</h3>
+            <button class="close" onclick="closeMap()">关闭</button>
+        </div>
+        <iframe id="mapFrame"></iframe>
+    </div>
+</div>
+<script th:src="@{/h5/js/storeApply.js}"></script>
+</body>
+</html>

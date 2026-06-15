@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TSalesmanStoreMapper">
+    
+    <resultMap type="TSalesmanStore" id="TSalesmanStoreResult">
+        <result property="id"    column="id"    />
+        <result property="salesmanId"    column="salesman_id"    />
+        <result property="storeId"    column="store_id"    />
+        <result property="assignTime"    column="assign_time"    />
+    </resultMap>
+
+    <sql id="selectTSalesmanStoreVo">
+        select id, salesman_id, store_id, assign_time from t_salesman_store
+    </sql>
+
+    <select id="selectTSalesmanStoreList" parameterType="TSalesmanStore" resultMap="TSalesmanStoreResult">
+        <include refid="selectTSalesmanStoreVo"/>
+        <where>  
+            <if test="salesmanId != null "> and salesman_id = #{salesmanId}</if>
+            <if test="storeId != null "> and store_id = #{storeId}</if>
+            <if test="assignTime != null "> and assign_time = #{assignTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTSalesmanStoreById" parameterType="Long" resultMap="TSalesmanStoreResult">
+        <include refid="selectTSalesmanStoreVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTSalesmanStore" parameterType="TSalesmanStore" useGeneratedKeys="true" keyProperty="id">
+        insert into t_salesman_store
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesmanId != null">salesman_id,</if>
+            <if test="storeId != null">store_id,</if>
+            <if test="assignTime != null">assign_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesmanId != null">#{salesmanId},</if>
+            <if test="storeId != null">#{storeId},</if>
+            <if test="assignTime != null">#{assignTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTSalesmanStore" parameterType="TSalesmanStore">
+        update t_salesman_store
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesmanId != null">salesman_id = #{salesmanId},</if>
+            <if test="storeId != null">store_id = #{storeId},</if>
+            <if test="assignTime != null">assign_time = #{assignTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTSalesmanStoreById" parameterType="Long">
+        delete from t_salesman_store where id = #{id}
+    </delete>
+
+    <delete id="deleteTSalesmanStoreByIds" parameterType="String">
+        delete from t_salesman_store where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

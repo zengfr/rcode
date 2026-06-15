@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TReviewLogMapper">
+    
+    <resultMap type="TReviewLog" id="TReviewLogResult">
+        <result property="id"    column="id"    />
+        <result property="reviewType"    column="review_type"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="reviewerId"    column="reviewer_id"    />
+        <result property="reviewer"    column="reviewer"    />
+        <result property="reviewComments"    column="review_comments"    />
+        <result property="opertTime"    column="opert_time"    />
+    </resultMap>
+
+    <sql id="selectTReviewLogVo">
+        select id, review_type, parent_id, reviewer_id, reviewer, review_comments, opert_time from t_review_log
+    </sql>
+
+    <select id="selectTReviewLogList" parameterType="TReviewLog" resultMap="TReviewLogResult">
+        <include refid="selectTReviewLogVo"/>
+        <where>  
+            <if test="reviewType != null  and reviewType != ''"> and review_type = #{reviewType}</if>
+            <if test="parentId != null "> and parent_id = #{parentId}</if>
+            <if test="reviewerId != null "> and reviewer_id = #{reviewerId}</if>
+            <if test="reviewer != null  and reviewer != ''"> and reviewer = #{reviewer}</if>
+            <if test="reviewComments != null  and reviewComments != ''"> and review_comments = #{reviewComments}</if>
+            <if test="opertTime != null "> and opert_time = #{opertTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTReviewLogById" parameterType="Long" resultMap="TReviewLogResult">
+        <include refid="selectTReviewLogVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTReviewLog" parameterType="TReviewLog" useGeneratedKeys="true" keyProperty="id">
+        insert into t_review_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reviewType != null">review_type,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="reviewerId != null">reviewer_id,</if>
+            <if test="reviewer != null">reviewer,</if>
+            <if test="reviewComments != null">review_comments,</if>
+            <if test="opertTime != null">opert_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reviewType != null">#{reviewType},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="reviewerId != null">#{reviewerId},</if>
+            <if test="reviewer != null">#{reviewer},</if>
+            <if test="reviewComments != null">#{reviewComments},</if>
+            <if test="opertTime != null">#{opertTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTReviewLog" parameterType="TReviewLog">
+        update t_review_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reviewType != null">review_type = #{reviewType},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
+            <if test="reviewer != null">reviewer = #{reviewer},</if>
+            <if test="reviewComments != null">review_comments = #{reviewComments},</if>
+            <if test="opertTime != null">opert_time = #{opertTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTReviewLogById" parameterType="Long">
+        delete from t_review_log where id = #{id}
+    </delete>
+
+    <delete id="deleteTReviewLogByIds" parameterType="String">
+        delete from t_review_log where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

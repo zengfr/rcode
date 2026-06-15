@@ -1,0 +1,12 @@
+<!--pages/login/login.wxml-->
+<view class="login-view">
+  <view>
+    <image class="logo" src="../../images/logo.jpg"></image>
+  </view>
+  <view>
+    <text>收立宝再生资源回收</text>
+  </view>
+  <view>
+    <view class="login-btn" bindtap="getUserInfo">手机号快捷登录/注册</view>
+  </view>
+</view>

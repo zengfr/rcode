@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TSalesmanMapper">
+    
+    <resultMap type="TSalesman" id="TSalesmanResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="realName"    column="real_name"    />
+        <result property="phone"    column="phone"    />
+        <result property="status"    column="status"    />
+        <result property="bankName"    column="bank_name"    />
+        <result property="bankAccount"    column="bank_account"    />
+        <result property="applyDesc"    column="apply_desc"    />
+        <result property="applyStatus"    column="apply_status"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="passTime"    column="pass_time"    />
+        <result property="responsibleShopCount"    column="responsible_shop_count"    />
+        <result property="totalCommission"    column="total_commission"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTSalesmanVo">
+        select id, user_id, real_name, phone, status, responsible_shop_count, total_commission, bank_name, bank_account, apply_desc, apply_status, apply_time, pass_time,create_time from t_salesman
+    </sql>
+
+    <select id="selectTSalesmanList" parameterType="TSalesman" resultMap="TSalesmanResult">
+        <include refid="selectTSalesmanVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="realName != null and realName != ''"> and real_name like concat('%', #{realName}, '%')</if>
+            <if test="phone != null and phone != ''"> and phone = #{phone}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="applyStatus != null "> and apply_status = #{applyStatus}</if>
+            <if test="responsibleShopCount != null "> and responsible_shop_count = #{responsibleShopCount}</if>
+            <if test="totalCommission != null "> and total_commission = #{totalCommission}</if>
+        </where>
+    </select>
+    
+    <select id="selectTSalesmanById" parameterType="Long" resultMap="TSalesmanResult">
+        <include refid="selectTSalesmanVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectTSalesmanByUserId" parameterType="Long" resultMap="TSalesmanResult">
+        <include refid="selectTSalesmanVo"/>
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insertTSalesman" parameterType="TSalesman" useGeneratedKeys="true" keyProperty="id">
+        insert into t_salesman
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="realName != null">real_name,</if>
+            <if test="phone != null">phone,</if>
+            <if test="status != null">status,</if>
+            <if test="responsibleShopCount != null">responsible_shop_count,</if>
+            <if test="totalCommission != null">total_commission,</if>
+            <if test="bankName != null">bank_name,</if>
+            <if test="bankAccount != null">bank_account,</if>
+            <if test="applyDesc != null">apply_desc,</if>
+            <if test="applyStatus != null">apply_status,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="passTime != null">pass_time,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="realName != null">#{realName},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="status != null">#{status},</if>
+            <if test="bankName != null">#{bankName},</if>
+            <if test="bankAccount != null">#{bankAccount},</if>
+            <if test="applyDesc != null">#{applyDesc},</if>
+            <if test="applyStatus != null">#{applyStatus},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="passTime != null">#{passTime},</if>
+            <if test="responsibleShopCount != null">#{responsibleShopCount},</if>
+            <if test="totalCommission != null">#{totalCommission},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTSalesman" parameterType="TSalesman">
+        update t_salesman
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="responsibleShopCount != null">responsible_shop_count = #{responsibleShopCount},</if>
+            <if test="totalCommission != null">total_commission = #{totalCommission},</if>
+            <if test="bankName != null">bank_name = #{bankName},</if>
+            <if test="bankAccount != null">bank_account = #{bankAccount},</if>
+            <if test="applyDesc != null">apply_desc = #{applyDesc},</if>
+            <if test="applyStatus != null">apply_status = #{applyStatus},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="passTime != null">pass_time = #{passTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTSalesmanById" parameterType="Long">
+        delete from t_salesman where id = #{id}
+    </delete>
+
+    <delete id="deleteTSalesmanByIds" parameterType="String">
+        delete from t_salesman where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

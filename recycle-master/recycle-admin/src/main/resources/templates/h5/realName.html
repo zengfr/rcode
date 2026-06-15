@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('实名认证')" />
+    <link th:href="@{/h5/css/realName.css}" rel="stylesheet"/>
+    <script>
+        // 保存当前页面地址，供授权回调后返回
+        localStorage.setItem('redirect_before_auth', window.location.href);
+        // 初始化授权模块
+        UserAuth.init({
+            api: {
+                getAuthUrl: '/h5/wxApi/getAuthUrl',
+                getUserInfoByCode: '/h5/wxApi/getUserInfo'
+            },
+            redirectUri: window.location.origin+'/h5/wxApi/callback'
+        });
+    </script>
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <a th:href="@{'/h5/wxApi/penCenter'}" class="home-btn">
+        <i class="fa fa-user text-lg"></i>
+    </a>
+    <!-- 微信信息展示区域：头像+昵称+手机号 居中 -->
+    <div class="wx-info">
+        <div class="avatar">
+            <!-- 微信头像默认占位 -->
+            <img th:src="@{/img/profile.png}" id="avatarImg">
+        </div>
+        <div class="nickname" id="nickname">微信用户</div>
+    </div>
+
+    <!-- 实名认证表单 -->
+    <div class="form-item">
+        <label class="form-label"><span>*</span>手机号码</label>
+        <input type="number" class="form-input" id="phone" placeholder="请输入您的手机号">
+    </div>
+    <div class="form-item">
+        <label class="form-label"><span>*</span>真实姓名</label>
+        <input type="text" class="form-input" id="realName" placeholder="请输入您的真实姓名">
+    </div>
+    <div class="form-item">
+        <label class="form-label"><span>*</span>身份证号码</label>
+        <input type="text" class="form-input" id="idCard" placeholder="请输入18位身份证号码">
+    </div>
+
+    <div class="form-item">
+        <label class="form-label"><span>*</span>身份证正面（人像面）</label>
+        <div class="upload-box" id="frontBox">
+            <input type="file" id="idFront" accept="image/*">
+            <img id="frontImg" alt="身份证正面">
+            <div class="upload-text">点击上传身份证正面</div>
+        </div>
+    </div>
+
+    <div class="form-item">
+        <label class="form-label"><span>*</span>身份证反面（国徽面）</label>
+        <div class="upload-box" id="backBox">
+            <input type="file" id="idBack" accept="image/*">
+            <img id="backImg" alt="身份证反面">
+            <div class="upload-text">点击上传身份证反面</div>
+        </div>
+    </div>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" onclick="submitAuth()">提交认证</button>
+    <div class="tip">温馨提示：实名认证后才可使用回收服务</div>
+
+    <script th:src="@{/h5/js/realName.js}"></script>
+</body>
+</html>

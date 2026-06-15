@@ -1,0 +1,39 @@
+/* 复用全局样式，补充textarea样式 */
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #333333;
+  resize: none;
+  line-height: 1.6;
+}
+
+.form-tip {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 10rpx;
+}
+
+.upload-item {
+  position: relative;
+}
+
+.delete-mask {
+  position: absolute;
+  top: -5rpx;
+  right: -5rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: #F44336;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TRecycleBinMapper">
+    
+    <resultMap type="TRecycleBin" id="TRecycleBinResult">
+        <result property="id"    column="id"    />
+        <result property="binNo"    column="bin_no"    />
+        <result property="binName"    column="bin_name"    />
+        <result property="binType"    column="bin_type"    />
+        <result property="province"    column="province"    />
+        <result property="city"    column="city"    />
+        <result property="district"    column="district"    />
+        <result property="address"    column="address"    />
+        <result property="latitude"    column="latitude"    />
+        <result property="longitude"    column="longitude"    />
+        <result property="status"    column="status"    />
+        <result property="capacity"    column="capacity"    />
+        <result property="currentLoad"    column="current_load"    />
+        <result property="lastCollectionTime"    column="last_collection_time"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTRecycleBinVo">
+        select id, bin_no, bin_name, bin_type, province, city, district, address, latitude, longitude, status, capacity, current_load, last_collection_time, create_time from t_recycle_bin
+    </sql>
+
+    <select id="selectTRecycleBinList" parameterType="TRecycleBin" resultMap="TRecycleBinResult">
+        <include refid="selectTRecycleBinVo"/>
+        <where>  
+            <if test="binNo != null and binNo != ''"> and bin_no = #{binNo}</if>
+            <if test="binName != null and binName != ''"> and bin_name like concat('%', #{binName}, '%')</if>
+            <if test="binType != null "> and bin_type = #{binType}</if>
+            <if test="province != null and province != ''"> and province = #{province}</if>
+            <if test="city != null and city != ''"> and city = #{city}</if>
+            <if test="district != null and district != ''"> and district = #{district}</if>
+            <if test="address != null and address != ''"> and address = #{address}</if>
+            <if test="latitude != null "> and latitude = #{latitude}</if>
+            <if test="longitude != null "> and longitude = #{longitude}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="capacity != null "> and capacity = #{capacity}</if>
+            <if test="currentLoad != null "> and current_load = #{currentLoad}</if>
+            <if test="lastCollectionTime != null "> and last_collection_time = #{lastCollectionTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTRecycleBinById" parameterType="Long" resultMap="TRecycleBinResult">
+        <include refid="selectTRecycleBinVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTRecycleBin" parameterType="TRecycleBin" useGeneratedKeys="true" keyProperty="id">
+        insert into t_recycle_bin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="binNo != null and binNo != ''">bin_no,</if>
+            <if test="binName != null">bin_name,</if>
+            <if test="binType != null">bin_type,</if>
+            <if test="province != null">province,</if>
+            <if test="city != null">city,</if>
+            <if test="district != null">district,</if>
+            <if test="address != null">address,</if>
+            <if test="latitude != null">latitude,</if>
+            <if test="longitude != null">longitude,</if>
+            <if test="status != null">status,</if>
+            <if test="capacity != null">capacity,</if>
+            <if test="currentLoad != null">current_load,</if>
+            <if test="lastCollectionTime != null">last_collection_time,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="binNo != null and binNo != ''">#{binNo},</if>
+            <if test="binName != null">#{binName},</if>
+            <if test="binType != null">#{binType},</if>
+            <if test="province != null">#{province},</if>
+            <if test="city != null">#{city},</if>
+            <if test="district != null">#{district},</if>
+            <if test="address != null">#{address},</if>
+            <if test="latitude != null">#{latitude},</if>
+            <if test="longitude != null">#{longitude},</if>
+            <if test="status != null">#{status},</if>
+            <if test="capacity != null">#{capacity},</if>
+            <if test="currentLoad != null">#{currentLoad},</if>
+            <if test="lastCollectionTime != null">#{lastCollectionTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTRecycleBin" parameterType="TRecycleBin">
+        update t_recycle_bin
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="binNo != null and binNo != ''">bin_no = #{binNo},</if>
+            <if test="binName != null">bin_name = #{binName},</if>
+            <if test="binType != null">bin_type = #{binType},</if>
+            <if test="province != null">province = #{province},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="district != null">district = #{district},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="currentLoad != null">current_load = #{currentLoad},</if>
+            <if test="lastCollectionTime != null">last_collection_time = #{lastCollectionTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTRecycleBinById" parameterType="Long">
+        delete from t_recycle_bin where id = #{id}
+    </delete>
+
+    <delete id="deleteTRecycleBinByIds" parameterType="String">
+        delete from t_recycle_bin where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,48 @@
+<view class="invoice-container">
+  <!-- 发票列表 -->
+  <view class="invoice-list">
+    <block wx:for="{{invoiceList}}" wx:key="id">
+      <view class="invoice-item" bindtap="gotoInvoiceDetail">
+        <!-- 发票头部 -->
+        <view class="invoice-header">
+          <text class="invoice-no">发票编号：{{item.invoiceNo}}</text>
+          <text class="invoice-status" style="color:#2E7D32;">已开具</text>
+        </view>
+
+        <!-- 发票信息 -->
+        <view class="invoice-info">
+          <view class="info-row">
+            <text class="label">车架号：</text>
+            <text class="value">{{item.frameNo}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">订单编号：</text>
+            <text class="value">{{item.orderNo}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">开票时间：</text>
+            <text class="value">{{item.createTime}}</text>
+          </view>
+        </view>
+
+        <!-- 凭证预览 -->
+        <view class="voucher-group">
+          <view class="voucher-item">
+            <text class="voucher-title">发票凭证</text>
+            <image src="{{item.invoiceImg}}" class="voucher-img"></image>
+          </view>
+          <view class="voucher-item">
+            <text class="voucher-title">打款凭证</text>
+            <image src="{{item.payImg}}" class="voucher-img"></image>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空数据提示 -->
+  <view class="empty-tip" wx:if="{{invoiceList.length === 0}}">
+    <image src="/images/empty.png"></image>
+    <text>暂无发票记录</text>
+  </view>
+</view>

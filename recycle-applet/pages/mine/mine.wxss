@@ -1,0 +1,104 @@
+.mine-container {
+  width: 100%;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background-color: #2E7D32;
+  color: #FFFFFF;
+}
+
+.avatar-box {
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 2rpx solid #FFFFFF;
+}
+
+.user-base {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.user-id {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* 功能列表 */
+.func-list {
+  margin: 20rpx 15rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.func-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 15rpx;
+  margin-top: 15rpx;
+  background-color: #fff;
+  border-radius: 5px;
+}
+
+.func-item:last-child {
+  border-bottom: none;
+}
+
+.func-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+
+.func-text {
+  flex: 1;
+  font-size: 15px;
+  color: #333333;
+}
+
+.func-desc {
+  font-size: 12px;
+  color: #999999;
+  margin-right: 50rpx;
+}
+
+.func-tag {
+  font-size: 12px;
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+  background-color: #FFEBEE;
+  color: #F44336;
+  margin-right: 10rpx;
+}
+
+.func-tag.success {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+.arrow{
+    width: 20rpx;
+    height: 20rpx;
+    border-top: 4rpx solid #a7a7a7;
+    border-right: 4rpx solid #a7a7a7;
+    /* 旋转45度 */
+    transform: rotate(45deg);
+    /* 调整位置 */
+    position: absolute;
+    right: 30rpx;
+  }

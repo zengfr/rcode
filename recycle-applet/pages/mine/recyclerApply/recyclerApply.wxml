@@ -1,0 +1,44 @@
+<view class="form-container">
+  <form bindsubmit="submitRecyclerApply">
+    <!-- 提示信息 -->
+    <view class="tips-box">
+      <text class="tips-text">温馨提示：已完成实名认证，可提交回收员申请</text>
+    </view>
+
+    <!-- 真实姓名（自动填充） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">真实姓名</text>
+      <input class="input" placeholder="请输入真实姓名" name="realName" value="{{realName}}" disabled></input>
+    </view>
+
+    <!-- 身份证号（自动填充） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">身份证号码</text>
+      <input class="input" placeholder="请输入身份证号码" name="idCardNo" value="{{idCardNo}}" disabled></input>
+    </view>
+
+    <!-- 联系电话 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入有效联系电话" name="phone" required></input>
+    </view>
+
+    <!-- 回收品类 -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">擅长回收品类</text>
+      <picker mode="multiSelector" range="{{recycleTypeList}}" bindchange="recycleTypeChange" name="recycleTypes">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedRecycleTypes.join("、") || "请选择擅长回收品类"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">确认申请成为回收员</button>
+  </form>
+</view>

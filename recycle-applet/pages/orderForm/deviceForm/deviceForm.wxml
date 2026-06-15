@@ -1,0 +1,81 @@
+<view class="form-container">
+  <form bindsubmit="submitOrder">
+    <!-- 设备类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">设备类型</text>
+      <picker mode="multiSelector" range="{{deviceTypeList}}" bindchange="deviceTypeChange" name="deviceTypes">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedDeviceTypes.join("、") || "请选择设备类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 设备品牌（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">设备品牌</text>
+      <input class="input" placeholder="如：格力、华为、三一重工" name="deviceBrand" required></input>
+    </view>
+
+    <!-- 设备使用年限（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">设备使用年限</text>
+      <picker mode="selector" range="{{serviceLifeList}}" bindchange="serviceLifeChange" name="serviceLife">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedServiceLife || "请选择使用年限"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 可上门收取时间（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">可上门收取时间</text>
+      <picker mode="date" bindchange="dateChange" name="visitDate">
+        <view class="picker-box">
+          <text class="picker-text">{{visitDate || "请选择日期"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+      <picker mode="time" bindchange="timeChange" name="visitTime" style="margin-top:15rpx;">
+        <view class="picker-box">
+          <text class="picker-text">{{visitTime || "请选择时间段"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 设备照片上传（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">设备照片上传</text>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{deviceImgs}}" wx:key="index" wx:for-item="img">
+          <button class="upload-btn" bindtap="deleteImg" data-index="{{index}}">
+            <image src="{{img}}" class="upload-img"></image>
+            <view class="delete-mask">×</view>
+          </button>
+        </view>
+        <view class="upload-item" wx:if="{{deviceImgs.length < 3}}">
+          <button class="upload-btn" bindtap="uploadDeviceImg">
+            <image src="/images/upload.png" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <text class="form-tip">最多上传3张设备实景图（含正面、细节）</text>
+    </view>
+
+    <!-- 备注信息（选填） -->
+    <view class="form-item">
+      <text class="label">备注信息</text>
+      <textarea class="textarea" placeholder="请输入设备状况、安装位置等特殊说明" name="remark" maxlength="200"></textarea>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交旧设备回收订单</button>
+  </form>
+</view>

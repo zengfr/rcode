@@ -1,0 +1,75 @@
+.flow-container {
+  width: 100%;
+  padding: 30rpx 20rpx;
+  box-sizing: border-box;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.flow-title {
+  font-size: 18px;
+  color: #333333;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.flow-steps {
+  width: 100%;
+  position: relative;
+  padding-left: 60rpx;
+  box-sizing: border-box;
+}
+
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.step-icon {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #2E7D32;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.icon-text {
+  font-size: 14px;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-size: 16px;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.step-desc {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.step-line {
+  position: absolute;
+  left: 20rpx;
+  top: 40rpx;
+  bottom: -40rpx;
+  width: 2rpx;
+  background-color: #E0E0E0;
+  z-index: 1;
+}

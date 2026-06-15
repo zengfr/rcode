@@ -1,0 +1,28 @@
+/* pages/login/login.wxss */
+.login-view{
+  width: 100%;
+  margin-top: 75px;
+}
+.login-view view{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 17px;
+}
+.login-view text{
+ font-size: 15px;
+ font-weight: 600;
+ color: #4a4a4a;
+}
+.logo{
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+.login-btn{
+  width: 230px;
+  height: 37px;
+  background-color: #2E7D32;
+  border-radius: 20px;
+  color: #fff;
+}

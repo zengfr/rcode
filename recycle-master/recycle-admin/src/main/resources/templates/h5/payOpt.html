@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('收银台')" />
+    <style>
+        *{margin:0;padding:0;list-style:none;}
+        body{background:#f7f7f7;}
+        .tips{padding: 5px;width: 96%;font-size: 17px;background-color: white;margin: 8px 0px 8px 0px;}
+        .tips div{padding: 6px;text-align: center;margin: 5px;}
+        .price{color: red;font-size: 20px;font-weight: 700;}
+        .header {position: relative;padding-block: 15px;background: linear-gradient(#ff1e0f, #fd673d 65%);color: white;text-align: center;}
+        .pay-btn{height: 10px;padding: 20px;display: flex;align-items: center;justify-content: center}
+        .pay-btn span{padding: 8px 0px 8px 0px;background-color: #1990f5;color: white;border-radius: 5px;width: 80%;text-align: center;}
+        .pay-btn a {text-decoration: none;color: white }
+    </style>
+    <script>
+        // 保存当前页面地址，供授权回调后返回
+        localStorage.setItem('redirect_before_auth', window.location.href);
+        // 初始化授权模块
+        UserAuth.init({
+            api: {
+                getAuthUrl: '/h5/wxApi/getAuthUrl',
+                getUserInfoByCode: '/h5/wxApi/getUserInfo'
+            },
+            redirectUri: window.location.origin+'/h5/wxApi/callback'
+        });
+    </script>
+</head>
+<body>
+    <input type="hidden" id="orderSn" th:value="${orderSn}">
+    <input type="hidden" id="customerId" th:value="${customerId}">
+    <input type="hidden" id="appId" th:value="${appId}">
+    <input type="hidden" id="timeStamp" th:value="${timeStamp}">
+    <input type="hidden" id="nonceStr" th:value="${nonceStr}">
+    <input type="hidden" id="package" th:value="${package}">
+    <input type="hidden" id="paySign" th:value="${paySign}">
+    <input type="hidden" id="orderType" th:value="${orderType}">
+    <input type="hidden" id="cardId" th:value="${cardId}">
+    <header class="header">
+        [[${storeName}]]
+    </header>
+    <div class="tips">
+        <div>待支付金额(元)</div>
+        <div class="price">￥[[${payMoney}]]</div>
+    </div>
+    <div class="pay-btn">
+        <span id="optPay">立即支付</span>
+    </div>
+</body>
+<script>
+    $(function(){
+        $('#optPay').on('click', function () {
+            if (typeof WeixinJSBridge == "undefined") {
+                if (document.addEventListener) {
+                    document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+                } else if (document.attachEvent) {
+                    document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                    document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+                }
+            } else {
+                onBridgeReady();
+            }
+        })
+    });
+
+    function onBridgeReady() {
+        WeixinJSBridge.invoke('getBrandWCPayRequest', {
+                "appId": $("#appId").val(),   //公众号ID，由商户传入
+                "timeStamp": $("#timeStamp").val(),   //时间戳，自1970年以来的秒数
+                "nonceStr": $("#nonceStr").val(),      //随机串
+                "package": $("#package").val(),
+                "signType": "RSA",     //微信签名方式：
+                "paySign": $("#paySign").val() //微信签名
+            },
+            function(res) {
+                if (res.err_msg == "get_brand_wcpay_request:ok") {
+                    // 使用以上方式判断前端返回,微信团队郑重提示：
+                    //res.err_msg将在用户支付成功后返回ok，但并不保证它绝对可靠。
+                    let rtnPath ="/h5/orderList/1/"+gzhOpenId;
+                    if($("#orderType").val()=="card"){
+                        //返回卡包中心
+                        rtnPath ="/h5/api/cardDetails/"+$("#cardId").val()+"/"+gzhOpenId;
+                    }
+                    $(".pay-btn").html("<span>支付成功！将返回<a href='"+rtnPath+"'>订单中心</span>");
+                    setInterval(function () {
+                        window.location.href=rtnPath;
+                    }, 2000);
+                }
+            });
+    }
+
+</script>
+</html>

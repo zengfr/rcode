@@ -1,0 +1,16 @@
+# 排除源代码和构建产物
+**/*.java
+**/*.xml
+**/*.yml
+**/*.yaml
+**/*.properties
+**/.git/
+**/.gitignore
+**/target/
+**/node_modules/
+**/bin/
+**/.idea/
+**/*.iml
+**/.mvn/
+mvnw
+mvnw.cmd

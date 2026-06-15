@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: h5-header('收立宝-个人中心')" />
+    <link th:href="@{/h5/css/penCenter.css}" rel="stylesheet"/>
+    <script>
+        // 保存当前页面地址，供授权回调后返回
+        localStorage.setItem('redirect_before_auth', window.location.href);
+        // 初始化授权模块
+        UserAuth.init({
+            api: {
+                getAuthUrl: '/h5/wxApi/getAuthUrl',
+                getUserInfoByCode: '/h5/wxApi/getUserInfo'
+            },
+            redirectUri: window.location.origin+'/h5/wxApi/callback'
+        });
+    </script>
+</head>
+<body>
+<!-- 1. 用户基础信息区域 -->
+<div class="user-info">
+    <!-- 微信头像 -->
+    <img th:src="@{/img/profile.png}" class="avatar" id="avatar">
+    <div class="user-detail">
+        <div class="nickname" id="nickname">微信用户</div>
+        <div class="phone" id="phone">138****8888</div>
+        <!-- 认证状态 只保留当前状态显示 -->
+        <div class="auth-status">
+            <span class="status-tag wait-auth"><i class="fa fa-hourglass-half"></i> 未认证</span>
+            <span class="status-tag wait-check"><i class="fa fa-calendar-check-o"></i> 待审核</span>
+            <span class="status-tag auth-success"><i class="fa fa-check-circle"></i> 已认证</span>
+        </div>
+    </div>
+</div>
+
+<!-- 2. 入驻申请模块 -->
+<div class="section-title">入驻申请</div>
+<div class="apply-card-box">
+    <a href="/h5/store/apply" class="apply-card">
+        <div class="card-icon icon-store"><i class="fa fa-university"></i></div>
+        <div class="card-text">门店入驻</div>
+    </a>
+    <a href="/h5/store/apply" class="apply-card">
+        <div class="card-icon icon-recycle"><i class="fa fa-recycle"></i></div>
+        <div class="card-text">回收员申请</div>
+    </a>
+    <a href="/h5/store/apply" class="apply-card">
+        <div class="card-icon icon-sales"><i class="fa fa-user-md"></i></div>
+        <div class="card-text">业务员申请</div>
+    </a>
+    <a href="/h5/store/apply" class="apply-card">
+        <div class="card-icon icon-clear"><i class="fa fa-truck"></i></div>
+        <div class="card-text">清运人员申请</div>
+    </a>
+</div>
+
+<!-- 3. 待认证强制弹窗（默认隐藏） -->
+<div id="authModal" class="auth-modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+        <div class="modal-title">请先完成实名认证</div>
+        <div class="modal-desc">为保障您的账户安全与使用权限，需要完成实名认证后才能使用全部功能</div>
+        <a href="/h5/wxApi/realName" class="modal-btn">立即去认证</a>
+    </div>
+</div>
+<script th:src="@{/h5/js/psnCenter.js}"></script>
+</body>
+</html>

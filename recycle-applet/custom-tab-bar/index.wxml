@@ -1,0 +1,10 @@
+<!-- 自定义tabBar -->
+<view class="tab-bar">
+  <view class="tab-bar-border"></view>
+  <!-- 循环渲染当前角色的菜单 -->
+  <block wx:for="{{tabList}}" wx:key="pagePath">
+    <view class="tab-bar-item" data-path="{{item.pagePath}}" bindtap="switchTab">
+      <view class="text {{selected === index ? 'active' : ''}}">{{item.text}}</view>
+    </view>
+  </block>
+</view>

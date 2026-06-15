@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recycle.business.mapper.TTransportTaskMapper">
+    
+    <resultMap type="TTransportTask" id="TTransportTaskResult">
+        <result property="id"    column="id"    />
+        <result property="taskNo"    column="task_no"    />
+        <result property="storeId"    column="store_id"    />
+        <result property="transportStaffId"    column="transport_staff_id"    />
+        <result property="vehicleCount"    column="vehicle_count"    />
+        <result property="batteryCount"    column="battery_count"    />
+        <result property="status"    column="status"    />
+        <result property="scheduledTime"    column="scheduled_time"    />
+        <result property="actualTime"    column="actual_time"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectTTransportTaskVo">
+        select id, task_no, store_id, transport_staff_id, vehicle_count, battery_count, status, scheduled_time, actual_time, create_time from t_transport_task
+    </sql>
+
+    <select id="selectTTransportTaskList" parameterType="TTransportTask" resultMap="TTransportTaskResult">
+        <include refid="selectTTransportTaskVo"/>
+        <where>  
+            <if test="taskNo != null and taskNo != ''"> and task_no = #{taskNo}</if>
+            <if test="storeId != null "> and store_id = #{storeId}</if>
+            <if test="transportStaffId != null "> and transport_staff_id = #{transportStaffId}</if>
+            <if test="vehicleCount != null "> and vehicle_count = #{vehicleCount}</if>
+            <if test="batteryCount != null "> and battery_count = #{batteryCount}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="scheduledTime != null "> and scheduled_time = #{scheduledTime}</if>
+            <if test="actualTime != null "> and actual_time = #{actualTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectTTransportTaskById" parameterType="Long" resultMap="TTransportTaskResult">
+        <include refid="selectTTransportTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTTransportTask" parameterType="TTransportTask" useGeneratedKeys="true" keyProperty="id">
+        insert into t_transport_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskNo != null and taskNo != ''">task_no,</if>
+            <if test="storeId != null">store_id,</if>
+            <if test="transportStaffId != null">transport_staff_id,</if>
+            <if test="vehicleCount != null">vehicle_count,</if>
+            <if test="batteryCount != null">battery_count,</if>
+            <if test="status != null">status,</if>
+            <if test="scheduledTime != null">scheduled_time,</if>
+            <if test="actualTime != null">actual_time,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskNo != null and taskNo != ''">#{taskNo},</if>
+            <if test="storeId != null">#{storeId},</if>
+            <if test="transportStaffId != null">#{transportStaffId},</if>
+            <if test="vehicleCount != null">#{vehicleCount},</if>
+            <if test="batteryCount != null">#{batteryCount},</if>
+            <if test="status != null">#{status},</if>
+            <if test="scheduledTime != null">#{scheduledTime},</if>
+            <if test="actualTime != null">#{actualTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTTransportTask" parameterType="TTransportTask">
+        update t_transport_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskNo != null and taskNo != ''">task_no = #{taskNo},</if>
+            <if test="storeId != null">store_id = #{storeId},</if>
+            <if test="transportStaffId != null">transport_staff_id = #{transportStaffId},</if>
+            <if test="vehicleCount != null">vehicle_count = #{vehicleCount},</if>
+            <if test="batteryCount != null">battery_count = #{batteryCount},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="scheduledTime != null">scheduled_time = #{scheduledTime},</if>
+            <if test="actualTime != null">actual_time = #{actualTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTTransportTaskById" parameterType="Long">
+        delete from t_transport_task where id = #{id}
+    </delete>
+
+    <delete id="deleteTTransportTaskByIds" parameterType="String">
+        delete from t_transport_task where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,79 @@
+<view class="form-container">
+  <form bindsubmit="submitOrder">
+    <!-- 货物类型（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">货物类型</text>
+      <picker mode="multiSelector" range="{{goodsTypeList}}" bindchange="goodsTypeChange" name="goodsTypes">
+        <view class="picker-box">
+          <text class="picker-text">{{selectedGoodsTypes.join("、") || "请选择货物类型"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 货物数量/体积（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">货物数量/体积</text>
+      <input class="input" placeholder="如：2立方米、5件家具、1车旧物" name="goodsNum" required></input>
+    </view>
+
+    <!-- 货物所在地址（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">货物所在地址</text>
+      <view class="input-box" bindtap="chooseGoodsLocation">
+        <text class="input-text">{{goodsAddress || "请选择货物具体位置"}}</text>
+        <icon type="arrowright" size="14" color="#999"></icon>
+      </view>
+    </view>
+
+    <!-- 上门清理时间（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">上门清理时间</text>
+      <picker mode="date" bindchange="dateChange" name="visitDate">
+        <view class="picker-box">
+          <text class="picker-text">{{visitDate || "请选择日期"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+      <picker mode="time" bindchange="timeChange" name="visitTime" style="margin-top:15rpx;">
+        <view class="picker-box">
+          <text class="picker-text">{{visitTime || "请选择时间段"}}</text>
+          <icon type="arrowdown" size="14" color="#999"></icon>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 货物照片上传（必填） -->
+    <view class="form-item">
+      <text class="required">*</text>
+      <text class="label">货物照片上传</text>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{goodsImgs}}" wx:key="index" wx:for-item="img">
+          <button class="upload-btn" bindtap="deleteImg" data-index="{{index}}">
+            <image src="{{img}}" class="upload-img"></image>
+            <view class="delete-mask">×</view>
+          </button>
+        </view>
+        <view class="upload-item" wx:if="{{goodsImgs.length < 3}}">
+          <button class="upload-btn" bindtap="uploadGoodsImg">
+            <image src="/images/upload.png" class="upload-img"></image>
+          </button>
+        </view>
+      </view>
+      <text class="form-tip">最多上传3张货物实景图</text>
+    </view>
+
+    <!-- 特殊要求（选填） -->
+    <view class="form-item">
+      <text class="label">特殊要求</text>
+      <textarea class="textarea" placeholder="如：是否需要搬运、有无电梯、楼层数等" name="remark" maxlength="200"></textarea>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" type="primary">提交清旧货物回收订单</button>
+  </form>
+</view>

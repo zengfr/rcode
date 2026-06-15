@@ -1,0 +1,42 @@
+<view class="subsidy-container">
+  <view class="subsidy-banner">
+    <image src="/images/banner/subsidy_banner.png" class="banner-img" mode="widthFix"></image>
+  </view>
+
+  <view class="subsidy-content">
+    <view class="subsidy-title">再生资源回收政府补贴政策说明</view>
+    <view class="subsidy-section">
+      <text class="section-title">一、补贴对象</text>
+      <text class="section-content">
+        1. 个人用户：参与家庭废旧物品（家电、家具、电动车等）回收的居民个人；\n
+        2. 企业用户：依法开展再生资源回收经营活动的企业、门店；\n
+        3. 回收员：取得合法回收资质的个人回收从业者。
+      </text>
+    </view>
+    <view class="subsidy-section">
+      <text class="section-title">二、补贴品类</text>
+      <text class="section-content">
+        1. 报废机动车：按车辆类型、排量给予不同额度补贴；\n
+        2. 废旧家电：电视机、冰箱、洗衣机、空调、电脑等五类家电；\n
+        3. 新能源汽车电池：符合标准的废旧动力电池；\n
+        4. 其他品类：部分地区对废纸、废金属等大宗再生资源给予定额补贴。
+      </text>
+    </view>
+    <view class="subsidy-section">
+      <text class="section-title">三、补贴申请流程</text>
+      <text class="section-content">
+        1. 提交材料：凭回收订单、身份证/营业执照、物品凭证等材料；\n
+        2. 审核确认：相关部门/平台审核材料真实性及合规性；\n
+        3. 补贴发放：审核通过后，补贴资金将打入指定银行账户。
+      </text>
+    </view>
+    <view class="subsidy-section">
+      <text class="section-title">四、注意事项</text>
+      <text class="section-content">
+        1. 补贴政策因地区而异，具体以当地主管部门规定为准；\n
+        2. 需提供真实有效的材料，虚假申报将取消补贴资格；\n
+        3. 补贴申请有时间限制，逾期将无法办理。
+      </text>
+    </view>
+  </view>
+</view>
