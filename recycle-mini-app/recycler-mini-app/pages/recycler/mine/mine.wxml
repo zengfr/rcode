@@ -1,0 +1,79 @@
+<!-- 我的 -->
+<view class="page-container">
+
+  <block wx:if="{{!recyclerId && !loading}}">
+    <view class="bind-section">
+      <view class="empty-tip" style="height: 400rpx;">
+        <text style="font-size: 60rpx; margin-bottom: 20rpx;">👤</text>
+        <text style="font-size: 16px; color: #333333; margin-bottom: 10rpx;">请先绑定回收员信息</text>
+        <text style="font-size: 13px; color: #999999;">绑定后可使用回收员工作台</text>
+      </view>
+      <view style="padding: 40rpx;">
+        <button class="submit-btn" bindtap="bindRecyclerInfo">绑定回收员</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{recyclerId}}">
+    <view class="green-header mine-header">
+      <view class="role-badge">🛵 回收员</view>
+      <view class="avatar-wrap">
+        <view class="avatar">👤</view>
+      </view>
+      <view class="recycler-name">{{recyclerInfo.realName || '回收员'}}</view>
+      <view class="recycler-phone" wx:if="{{recyclerInfo.phone}}">联系电话:{{recyclerInfo.phone|| '未知'}}</view>
+      <view class="online-switch" bindtap="toggleOnlineStatus">
+        <view class="switch-dot {{isOnline === 1 ? 'online' : 'offline'}}"></view>
+        <text>{{isOnline === 1 ? '工作中（点击下线）' : '已下线（点击上线）'}}</text>
+      </view>
+    </view>
+
+    <view class="data-section">
+      <view class="section-title">业务数据</view>
+      <view class="data-grid">
+        <view class="data-item">
+          <view class="data-value">{{businessData.totalRecycleCount || 0}}</view>
+          <view class="data-label">累计回收数</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value accent">¥{{businessData.totalCommission || '0.00'}}</view>
+          <view class="data-label">累计佣金</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value">{{businessData.wasteToday || 0}}</view>
+          <view class="data-label">今日回收</view>
+        </view>
+      </view>
+      <view class="data-grid sub-data">
+        <view class="data-item">
+          <view class="data-value small">{{businessData.wasteTotal || 0}}单</view>
+          <view class="data-label">废品回收</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value small">{{businessData.vehicleTotal || 0}}单</view>
+          <view class="data-label">电动车回收</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value small">{{businessData.totalOnlineHours || 0}}h</view>
+          <view class="data-label">在线时长</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <view class="list-item" bindtap="callPhone" data-phone="">
+        <view class="label">📞 平台客服电话</view>
+        <view class="arrow">→</view>
+      </view>
+      <button class="list-item contact-btn" open-type="contact" session-from="回收员客服咨询">
+        <view class="label">💬 平台在线客服</view>
+        <view class="arrow">→</view>
+      </button>
+    </view>
+
+    <view class="logout-area">
+      <button class="logout-btn" bindtap="logout">退出登录</button>
+    </view>
+  </block>
+
+</view>

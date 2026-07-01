@@ -1,0 +1,47 @@
+<!-- 首页 -->
+<view class="page-container">
+  <!-- 定位信息条 -->
+  <view class="location-bar">
+    <view class="location-icon">📍</view>
+    <view class="location-text">{{locationName}}</view>
+    <view class="location-refresh" bindtap="getLocation">重新定位</view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="entry-section">
+    <view class="section-title">回收任务</view>
+    <view class="entry-grid">
+      <!-- 电动车回收 -->
+      <view class="entry-card" bindtap="goToEvStoreList">
+        <view class="entry-icon ev-icon">🛵</view>
+        <view class="entry-info">
+          <view class="entry-name">电动车回收</view>
+          <view class="entry-desc">门店待回收车辆</view>
+        </view>
+        <view class="entry-badge" wx:if="{{evStoreCount > 0}}">{{evStoreCount}}</view>
+        <view class="entry-arrow">→</view>
+      </view>
+
+      <!-- 废品回收 -->
+      <view class="entry-card" bindtap="goToWasteOrderList">
+        <view class="entry-icon waste-icon">♻️</view>
+        <view class="entry-info">
+          <view class="entry-name">废品回收</view>
+          <view class="entry-desc">用户待接单订单</view>
+        </view>
+        <view class="entry-badge orange" wx:if="{{wastePendingCount > 0}}">{{wastePendingCount}}</view>
+        <view class="entry-arrow">→</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷提示 -->
+  <view class="tips-section">
+    <view class="section-title">工作提示</view>
+    <view class="card">
+      <view class="tip-item">📋 电动车回收：门店车辆需当天上门确认回收</view>
+      <view class="tip-item">📞 废品回收：接单前请先联系客户确认上门时间</view>
+      <view class="tip-item">📸 回收完成请拍照上传打款凭证</view>
+    </view>
+  </view>
+</view>

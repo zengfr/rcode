@@ -10,7 +10,7 @@ RUN apk add --no-cache tzdata && \
 WORKDIR /app
 
 # 复制编译好的 jar 包（不包含源代码）
-COPY recycle-admin/target/recycle-admin.jar ./app.jar
+COPY recycle-admin/target/recycle-admin.jar ./recycle-admin.jar
 
 # 暴露端口
 EXPOSE 8092
@@ -19,4 +19,4 @@ EXPOSE 8092
 ENV JAVA_OPTS="-Xms512m -Xmx1024m -XX:+UseG1GC"
 
 # 启动命令
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar recycle-admin.jar"]

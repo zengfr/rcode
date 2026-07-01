@@ -8,7 +8,9 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.springframework.beans.BeanUtils;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 
 @Schema(description = "电动车订单")
@@ -402,5 +404,15 @@ public class TOrderVehicleParam
         TOrderVehicleParam orderVehicleParam = new TOrderVehicleParam();
         BeanUtils.copyProperties(orderVehicle,orderVehicleParam);
         return orderVehicleParam;
+    }
+
+    public List<TOrderVehicleParam> toOrderVehicleParamList(List<TOrderVehicle> list){
+        List<TOrderVehicleParam> resultList = new ArrayList<>();
+        if(list != null && !list.isEmpty()){
+            for(TOrderVehicle item : list){
+                resultList.add(toOrderVehicleParam(item));
+            }
+        }
+        return resultList;
     }
 }

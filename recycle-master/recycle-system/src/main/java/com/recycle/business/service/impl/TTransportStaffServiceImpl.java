@@ -34,6 +34,12 @@ public class TTransportStaffServiceImpl implements ITTransportStaffService
         return tTransportStaffMapper.selectTTransportStaffById(id);
     }
 
+    @Override
+    public TTransportStaff selectTTransportStaffByUserId(Long userId)
+    {
+        return tTransportStaffMapper.selectTTransportStaffByUserId(userId);
+    }
+
     /**
      * 查询清运人员列表
      * 

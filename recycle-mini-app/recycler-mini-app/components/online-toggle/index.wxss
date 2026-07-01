@@ -1,0 +1,24 @@
+.online-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 30rpx;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 30rpx;
+  font-size: 14px;
+  gap: 10rpx;
+}
+
+.switch-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.switch-dot.online {
+  background-color: #00FF00;
+  box-shadow: 0 0 6rpx #00FF00;
+}
+
+.switch-dot.offline {
+  background-color: #FF6B6B;
+}

@@ -1,0 +1,151 @@
+/* 门店列表 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.store-card {
+  cursor: pointer;
+}
+
+.info-row .highlight {
+  color: #FF9800;
+  font-weight: 500;
+}
+
+.store-info {
+  background: linear-gradient(135deg, #2E7D32, #43A047);
+  color: #FFFFFF;
+  padding: 30rpx;
+}
+
+.store-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15rpx;
+}
+
+.store-tags {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.tag {
+  background-color: rgba(255,255,255,0.25);
+  color: #FFFFFF;
+  font-size: 12px;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+}
+
+.tag.direct {
+  background-color: #FF9800;
+}
+
+.store-meta {
+  margin-bottom: 15rpx;
+}
+
+.meta-item {
+  font-size: 13px;
+  padding: 6rpx 0;
+  opacity: 0.95;
+}
+
+.store-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 8rpx;
+  font-size: 14px;
+}
+
+.vehicles-section {
+  padding: 20rpx;
+}
+
+.select-all {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666666;
+}
+
+.select-all text {
+  margin-left: 8rpx;
+}
+
+.vehicle-card {
+  display: flex;
+  padding: 20rpx;
+}
+
+.vehicle-check {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 20rpx;
+  margin-right: 20rpx;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #CCCCCC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox.checked {
+  background-color: #2E7D32;
+  border-color: #2E7D32;
+}
+
+.checkbox.checked::after {
+  content: '✓';
+  color: #FFFFFF;
+  font-size: 24rpx;
+}
+
+.vehicle-info {
+  flex: 1;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+  z-index: 100;
+}
+
+.bar-info {
+  font-size: 14px;
+  color: #666666;
+}
+
+.bar-info .num {
+  color: #FF9800;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.bar-btn {
+  padding: 15rpx 40rpx;
+}

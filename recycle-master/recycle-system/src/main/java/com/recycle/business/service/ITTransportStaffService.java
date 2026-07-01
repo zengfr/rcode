@@ -20,6 +20,8 @@ public interface ITTransportStaffService
      */
     public TTransportStaff selectTTransportStaffById(Long id);
 
+    public TTransportStaff selectTTransportStaffByUserId(Long userId);
+
     /**
      * 查询清运人员列表
      * 

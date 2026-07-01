@@ -1968,7 +1968,7 @@ DROP TRIGGER IF EXISTS `after_recycle_order_insert`;
 delimiter ;;
 CREATE TRIGGER `after_recycle_order_insert` AFTER INSERT ON `t_recycle_order` FOR EACH ROW BEGIN
   -- 更新用户订单统计
-  UPDATE `t_user` 
+  UPDATE `t_wx_user` 
   SET order_count = order_count + 1 
   WHERE id = NEW.user_id;
 END

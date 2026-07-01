@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "custom-tab-bar": "/custom-tab-bar/index"
+  },
+  "navigationBarTitleText": "清运人员中心",
+  "enablePullDownRefresh": true
+}

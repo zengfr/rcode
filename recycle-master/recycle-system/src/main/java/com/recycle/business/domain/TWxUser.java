@@ -25,6 +25,9 @@ public class TWxUser extends BaseEntity
     @Excel(name = "小程序openid")
     private String openid;
 
+    /** 应用类型：user-用户端 store-门店端 */
+    private String apptype;
+
     @Excel(name = "公众号openid")
     private String gzhOpenId;
 
@@ -94,6 +97,16 @@ public class TWxUser extends BaseEntity
     public String getOpenid() 
     {
         return openid;
+    }
+
+    public void setApptype(String apptype)
+    {
+        this.apptype = apptype;
+    }
+
+    public String getApptype()
+    {
+        return apptype;
     }
 
     public String getGzhOpenId() {

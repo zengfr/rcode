@@ -1,5 +1,12 @@
 <!--pages/index/index.wxml-->
 <view class="index-container">
+  <!-- 顶部定位信息条 -->
+  <view class="location-bar">
+    <view class="location-icon">📍</view>
+    <view class="location-text">{{locationName}}</view>
+    <view class="location-refresh" bindtap="getLocation">重新定位</view>
+  </view>
+
   <!-- 1.2 轮播图 -->
   <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000">
     <block wx:for="{{bannerList}}" wx:key="id">

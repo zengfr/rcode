@@ -1,3 +1,4 @@
+const app = getApp()
 Page({
   data: {
     order: {},
@@ -8,31 +9,156 @@ Page({
     this.getOrderDetail();
   },
 
-  // 获取订单详情
+  // 获取订单详情（优先从接口获取，出错时兜底模拟数据）
   getOrderDetail() {
-    // 判断订单类型（电动车订单/其他订单）
-    const electricOrder = wx.getStorageSync("currentOrder");
-    const otherOrder = wx.getStorageSync("currentOtherOrder");
+    const orderId = wx.getStorageSync("currentOrderId");
+    const orderType = wx.getStorageSync("currentOrderType");
 
-    if (electricOrder) {
-      this.setData({
-        order: electricOrder,
-        isElectricOrder: true
-      });
-      // 清除缓存
-      wx.removeStorageSync("currentOrder");
-    } else if (otherOrder) {
-      this.setData({
-        order: otherOrder,
-        isElectricOrder: false
-      });
-      // 清除缓存
-      wx.removeStorageSync("currentOtherOrder");
+    // 清除缓存
+    wx.removeStorageSync("currentOrderId");
+    wx.removeStorageSync("currentOrderType");
+
+    // 兼容旧版：从缓存读取完整订单对象
+    const cachedElectricOrder = wx.getStorageSync("currentOrder");
+    const cachedOtherOrder = wx.getStorageSync("currentOtherOrder");
+    wx.removeStorageSync("currentOrder");
+    wx.removeStorageSync("currentOtherOrder");
+
+    // 确定订单ID和类型
+    let targetId = orderId;
+    let targetType = orderType;
+
+    if (!targetId) {
+      // 兼容旧版缓存方式
+      if (cachedElectricOrder) {
+        targetId = cachedElectricOrder.id || cachedElectricOrder.orderNo;
+        targetType = "vehicle";
+      } else if (cachedOtherOrder) {
+        targetId = cachedOtherOrder.id || cachedOtherOrder.orderNo;
+        targetType = "recycle";
+      } else {
+        wx.showToast({ title: "暂无订单信息", icon: "none" });
+        setTimeout(() => { wx.navigateBack(); }, 1000);
+        return;
+      }
+    }
+
+    // 根据订单类型选择接口
+    const apiPath = targetType === "vehicle"
+      ? "/order/getVehicleOrderById/" + targetId
+      : "/order/getRecycleOrderById/" + targetId;
+
+    wx.showLoading({ title: "加载中..." });
+
+    wx.request({
+      url: app.globalData.urlBase + apiPath,
+      method: "GET",
+      header: { "content-type": "application/json" },
+      success: (res) => {
+        wx.hideLoading();
+        const rtnData = res.data;
+        if (rtnData && rtnData.code === 0 && rtnData.data) {
+          const order = this._formatOrderDetail(rtnData.data, targetType);
+          this.setData({
+            order: order,
+            isElectricOrder: targetType === "vehicle"
+          });
+        } else {
+          // 接口返回异常，兜底使用模拟数据
+          this._useMockData(targetType, cachedElectricOrder, cachedOtherOrder);
+        }
+      },
+      fail: () => {
+        wx.hideLoading();
+        // 网络异常，兜底使用模拟数据
+        console.warn("订单详情接口请求失败，使用模拟数据兜底");
+        this._useMockData(targetType, cachedElectricOrder, cachedOtherOrder);
+      }
+    });
+  },
+
+  // 格式化订单详情
+  _formatOrderDetail(data, orderType) {
+    if (orderType === "vehicle") {
+      return {
+        id: data.id,
+        orderNo: data.orderNo || ("E" + data.id),
+        frameNo: data.frameNo || "",
+        storeName: data.storeName || "",
+        carType: data.vehicleType || data.carType || "",
+        batteryType: data.batteryType || "",
+        batteryNum: data.batteryCount || data.batteryNum || 0,
+        createTime: data.createTime || "",
+        status: this._mapVehicleStatus(data.status),
+        cancelTime: data.cancelTime || "",
+        quotePrice: data.quotePrice ? data.quotePrice + "元" : "",
+        photos: data.vehiclePhotos ? JSON.parse(data.vehiclePhotos) : {},
+        userName: data.userName || "",
+        userPhone: data.userPhone || ""
+      };
     } else {
-      wx.showToast({ title: "暂无订单信息", icon: "none" });
-      setTimeout(() => {
-        wx.navigateBack();
-      }, 1000);
+      return {
+        id: data.id,
+        orderNo: data.orderNo || ("R" + data.id),
+        recycleType: data.recycleType || "",
+        recyclerName: data.recyclerName || "",
+        visitTime: data.visitTime || "",
+        createTime: data.createTime || "",
+        status: this._mapRecycleStatus(data.status),
+        cancelTime: data.cancelTime || "",
+        quotePrice: data.quotePrice ? data.quotePrice + "元" : "",
+        photos: data.photos ? JSON.parse(data.photos) : {},
+        userName: data.userName || "",
+        userPhone: data.userPhone || "",
+        address: data.address || ""
+      };
+    }
+  },
+
+  // 车辆状态码映射
+  _mapVehicleStatus(status) {
+    const map = { 1: "pending_quote", 3: "pending_pay", 4: "completed", 6: "completed", 7: "cancelled" };
+    return map[status] || "pending_quote";
+  },
+
+  // 回收订单状态码映射
+  _mapRecycleStatus(status) {
+    const map = { 1: "pending_receive", 2: "pending_visit", 3: "completed", 4: "cancelled" };
+    return map[status] || "pending_receive";
+  },
+
+  // 兜底：使用模拟数据
+  _useMockData(targetType, cachedElectricOrder, cachedOtherOrder) {
+    if (targetType === "vehicle") {
+      const order = cachedElectricOrder || {
+        id: 1,
+        orderNo: "E20251223001",
+        frameNo: "1234567890ABCDEF",
+        storeName: "小牛电动车回收门店（城东店）",
+        carType: "磷酸铁锂三元锂 (48V，60V，72V)",
+        batteryType: "锂电池",
+        batteryNum: 2,
+        createTime: "2025-12-23 10:00:00",
+        status: "pending_quote",
+        cancelTime: "",
+        quotePrice: "",
+        photos: {}
+      };
+      this.setData({ order: order, isElectricOrder: true });
+    } else {
+      const order = cachedOtherOrder || {
+        id: 1,
+        orderNo: "W20251223001",
+        recycleType: "废纸+废金属",
+        visitTime: "2025-12-24 09:00-11:00",
+        recyclerName: "李四",
+        createTime: "2025-12-23 10:30:00",
+        status: "pending_visit",
+        cancelTime: "",
+        quotePrice: "50元",
+        photos: {}
+      };
+      this.setData({ order: order, isElectricOrder: false });
     }
   },
 

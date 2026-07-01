@@ -1,0 +1,126 @@
+<!-- 订单详情 -->
+<view class="page-container">
+  <block wx:if="{{!loading}}">
+    <view class="status-bar">
+      <view class="status-badge" style="background-color: {{orderType === 'vehicle' ? (order.status === 1 ? '#FF9800' : order.status === 2 ? '#2196F3' : order.status === 3 ? '#9C27B0' : order.status === 4 ? '#4CAF50' : order.status === 5 ? '#2196F3' : order.status === 6 ? '#1B5E20' : '#9E9E9E') : (order.status === 1 ? '#FF9800' : order.status === 2 ? '#2196F3' : order.status === 3 ? '#1B5E20' : '#9E9E9E')}};">
+        {{orderType === 'vehicle' ? (order.status === 1 ? '待接单' : order.status === 2 ? '待上门' : order.status === 3 ? '待确认价格' : order.status === 4 ? '已成交' : order.status === 5 ? '待打款' : order.status === 6 ? '已完成' : '已取消') : (order.status === 1 ? '待接单' : order.status === 2 ? '待上门' : order.status === 3 ? '已完成' : '已取消')}}
+      </view>
+    </view>
+
+    <view class="order-type-title">{{orderType === 'vehicle' ? '电动车回收单' : '废品回收单'}}</view>
+
+    <view class="card info-card">
+      <view class="card-header">
+        <view class="title">订单信息</view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <view class="label">订单编号</view>
+          <view class="value">{{order.orderNo || '-'}}</view>
+        </view>
+        <block wx:if="{{orderType === 'vehicle'}}">
+          <view class="info-row">
+            <view class="label">车架号</view>
+            <view class="value">{{order.frameNo || '-'}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">车辆类型</view>
+            <view class="value">{{order.vehicleType || '-'}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">电池类型</view>
+            <view class="value">{{order.batteryType || '-'}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">电池数量</view>
+            <view class="value">{{order.batteryCount || '0'}}个</view>
+          </view>
+          <view class="info-row" wx:if="{{storeName}}">
+            <view class="label">所属门店</view>
+            <view class="value">{{storeName}}</view>
+          </view>
+          <view class="info-row" wx:if="{{storeAddress}}">
+            <view class="label">门店地址</view>
+            <view class="value">{{storeAddress}}</view>
+          </view>
+        </block>
+        <block wx:if="{{orderType === 'waste'}}">
+          <view class="info-row">
+            <view class="label">回收品类</view>
+            <view class="value">{{order.recycleCategory || '-'}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">回收类型</view>
+            <view class="value">{{order.recycleType || '-'}}</view>
+          </view>
+          <view class="info-row" wx:if="{{order.recycleDesc}}">
+            <view class="label">描述</view>
+            <view class="value">{{order.recycleDesc}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{order.totalAmount || order.offerPrice || order.payAmount}}">
+      <view class="card-header">
+        <view class="title">金额信息</view>
+      </view>
+      <view class="card-body">
+        <view class="info-row" wx:if="{{order.offerPrice && order.offerPrice > 0}}">
+          <view class="label">回收报价</view>
+          <view class="value price">¥{{order.offerPrice}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.totalAmount && order.totalAmount > 0}}">
+          <view class="label">成交金额</view>
+          <view class="value price">¥{{order.totalAmount}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.payAmount && order.payAmount > 0}}">
+          <view class="label">打款金额</view>
+          <view class="value price">¥{{order.payAmount}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.recyclerCommission && order.recyclerCommission > 0}}">
+          <view class="label">佣金</view>
+          <view class="value price">¥{{order.recyclerCommission}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-header">
+        <view class="title">时间记录</view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <view class="label">创建时间</view>
+          <view class="value">{{order.createTime || '-'}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.completeTime}}">
+          <view class="label">完成时间</view>
+          <view class="value">{{order.completeTime}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.cancelTime}}">
+          <view class="label">取消时间</view>
+          <view class="value">{{order.cancelTime}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{order.cancelReason}}">
+      <view class="card-header">
+        <view class="title">取消原因</view>
+      </view>
+      <view class="card-body">
+        <view class="cancel-reason">{{order.cancelReason}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{orderType === 'vehicle' && storePhone}}">
+      <view class="card-header">
+        <view class="title">联系门店</view>
+      </view>
+      <view class="card-body">
+        <button class="btn-primary" bindtap="callStore">📞 拨打门店电话</button>
+      </view>
+    </view>
+  </block>
+</view>

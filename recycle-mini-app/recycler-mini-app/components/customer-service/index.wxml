@@ -1,0 +1,10 @@
+<view class="menu-section">
+  <view class="list-item" bindtap="callPhone">
+    <view class="label">📞 客服电话</view>
+    <view class="arrow">→</view>
+  </view>
+  <button class="list-item contact-btn" open-type="contact" session-from="客户咨询">
+    <view class="label">💬 在线客服</view>
+    <view class="arrow">→</view>
+  </button>
+</view>

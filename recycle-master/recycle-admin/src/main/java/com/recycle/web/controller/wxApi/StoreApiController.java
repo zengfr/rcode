@@ -16,6 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 
 @Tag(name = "门店关接口", description = "门店信息相关接口")
 @RestController
@@ -69,6 +72,22 @@ public class StoreApiController extends BaseController {
     {
         tStoreService.updateTStore(storeParam.toStore(storeParam));
         return storeParam;
+    }
+
+    @Operation(summary = "获取门店列表")
+    @Parameter(name = "status", description = "门店状态：待审核、已通过、已拒绝、已解约，不传则查询全部")
+    @GetMapping("/list")
+    @ResponseBody
+    public AjaxResult list(@RequestParam(required = false) String status)
+    {
+        TStore query = new TStore();
+        query.setStatus(status);
+        List<TStore> storeList = tStoreService.selectTStoreList(query);
+        TStoreParam storeParam = new TStoreParam();
+        List<TStoreParam> paramList = storeList.stream()
+                .map(storeParam::toStoreParam)
+                .collect(Collectors.toList());
+        return AjaxResult.success(paramList);
     }
 
     @Operation(summary = "门店审核")

@@ -20,6 +20,9 @@ public class TWxUserParam
     @Schema(title = "小程序openid")
     private String openid;
 
+    @Schema(title = "应用类型：user-用户端 store-门店端")
+    private String apptype;
+
     @Schema(title = "公众号openid")
     private String gzhOpenId;
 
@@ -91,6 +94,16 @@ public class TWxUserParam
     public String getOpenid() 
     {
         return openid;
+    }
+
+    public void setApptype(String apptype)
+    {
+        this.apptype = apptype;
+    }
+
+    public String getApptype()
+    {
+        return apptype;
     }
 
     public String getGzhOpenId() {

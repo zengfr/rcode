@@ -8,7 +8,9 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.springframework.beans.BeanUtils;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Schema(description = "回收订单")
 public class TRecycleOrderParam
@@ -414,5 +416,15 @@ public class TRecycleOrderParam
         TRecycleOrderParam recycleOrderParam = new TRecycleOrderParam();
         BeanUtils.copyProperties(recycleOrder,recycleOrderParam);
         return recycleOrderParam;
+    }
+
+    public List<TRecycleOrderParam> toRecycleOrderParamList(List<TRecycleOrder> list){
+        List<TRecycleOrderParam> resultList = new ArrayList<>();
+        if(list != null && !list.isEmpty()){
+            for(TRecycleOrder item : list){
+                resultList.add(toRecycleOrderParam(item));
+            }
+        }
+        return resultList;
     }
 }

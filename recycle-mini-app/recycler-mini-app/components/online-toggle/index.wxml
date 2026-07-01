@@ -1,0 +1,4 @@
+<view class="online-switch" bindtap="toggle">
+  <view class="switch-dot {{isOnline === 1 ? 'online' : 'offline'}}"></view>
+  <text>{{isOnline === 1 ? onlineText : offlineText}}</text>
+</view>

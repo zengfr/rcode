@@ -1,3 +1,5 @@
+const app = getApp()
+
 Page({
   data: {
     selectedStore: {},
@@ -31,18 +33,22 @@ Page({
   },
 
   onLoad(options) {
-    // 获取缓存数据
+    // 获取缓存数据（首次加载）
     const selectedStore = wx.getStorageSync("selectedStore") || {};
     const userInfo = wx.getStorageSync("userInfo") || {};
     const idCardImgs = wx.getStorageSync("idCardImgs") || {};
-    const signatureImg = wx.getStorageSync("signatureImg") || "";
 
     this.setData({
       selectedStore,
       userInfo,
-      idCardImgs,
-      signatureImg
+      idCardImgs
     });
+  },
+
+  onShow() {
+    // 每次页面显示时重新读取签名（从签名页 navigateBack 返回后会触发）
+    const signatureImg = wx.getStorageSync("signatureImg") || "";
+    this.setData({ signatureImg });
   },
 
   // 选择门店
@@ -109,6 +115,28 @@ Page({
     });
   },
 
+  // 上传单个图片到服务器
+  uploadFileAsync(filePath) {
+    return new Promise((resolve, reject) => {
+      wx.uploadFile({
+        url: app.globalData.urlBase + "/upload/file",
+        filePath: filePath,
+        name: "file",
+        success: (res) => {
+          const data = JSON.parse(res.data);
+          if (data.code === 0) {
+            resolve(data.url || data.data);
+          } else {
+            reject(new Error(data.msg || "图片上传失败"));
+          }
+        },
+        fail: (err) => {
+          reject(err);
+        }
+      });
+    });
+  },
+
   // 提交订单
   submitOrder(e) {
     const formData = e.detail.value;
@@ -147,38 +175,80 @@ Page({
       wx.showToast({ title: "请完成电子签名", icon: "none" });
       return;
     }
+    if (!selectedStore.id) {
+      wx.showToast({ title: "门店信息异常，请重新选择", icon: "none" });
+      return;
+    }
 
-    // 组装订单数据
-    const orderData = {
-      orderNo: "E" + new Date().getTime(),
-      frameNo: formData.frameNo,
-      storeName: selectedStore.name,
-      carType: selectedCarType,
-      userName: formData.userName,
-      batteryType: selectedBatteryType,
-      batteryNum: formData.batteryNum,
-      imgList,
-      signatureImg,
-      createTime: new Date().toLocaleString(),
-      status: "pending_quote",
-      quotePrice: "",
-      cancelTime: ""
-    };
+    // 获取当前用户ID
+    const userInfo = wx.getStorageSync("userInfo");
+    if (!userInfo || !userInfo.id) {
+      wx.showToast({ title: "用户信息异常，请重新登录", icon: "none" });
+      return;
+    }
 
-    // 模拟提交订单
     wx.showLoading({ title: "提交中..." });
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({ title: "订单提交成功", icon: "success" });
 
-      // 清除缓存
-      wx.removeStorageSync("selectedStore");
-      wx.removeStorageSync("signatureImg");
+    // 上传所有图片（车辆正面、侧面、车架号、电池、补充照片、签名）
+    const uploadTasks = [];
+    const imgTypes = ["front", "side", "frame", "battery", "supplement"];
+    imgTypes.forEach((type) => {
+      if (imgList[type]) {
+        uploadTasks.push(this.uploadFileAsync(imgList[type]));
+      }
+    });
+    // 上传签名图片
+    uploadTasks.push(this.uploadFileAsync(signatureImg));
 
-      // 跳转订单列表
-      wx.navigateTo({
-        url: "/pages/order/electricOrder/electricOrder"
+    Promise.all(uploadTasks)
+      .then((urls) => {
+        // urls按上传顺序排列，最后一个是签名图片
+        const signatureUrl = urls[urls.length - 1];
+        const vehiclePhotoUrls = urls.slice(0, urls.length - 1);
+
+        const orderData = {
+          userId: userInfo.id,
+          storeId: selectedStore.id,
+          frameNo: formData.frameNo,
+          vehicleType: selectedCarType,
+          batteryType: selectedBatteryType,
+          batteryCount: Number(formData.batteryNum),
+          vehiclePhotos: JSON.stringify(vehiclePhotoUrls),
+          status: 1  // 1=待报价
+        };
+
+        wx.request({
+          url: app.globalData.urlBase + "/order/addOrderVehicle",
+          method: "POST",
+          header: { "content-type": "application/json" },
+          data: orderData,
+          success: (res) => {
+            wx.hideLoading();
+            if (res.data.code === 0) {
+              wx.showToast({ title: "订单提交成功", icon: "success" });
+              // 清除缓存
+              wx.removeStorageSync("selectedStore");
+              wx.removeStorageSync("signatureImg");
+              // 跳转订单列表
+              setTimeout(() => {
+                wx.navigateTo({
+                  url: "/pages/order/electricOrder/electricOrder"
+                });
+              }, 1500);
+            } else {
+              wx.showToast({ title: res.data.msg || "提交失败", icon: "none" });
+            }
+          },
+          fail: () => {
+            wx.hideLoading();
+            wx.showToast({ title: "网络异常，请重试", icon: "none" });
+          }
+        });
+      })
+      .catch((err) => {
+        wx.hideLoading();
+        console.error("图片上传失败:", err);
+        wx.showToast({ title: "图片上传失败，请重试", icon: "none" });
       });
-    }, 1500);
   }
 });

@@ -6,6 +6,13 @@ Page({
   },
 
   onLoad(options) {
+    this.loadMineData();
+  },
+  onShow() {
+    // 从登录页返回后重新加载数据
+    this.loadMineData();
+  },
+  loadMineData() {
     if(app.isLogin('1')){
         this.getUserInfo();
     }
@@ -133,5 +140,23 @@ Page({
     wx.navigateTo({
       url: "/pages/mine/recyclerApply/recyclerApply"
     });
+  },
+
+  // 退出登录
+  logout() {
+    wx.showModal({
+      title: '提示',
+      content: '确定要退出登录吗？',
+      success: (res) => {
+        if (res.confirm) {
+          app.logout();
+        }
+      }
+    });
+  },
+
+  onPullDownRefresh() {
+    this.loadMineData();
+    wx.stopPullDownRefresh();
   },
 });

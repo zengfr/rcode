@@ -1,0 +1,8 @@
+.task-list { padding: 15rpx; }
+.task-card { cursor: pointer; }
+.load-more { text-align: center; padding: 30rpx; color: #999999; font-size: 14px; }
+
+/* 底部 tab-bar 占位 */
+.page-container {
+  padding-bottom: 120rpx;
+}

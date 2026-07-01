@@ -1,0 +1,37 @@
+/* pages/login/login.wxss */
+.login-view {
+  width: 100%;
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-view view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2E7D32;
+}
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #FFF;
+  border: 4rpx solid #E8F5E9;
+}
+.login-btn {
+  width: 460rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  border-radius: 44rpx;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}

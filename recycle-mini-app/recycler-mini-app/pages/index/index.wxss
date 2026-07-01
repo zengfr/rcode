@@ -1,0 +1,154 @@
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #1B5E20 0%, #2E7D32 35%, #F5F5F5 35%);
+  padding-bottom: 40rpx;
+}
+
+/* Logo 区域 */
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100rpx;
+  padding-bottom: 50rpx;
+}
+
+.logo-icon {
+  font-size: 80rpx;
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  background: #FFF;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 20rpx;
+}
+
+.app-name {
+  color: #FFF;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.app-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+/* 登录表单 */
+.login-form {
+  margin: 0 40rpx;
+  background: #FFF;
+  border-radius: 16rpx;
+  padding: 50rpx 35rpx 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.input-wrap {
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+/* 角色选择器 */
+.picker-field {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  font-size: 15px;
+  color: #999;
+  background: #F9F9F9;
+  border-radius: 8rpx;
+  border: 1rpx solid #E8E8E8;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-field.picker-selected {
+  color: #333;
+}
+
+.picker-placeholder {
+  color: #999;
+}
+
+.picker-arrow {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-top: 40rpx;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFF;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  border-radius: 44rpx;
+  border: none;
+}
+
+.login-btn[disabled] {
+  opacity: 0.6;
+}
+
+/* 角色说明 */
+.role-desc {
+  padding: 40rpx 40rpx;
+}
+
+.desc-title {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.desc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.desc-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.desc-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  width: 80rpx;
+  text-align: center;
+}
+
+.desc-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.desc-info {
+  font-size: 12px;
+  color: #999;
+}

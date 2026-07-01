@@ -1,3 +1,5 @@
+const app = getApp();
+
 Page({
   data: {
     realName: "",
@@ -15,13 +17,13 @@ Page({
 
   // 获取实名信息
   getRealNameInfo() {
-    // 模拟获取实名信息，实际项目从缓存/后台获取
-    const realName = wx.getStorageSync("realName") || "张三";
-    const idCardNo = wx.getStorageSync("idCardNo") || "110101199001011234";
-    this.setData({
-      realName,
-      idCardNo
-    });
+    const userInfo = wx.getStorageSync("userInfo");
+    if (userInfo) {
+      this.setData({
+        realName: userInfo.realName || userInfo.realAuthName || "",
+        idCardNo: userInfo.idCard || userInfo.idCardNo || ""
+      });
+    }
   },
 
   // 选择回收品类
@@ -37,9 +39,13 @@ Page({
   // 提交回收员申请
   submitRecyclerApply(e) {
     const formData = e.detail.value;
-    const { selectedRecycleTypes } = this.data;
+    const { selectedRecycleTypes, realName, idCardNo } = this.data;
 
     // 校验必填项
+    if (!realName) {
+      wx.showToast({ title: "请先完成实名认证", icon: "none" });
+      return;
+    }
     if (!formData.phone) {
       wx.showToast({ title: "请输入联系电话", icon: "none" });
       return;
@@ -49,15 +55,44 @@ Page({
       return;
     }
 
-    // 模拟提交申请
+    // 获取当前用户ID
+    const userInfo = wx.getStorageSync("userInfo");
+    if (!userInfo || !userInfo.id) {
+      wx.showToast({ title: "用户信息异常，请重新登录", icon: "none" });
+      return;
+    }
+
     wx.showLoading({ title: "申请提交中..." });
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({ title: "回收员申请提交成功，等待审核", icon: "success" });
-      // 返回上一页
-      setTimeout(() => {
-        wx.navigateBack();
-      }, 1500);
-    }, 2000);
+
+    const requestData = {
+      userId: userInfo.id,
+      realName: realName,
+      idCard: idCardNo,
+      phone: formData.phone,
+      applyDesc: selectedRecycleTypes.join("、")
+    };
+
+    wx.request({
+      url: app.globalData.urlBase + "/recycler/apply",
+      method: "POST",
+      data: requestData,
+      header: { "content-type": "application/json" },
+      success: (res) => {
+        wx.hideLoading();
+        if (res.data && res.data.realName) {
+          wx.showToast({ title: "回收员申请提交成功，等待审核", icon: "success" });
+          setTimeout(() => {
+            wx.navigateBack();
+          }, 1500);
+        } else {
+          wx.showToast({ title: (res.data && res.data.msg) || "提交失败", icon: "none" });
+        }
+      },
+      fail: (err) => {
+        wx.hideLoading();
+        console.error("回收员申请提交失败:", err);
+        wx.showToast({ title: "网络异常，请重试", icon: "none" });
+      }
+    });
   }
 });

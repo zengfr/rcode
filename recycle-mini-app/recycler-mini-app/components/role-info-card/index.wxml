@@ -1,0 +1,8 @@
+<view class="role-info-card">
+  <view class="avatar-wrap">
+    <view class="avatar">👤</view>
+  </view>
+  <view class="role-name">{{realName || roleName}}</view>
+  <view class="role-phone" wx:if="{{phone}}">{{phone}}</view>
+  <slot></slot>
+</view>

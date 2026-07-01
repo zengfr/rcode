@@ -1,0 +1,57 @@
+<view class="page-container">
+  <block wx:if="{{!transportStaffId && !loading}}">
+    <view class="empty-tip" style="height: 400rpx;">
+      <text>请先在首页绑定清运人员信息</text>
+    </view>
+  </block>
+
+  <block wx:if="{{transportStaffId}}">
+    <view class="green-header mine-header">
+      <view class="role-badge">🚛 清运人员</view>
+      <view class="avatar-wrap">
+        <view class="avatar">🚛</view>
+      </view>
+      <view class="role-name">{{staffInfo.realName || '清运人员'}}</view>
+      <view class="role-phone" wx:if="{{staffInfo.phone}}">联系电话:{{staffInfo.phone|| '未知'}}</view>
+      <view class="online-switch" bindtap="toggleOnlineStatus">
+        <view class="switch-dot {{isOnline === 1 ? 'online' : 'offline'}}"></view>
+        <text>{{isOnline === 1 ? '工作中（点击下线）' : '已下线（点击上线）'}}</text>
+      </view>
+    </view>
+
+    <view class="data-section">
+      <view class="section-title">业务数据</view>
+      <view class="data-grid">
+        <view class="data-item">
+          <view class="data-value">{{businessData.totalTransportCount || 0}}</view>
+          <view class="data-label">累计清运</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value accent">{{businessData.todayTransportCount || 0}}</view>
+          <view class="data-label">今日清运</view>
+        </view>
+        <view class="data-item">
+          <view class="data-value">{{businessData.pendingCount || 0}}</view>
+          <view class="data-label">待清运</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <view class="list-item" bindtap="callPhone">
+        <view class="label">📞 平台客服电话</view>
+        <view class="arrow">→</view>
+      </view>
+      <button class="list-item contact-btn" open-type="contact" session-from="清运人员客服咨询">
+        <view class="label">💬 平台在线客服</view>
+        <view class="arrow">→</view>
+      </button>
+    </view>
+
+    <view class="logout-area">
+      <button class="logout-btn" bindtap="logout">退出登录</button>
+    </view>
+  </block>
+</view>
+
+<custom-tab-bar />

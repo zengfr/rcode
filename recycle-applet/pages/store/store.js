@@ -9,9 +9,9 @@ Page({
     this.getStoreList();
   },
 
-  // 获取门店列表
-  getStoreList() {
-    const storeList = [
+  // 模拟数据（仅接口失败时兜底使用）
+  mockStoreData() {
+    return [
       {
         id: 1,
         name: "小牛电动车回收门店（城东店）",
@@ -46,6 +46,48 @@ Page({
         longitude: 114.3155
       }
     ];
+  },
+
+  // 获取门店列表（优先走接口，失败时兜底使用模拟数据）
+  getStoreList() {
+    const app = getApp();
+    wx.request({
+      url: app.globalData.urlBase + "/store/list",
+      method: "GET",
+      data: { status: "已通过" },
+      header: { "content-type": "application/json" },
+      success: (res) => {
+        if (res.data && res.data.code === 0 && res.data.data) {
+          const apiData = res.data.data.map(item => ({
+            id: item.id,
+            name: item.storeName,
+            status: item.status === "已通过" ? "营业中" : item.status,
+            businessTime: item.businessHours || "",
+            distance: app.getDistance(item.latitude, item.longitude),
+            address: item.address || "",
+            phone: item.contactPhone || "",
+            latitude: item.latitude,
+            longitude: item.longitude
+          }));
+          this.setData({
+            storeList: apiData,
+            filterStoreList: apiData
+          });
+        } else {
+          // 接口返回异常，使用模拟数据兜底
+          this.useMockData();
+        }
+      },
+      fail: () => {
+        // 接口请求失败，使用模拟数据兜底
+        this.useMockData();
+      }
+    });
+  },
+
+  // 兜底：使用模拟数据
+  useMockData() {
+    const storeList = this.mockStoreData();
     this.setData({
       storeList,
       filterStoreList: storeList

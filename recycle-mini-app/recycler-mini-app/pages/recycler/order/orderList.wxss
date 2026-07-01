@@ -1,0 +1,21 @@
+/* 订单列表 */
+.order-list-container {
+  padding: 15rpx;
+}
+
+.order-card {
+  cursor: pointer;
+}
+
+.order-type-tag {
+  font-size: 11px;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #999999;
+  font-size: 14px;
+}

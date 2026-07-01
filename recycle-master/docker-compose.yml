@@ -46,6 +46,8 @@ services:
     networks:
       - s_net
     restart: unless-stopped
+    volumes:
+      - ./recycle-admin/target:/app
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8092/"]
       interval: 30s
