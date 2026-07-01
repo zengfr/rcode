@@ -35,6 +35,10 @@ public class TSalesman extends BaseEntity
     @Excel(name = "状态：1正常 0禁用")
     private Long status;
 
+    /** 是否在线 0否 1是 */
+    @Excel(name = "是否在线 0否 1是")
+    private Long isOnline;
+
     @Excel(name = "负责门店数量")
     private Long responsibleShopCount;
 
@@ -109,6 +113,16 @@ public class TSalesman extends BaseEntity
     public Long getStatus() 
     {
         return status;
+    }
+
+    public void setIsOnline(Long isOnline) 
+    {
+        this.isOnline = isOnline;
+    }
+
+    public Long getIsOnline() 
+    {
+        return isOnline;
     }
 
     public void setResponsibleShopCount(Long responsibleShopCount) 
@@ -187,6 +201,7 @@ public class TSalesman extends BaseEntity
             .append("realName", getRealName())
             .append("phone", getPhone())
             .append("status", getStatus())
+            .append("isOnline", getIsOnline())
             .append("responsibleShopCount", getResponsibleShopCount())
             .append("totalCommission", getTotalCommission())
             .append("bankName", getBankName())

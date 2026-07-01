@@ -1,0 +1,58 @@
+<view class="page-container">
+  <!-- 定位信息条 -->
+  <view class="location-bar">
+    <view class="location-icon">📍</view>
+    <view class="location-text">{{locationName}}</view>
+    <view class="location-refresh" bindtap="getLocation">重新定位</view>
+  </view>
+
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      class="tab-item {{currentTab === item ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item}}">
+      {{item}}
+    </view>
+  </view>
+
+  <view class="store-list" wx:if="{{storeList.length > 0}}">
+    <view class="card store-card" wx:for="{{storeList}}" wx:key="id">
+      <view class="card-header">
+        <view class="title">{{item.store_name || '未命名门店'}}</view>
+        <view class="status-tag" style="background-color: {{item.status === '待审核' ? '#FF9800' : item.status === '已通过' ? '#4CAF50' : '#F44336'}};">
+          {{item.status || '未知'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row" wx:if="{{item.brand_name}}">
+          <view class="label">品牌</view>
+          <view class="value">{{item.brand_name}}</view>
+        </view>
+        <view class="info-row">
+          <view class="label">地址</view>
+          <view class="value">{{item.address || '-'}}</view>
+        </view>
+        <view class="info-row" wx:if="{{item.contact_phone}}">
+          <view class="label">电话</view>
+          <view class="value">{{item.contact_phone}}</view>
+        </view>
+        <view class="info-row">
+          <view class="label">申请时间</view>
+          <view class="value">{{item.create_time || '-'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip">
+    <text wx:if="{{!loading}}">暂无{{currentTab}}的门店</text>
+  </view>
+
+  <view class="load-more" wx:if="{{hasMore && storeList.length > 0}}">
+    <text bindtap="loadMore">加载更多</text>
+  </view>
+</view>
+
+<custom-tab-bar />

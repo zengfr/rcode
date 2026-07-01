@@ -1,0 +1,67 @@
+<view class="detail-container">
+  <view class="card">
+    <view class="card-header">
+      <text class="order-no">订单编号：{{order.orderNo}}</text>
+      <text class="status-tag" style="background-color:{{app.getStatusColor(order.status)}}20;color:{{app.getStatusColor(order.status)}}">{{app.getStatusName(order.status)}}</text>
+    </view>
+    <view class="card-body">
+      <view class="info-row"><text class="label">车架号：</text><text class="value">{{order.frameNo}}</text></view>
+      <view class="info-row"><text class="label">车辆类型：</text><text class="value">{{order.vehicleType}}</text></view>
+      <view class="info-row"><text class="label">电池类型：</text><text class="value">{{order.batteryType}}</text></view>
+      <view class="info-row"><text class="label">电池数量：</text><text class="value">{{order.batteryCount}}个</text></view>
+      <view class="info-row"><text class="label">下单时间：</text><text class="value">{{order.createTime}}</text></view>
+      <view class="info-row" wx:if="{{order.cancelTime}}"><text class="label">取消时间：</text><text class="value">{{order.cancelTime}}</text></view>
+      <view class="info-row" wx:if="{{order.cancelReason}}"><text class="label">取消原因：</text><text class="value">{{order.cancelReason}}</text></view>
+      <view class="info-row" wx:if="{{order.offerPrice}}"><text class="label">参考价格：</text><text class="value">¥{{order.offerPrice}}</text></view>
+      <view class="info-row" wx:if="{{order.totalAmount}}"><text class="label">成交价格：</text><text class="value">¥{{order.totalAmount}}</text></view>
+    </view>
+  </view>
+
+  <!-- 待确认价格时显示报价操作 -->
+  <view class="price-section" wx:if="{{order.status === 3}}">
+    <view class="section-title">★ 确认成交价格</view>
+    <view class="price-card">
+      <view class="price-row" wx:if="{{order.offerPrice}}">
+        <text class="price-label">回收员参考价：</text>
+        <text class="price-value">¥{{order.offerPrice}}</text>
+      </view>
+      <view class="price-row">
+        <text class="price-label">成交价格：</text>
+        <input class="price-input" type="digit" value="{{dealPrice}}" placeholder="请输入成交价格" bindinput="onDealPriceInput" />
+        <text class="unit">元</text>
+      </view>
+    </view>
+    <button class="submit-btn" bindtap="confirmDeal">已 成 交</button>
+  </view>
+
+  <!-- 订单进度 -->
+  <view class="timeline-card" wx:if="{{order.status !== 3}}">
+    <view class="section-title">订单进度</view>
+    <view class="timeline">
+      <view class="tl-item done">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已下单 {{order.createTime}}</text>
+      </view>
+      <view class="tl-item {{order.status >= 2 ? 'done' : ''}}">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已接单</text>
+      </view>
+      <view class="tl-item {{order.status >= 3 ? 'done' : ''}}">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已计价</text>
+      </view>
+      <view class="tl-item {{order.status >= 4 ? 'done' : ''}}">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已成交 {{order.totalAmount ? '¥'+order.totalAmount : ''}}</text>
+      </view>
+      <view class="tl-item {{order.status >= 5 ? 'done' : ''}}">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已拉货</text>
+      </view>
+      <view class="tl-item {{order.status >= 6 ? 'done' : ''}}">
+        <view class="tl-dot"></view>
+        <text class="tl-text">已完成</text>
+      </view>
+    </view>
+  </view>
+</view>

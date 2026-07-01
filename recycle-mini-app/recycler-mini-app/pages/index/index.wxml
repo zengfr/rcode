@@ -1,0 +1,63 @@
+<!-- 回收工作台登录页 -->
+<view class="login-page">
+  <!-- Logo区域 -->
+  <view class="logo-area">
+    <view class="logo-icon">♻️</view>
+    <text class="app-name">回收平台工作台</text>
+    <text class="app-desc">回收员 · 业务员 · 清运人员</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <!-- 角色选择 -->
+    <view class="input-wrap">
+      <text class="input-label">选择角色</text>
+      <picker
+        mode="selector"
+        range="{{roleList}}"
+        range-key="label"
+        value="{{roleIndex}}"
+        bindchange="onRoleChange"
+      >
+        <view class="picker-field {{roleType ? 'picker-selected' : ''}}">
+          <text wx:if="{{roleType}}">{{roleList[roleIndex].label}}</text>
+          <text wx:else class="picker-placeholder">请选择角色类型</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="doLogin" loading="{{loading}}" disabled="{{loading}}">
+      微信快捷登录
+    </button>
+  </view>
+
+  <!-- 角色说明 -->
+  <view class="role-desc">
+    <view class="desc-title">支持的角色类型</view>
+    <view class="desc-list">
+      <view class="desc-item">
+        <view class="desc-icon">🛵</view>
+        <view class="desc-text">
+          <view class="desc-name">回收员</view>
+          <view class="desc-info">电动车回收、废品回收</view>
+        </view>
+      </view>
+      <view class="desc-item">
+        <view class="desc-icon">🏪</view>
+        <view class="desc-text">
+          <view class="desc-name">业务员</view>
+          <view class="desc-info">门店审核、佣金管理</view>
+        </view>
+      </view>
+      <view class="desc-item">
+        <view class="desc-icon">🚛</view>
+        <view class="desc-text">
+          <view class="desc-name">清运人员</view>
+          <view class="desc-info">清运任务管理</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

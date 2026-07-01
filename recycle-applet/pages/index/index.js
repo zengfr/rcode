@@ -2,14 +2,56 @@ const app = getApp()
 Page({
   data: {
     bannerList: [],
-    menuList: []
+    menuList: [],
+    locationName: '定位中...'
   },
   onLoad(options) {
     // 初始化数据
-    // app.getSetting();
-    if(app.isLogin('1')){
-        this.getHomeConfig();
+    this.getLocation();
+    this.loadHomeData();
+  },
+  onShow() {
+    // 从登录页返回后重新加载数据
+    this.loadHomeData();
+  },
+
+  // 获取定位
+  getLocation() {
+    let that = this;
+    wx.getLocation({
+      type: 'gcj02',
+      success: (res) => {
+        app.globalData.latitude = res.latitude;
+        app.globalData.longitude = res.longitude;
+        wx.request({
+          url: 'https://apis.map.qq.com/ws/geocoder/v1/',
+          data: {
+            location: `${res.latitude},${res.longitude}`,
+            key: 'YOUR_TENCENT_MAP_KEY'
+          },
+          success: (geoRes) => {
+            if (geoRes.data.status === 0) {
+              const addr = geoRes.data.result.formatted_addresses.recommend || geoRes.data.result.address;
+              that.setData({ locationName: addr });
+              app.globalData.locationName = addr;
+            } else {
+              that.setData({ locationName: `${res.latitude.toFixed(2)},${res.longitude.toFixed(2)}` });
+            }
+          },
+          fail: () => {
+            that.setData({ locationName: `定位成功${res.latitude.toFixed(2)},${res.longitude.toFixed(2)}，解析地址失败` });
+          }
+        });
+      },
+      fail: () => {
+        that.setData({ locationName: '请授权定位' });
       }
+    });
+  },
+  loadHomeData() {
+    if (app.isLogin('1')) {
+      this.getHomeConfig();
+    }
   },
   getHomeConfig: function() {
     wx.request({
@@ -17,7 +59,9 @@ Page({
         data: {},
         header: {"content-type": "application/json"},
         success: (res) =>  {
+          console.log(res);
           let rtnData = res.data.data;
+          
           this.setData({
             bannerList: rtnData.imgList,
             menuList: rtnData.configList

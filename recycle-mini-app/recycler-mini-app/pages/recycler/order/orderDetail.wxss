@@ -1,0 +1,35 @@
+/* 订单详情 */
+.status-bar {
+  padding: 30rpx;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 15rpx 40rpx;
+  font-size: 16px;
+  border-radius: 30rpx;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+}
+
+.order-type-title {
+  font-size: 15px;
+  color: #666666;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.info-card {
+  margin: 15rpx;
+}
+
+.cancel-reason {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+}
+
+button {
+  margin: 0;
+}

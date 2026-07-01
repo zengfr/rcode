@@ -37,17 +37,17 @@
     <!-- 客服电话 -->
     <view class="func-item" bindtap="callService">
       <image src="/images/func/phone.png" class="func-icon"></image>
-      <text class="func-text">客服电话</text>
+      <text class="func-text">平台客服电话</text>
       <text class="func-desc">400-123-4567</text>
       <view class="arrow"></view>
     </view>
 
     <!-- 在线客服 -->
-    <view class="func-item" bindtap="openOnlineService">
+    <button class="func-item contact-btn" open-type="contact" session-from="平台客服咨询">
       <image src="/images/func/service.png" class="func-icon"></image>
-      <text class="func-text">在线客服</text>
+      <text class="func-text">平台在线客服</text>
       <view class="arrow"></view>
-    </view>
+    </button>
 
     <!-- 关于我们 -->
     <view class="func-item" bindtap="gotoAboutUs">
@@ -76,5 +76,12 @@
       <text class="func-text">回收员申请</text>
       <view class="arrow"></view>
     </view>
+
+    
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-area">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
   </view>
 </view>

@@ -1,3 +1,5 @@
+const app = getApp()
+
 Page({
   data: {
     wasteTypeList: [
@@ -64,6 +66,29 @@ Page({
     });
   },
 
+  // 上传单个图片到服务器
+  uploadFileAsync(filePath) {
+    return new Promise((resolve, reject) => {
+      wx.uploadFile({
+        url: app.globalData.urlBase + "/upload/file",
+        filePath: filePath,
+        name: "file",
+        success: (res) => {
+          console.log(res)
+          const data = JSON.parse(res.data);
+          if (data.code === 0) {
+            resolve(data.url || data.data);
+          } else {
+            reject(new Error(data.msg || "图片上传失败"));
+          }
+        },
+        fail: (err) => {
+          reject(err);
+        }
+      });
+    });
+  },
+
   // 提交订单
   submitOrder(e) {
     const formData = e.detail.value;
@@ -87,29 +112,59 @@ Page({
       return;
     }
 
-    // 组装订单数据
-    const orderData = {
-      orderNo: "W" + new Date().getTime(),
-      recycleType: selectedWasteTypes.join("、"),
-      visitTime: `${visitDate} ${visitTime}`,
-      wasteNum: formData.wasteNum || "未填写",
-      remark: formData.remark || "无",
-      wasteImgs,
-      createTime: new Date().toLocaleString(),
-      status: "pending_receive"
-    };
+    // 获取当前用户ID
+    const userInfo = wx.getStorageSync("userInfo");
+    if (!userInfo || !userInfo.id) {
+      wx.showToast({ title: "用户信息异常，请重新登录", icon: "none" });
+      return;
+    }
 
-    // 模拟提交订单
     wx.showLoading({ title: "提交中..." });
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({ title: "废品回收订单提交成功", icon: "success" });
-      // 跳转其他订单列表
-      setTimeout(() => {
-        wx.navigateTo({
-          url: "/pages/order/otherOrder/otherOrder"
+
+    // 先上传所有废品图片
+    const uploadTasks = wasteImgs.map((imgPath) => this.uploadFileAsync(imgPath));
+
+    Promise.all(uploadTasks)
+      .then((imgUrls) => {
+        // 组装订单数据提交到后端
+        const orderData = {
+          userId: userInfo.id,
+          orderType: 1,  // 1=废品
+          recycleType: selectedWasteTypes.join("、"),
+          recycleDesc: "数量: " + (formData.wasteNum || "未填写") + ", 备注: " + (formData.remark || "无"),
+          photosBefore: JSON.stringify(imgUrls),
+          scheduledTime: visitDate + " " + visitTime,
+          status: 1  // 1=待接单
+        };
+
+        wx.request({
+          url: app.globalData.urlBase + "/order/addRecycleOrder",
+          method: "POST",
+          header: { "content-type": "application/json" },
+          data: orderData,
+          success: (res) => {
+            wx.hideLoading();
+            if (res.data.code === 0) {
+              wx.showToast({ title: "废品回收订单提交成功", icon: "success" });
+              setTimeout(() => {
+                wx.navigateTo({
+                  url: "/pages/order/otherOrder/otherOrder"
+                });
+              }, 1500);
+            } else {
+              wx.showToast({ title: res.data.msg || "提交失败", icon: "none" });
+            }
+          },
+          fail: () => {
+            wx.hideLoading();
+            wx.showToast({ title: "网络异常，请重试", icon: "none" });
+          }
         });
-      }, 1500);
-    }, 1500);
+      })
+      .catch((err) => {
+        wx.hideLoading();
+        console.error("图片上传失败:", err);
+        wx.showToast({ title: "图片上传失败，请重试", icon: "none" });
+      });
   }
 });

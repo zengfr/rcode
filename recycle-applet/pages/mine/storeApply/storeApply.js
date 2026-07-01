@@ -1,7 +1,11 @@
+const app = getApp();
+
 Page({
   data: {
     storeImgs: [],
     storeAddress: "",
+    storeLatitude: null,
+    storeLongitude: null,
     licenseImg: "",
     contactIdImgs: {
       front: "",
@@ -45,7 +49,9 @@ Page({
     wx.chooseLocation({
       success: (res) => {
         this.setData({
-          storeAddress: res.address
+          storeAddress: res.address,
+          storeLatitude: res.latitude,
+          storeLongitude: res.longitude
         });
       },
       fail: () => {
@@ -80,10 +86,32 @@ Page({
     });
   },
 
+  // 上传单个文件到服务器，返回 Promise
+  uploadFileAsync(filePath) {
+    return new Promise((resolve, reject) => {
+      wx.uploadFile({
+        url: app.globalData.urlBase + "/upload/file",
+        filePath: filePath,
+        name: "file",
+        success: (res) => {
+          const data = JSON.parse(res.data);
+          if (data.code === 0) {
+            resolve(data.url || data.data);
+          } else {
+            reject(new Error(data.msg || "上传失败"));
+          }
+        },
+        fail: (err) => {
+          reject(err);
+        }
+      });
+    });
+  },
+
   // 提交门店申请
   submitStoreApply(e) {
     const formData = e.detail.value;
-    const { storeImgs, storeAddress, licenseImg, contactIdImgs } = this.data;
+    const { storeImgs, storeAddress, storeLatitude, storeLongitude, licenseImg, contactIdImgs } = this.data;
 
     // 校验必填项
     if (!formData.storeName) {
@@ -119,15 +147,83 @@ Page({
       return;
     }
 
-    // 模拟提交申请
+    // 获取当前用户ID
+    const userInfo = wx.getStorageSync("userInfo");
+    if (!userInfo || !userInfo.id) {
+      wx.showToast({ title: "用户信息异常，请重新登录", icon: "none" });
+      return;
+    }
+
     wx.showLoading({ title: "提交中..." });
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({ title: "门店申请提交成功，等待审核", icon: "success" });
-      // 返回上一页
-      setTimeout(() => {
-        wx.navigateBack();
-      }, 1500);
-    }, 2000);
+
+    // 上传所有图片，获取图片URL
+    const uploadTasks = [];
+
+    // 上传门店图片
+    storeImgs.forEach((imgPath) => {
+      uploadTasks.push(this.uploadFileAsync(imgPath));
+    });
+
+    // 上传营业执照
+    uploadTasks.push(this.uploadFileAsync(licenseImg));
+
+    // 上传联系人身份证正反面
+    uploadTasks.push(this.uploadFileAsync(contactIdImgs.front));
+    uploadTasks.push(this.uploadFileAsync(contactIdImgs.back));
+
+    Promise.all(uploadTasks)
+      .then((urls) => {
+        // urls 顺序：storeImgs..., licenseImg, idFront, idBack
+        const storeImgCount = storeImgs.length;
+        const storeImgUrls = urls.slice(0, storeImgCount).join(",");
+        const licenseUrl = urls[storeImgCount];
+        const idFrontUrl = urls[storeImgCount + 1];
+        const idBackUrl = urls[storeImgCount + 2];
+
+        // 提交门店申请数据
+        const requestData = {
+          userId: userInfo.id,
+          storeName: formData.storeName,
+          storeImg: storeImgUrls,
+          brandName: formData.brandName,
+          address: storeAddress,
+          latitude: storeLatitude,
+          longitude: storeLongitude,
+          contactName: formData.contactName,
+          contactPhone: formData.storePhone,
+          businessLicense: licenseUrl,
+          idCardFront: idFrontUrl,
+          idCardBack: idBackUrl
+        };
+
+        return new Promise((resolve, reject) => {
+          wx.request({
+            url: app.globalData.urlBase + "/store/apply",
+            method: "POST",
+            data: requestData,
+            header: { "content-type": "application/json" },
+            success: (res) => {
+              if (res.data && res.data.storeName) {
+                resolve(res.data);
+              } else {
+                reject(new Error((res.data && res.data.msg) || "提交失败"));
+              }
+            },
+            fail: reject
+          });
+        });
+      })
+      .then(() => {
+        wx.hideLoading();
+        wx.showToast({ title: "门店申请提交成功，等待审核", icon: "success" });
+        setTimeout(() => {
+          wx.navigateBack();
+        }, 1500);
+      })
+      .catch((err) => {
+        wx.hideLoading();
+        console.error("门店申请提交失败:", err);
+        wx.showToast({ title: err.message || "提交失败，请重试", icon: "none" });
+      });
   }
 });

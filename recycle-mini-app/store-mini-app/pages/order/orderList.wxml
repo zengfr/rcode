@@ -1,0 +1,38 @@
+<!-- 未登录体验提示 -->
+<view class="login-tip-bar" wx:if="{{!isLogin}}">
+  <text class="login-tip-text">您正在浏览体验，登录后可查看完整订单</text>
+  <view class="login-tip-btn" bindtap="goLogin">去登录</view>
+</view>
+
+<scroll-view scroll-x class="status-tabs">
+  <view class="tab-item {{activeStatusIndex === index ? 'active' : ''}}"
+        wx:for="{{statusTabs}}" wx:key="status" bindtap="changeStatus" data-index="{{index}}">
+    <text>{{item.name}}</text>
+    <text class="badge" wx:if="{{statusCounts[item.key] > 0}}">{{statusCounts[item.key]}}</text>
+  </view>
+</scroll-view>
+
+<view class="order-container">
+  <block wx:for="{{orderList}}" wx:key="id">
+    <view class="card" bindtap="gotoDetail" data-order="{{item}}">
+      <view class="card-header">
+        <text class="order-no">订单编号：{{item.orderNo}}</text>
+        <text class="status-tag" style="background-color: {{app.getStatusColor(item.status)}}20; color: {{app.getStatusColor(item.status)}}">{{app.getStatusName(item.status)}}</text>
+      </view>
+      <view class="card-body">
+        <view class="info-row"><text class="label">车架号：</text><text class="value">{{item.frameNo}}</text></view>
+        <view class="info-row"><text class="label">车辆类型：</text><text class="value">{{item.vehicleType}}</text></view>
+        <view class="info-row"><text class="label">电池类型/数量：</text><text class="value">{{item.batteryType}} / {{item.batteryCount}}个</text></view>
+        <view class="info-row"><text class="label">下单时间：</text><text class="value">{{item.createTime}}</text></view>
+      </view>
+      <view class="card-footer">
+        <button class="op-btn primary" catchtap="gotoDetail" data-order="{{item}}">查看详情</button>
+        <button class="op-btn danger" wx:if="{{item.status === 1}}" catchtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty-tip" wx:if="{{orderList.length === 0}}">
+    <text>暂无{{statusTabs[activeStatusIndex].name}}订单</text>
+  </view>
+</view>

@@ -142,17 +142,21 @@ loginCheck() {
         title: '请先登录！',
         icon: 'error',
       });
-      let url ="../login/login";
-      if(type=="2"){
-        url ="../../login/login";
-      }
       setTimeout(function() {
-        wx.navigateTo({ url: url,});
+        wx.navigateTo({ url: '/pages/login/login' });
       }, 1000);
       return false;
     }else{
       return true;
     }
+  },
+
+  // 退出登录（清除缓存回登录页）
+  logout() {
+    wx.removeStorageSync('userInfo');
+    this.globalData.userInfo = {};
+    this.globalData.isRealName = false;
+    wx.reLaunch({ url: '/pages/login/login' });
   },
   successTip: function(text){
     wx.showToast({

@@ -38,6 +38,9 @@ public class WxUserApiController extends BaseController {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    /** 用户端应用类型标识 */
+    private static final String APPTYPE_USER = "user";
+
     @Operation(summary = "小程序登录")
     @ResponseBody
     @GetMapping(value="/login")
@@ -59,7 +62,11 @@ public class WxUserApiController extends BaseController {
         // 根据小程序穿过来的code想这个url发送请求
         String url = "https://api.weixin.qq.com/sns/jscode2session";
         String param = "appid=" + appid + "&secret=" + secret + "&js_code=" + code + "&grant_type=authorization_code";
-        // 发送请求，返回Json字符串
+        
+
+        try {
+
+            // 发送请求，返回Json字符串
         String str = HttpUtils.sendGet(url, param);
         // 转成Json对象 获取openid
         JSONObject jsonObject = JSONObject.parseObject(str);
@@ -68,7 +75,6 @@ public class WxUserApiController extends BaseController {
         //获取会话密钥（session_key）
         String session_key = jsonObject.get("session_key").toString();
 
-        try {
             String result = AesUtils.decrypt(encryptedData, session_key, iv, "UTF-8");
             if (StringUtils.isNotEmpty(result)) {
                 TWxUser tWxUser = tWxUserService.selectTWxUserByOpenId(openid);
@@ -86,6 +92,7 @@ public class WxUserApiController extends BaseController {
             }
         } catch (Exception e) {
             e.printStackTrace();
+             return AjaxResult.error("登录异常！"+e.getMessage());
         }
         return  AjaxResult.success("登录成功",wxUser);
     }
@@ -93,6 +100,7 @@ public class WxUserApiController extends BaseController {
     public TWxUser initWxUser(TWxUser wxUser,String result,String openid){
         JSONObject userInfo = JSONObject.parseObject(result);
         wxUser.setOpenid(openid);
+        wxUser.setApptype(APPTYPE_USER);
         String newNickName = userInfo.getString("nickName");
         String nickName = wxUser.getNickname();
         if("微信用户".equals(nickName) || StringUtils.isEmpty(nickName)){

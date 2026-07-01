@@ -22,7 +22,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectTSalesmanVo">
-        select id, user_id, real_name, phone, status, responsible_shop_count, total_commission, bank_name, bank_account, apply_desc, apply_status, apply_time, pass_time,create_time from t_salesman
+        select id, user_id, real_name, phone, status, is_online, responsible_shop_count, total_commission, bank_name, bank_account, apply_desc, apply_status, apply_time, pass_time,create_time from t_salesman
     </sql>
 
     <select id="selectTSalesmanList" parameterType="TSalesman" resultMap="TSalesmanResult">
@@ -55,6 +55,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="realName != null">real_name,</if>
             <if test="phone != null">phone,</if>
             <if test="status != null">status,</if>
+            <if test="isOnline != null">is_online,</if>
             <if test="responsibleShopCount != null">responsible_shop_count,</if>
             <if test="totalCommission != null">total_commission,</if>
             <if test="bankName != null">bank_name,</if>
@@ -70,6 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="realName != null">#{realName},</if>
             <if test="phone != null">#{phone},</if>
             <if test="status != null">#{status},</if>
+            <if test="isOnline != null">#{isOnline},</if>
             <if test="bankName != null">#{bankName},</if>
             <if test="bankAccount != null">#{bankAccount},</if>
             <if test="applyDesc != null">#{applyDesc},</if>
@@ -89,6 +91,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="realName != null">real_name = #{realName},</if>
             <if test="phone != null">phone = #{phone},</if>
             <if test="status != null">status = #{status},</if>
+            <if test="isOnline != null">is_online = #{isOnline},</if>
             <if test="responsibleShopCount != null">responsible_shop_count = #{responsibleShopCount},</if>
             <if test="totalCommission != null">total_commission = #{totalCommission},</if>
             <if test="bankName != null">bank_name = #{bankName},</if>

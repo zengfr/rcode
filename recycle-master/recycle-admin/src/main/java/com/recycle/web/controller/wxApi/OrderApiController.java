@@ -76,6 +76,25 @@ public class OrderApiController extends BaseController {
         return orderVehicleParam.toOrderVehicleParam(tOrderVehicleService.selectTOrderVehicleById(id));
     }
 
+    @Operation(summary = "电动车订单列表查询")
+    @Parameter(name = "userId", description = "用户ID（必填）", required = true)
+    @Parameter(name = "status", description = "订单状态（可选）：1=待报价, 2=待打款, 3=已成交, 4=已取消")
+    @GetMapping("/vehicleOrderList")
+    @ResponseBody
+    public AjaxResult vehicleOrderList(@RequestParam Long userId,
+                                        @RequestParam(required = false) Long status)
+    {
+        TOrderVehicle query = new TOrderVehicle();
+        query.setUserId(userId);
+        if (status != null && status > 0) {
+            query.setStatus(status);
+        }
+        List<TOrderVehicle> list = tOrderVehicleService.selectTOrderVehicleList(query);
+        TOrderVehicleParam param = new TOrderVehicleParam();
+        List<TOrderVehicleParam> resultList = param.toOrderVehicleParamList(list);
+        return AjaxResult.success(resultList);
+    }
+
     @Operation(summary = "新增回收订单")
     @PostMapping("/addRecycleOrder")
     @ResponseBody
@@ -106,6 +125,25 @@ public class OrderApiController extends BaseController {
     {
         TRecycleOrderParam recycleOrderParam = new TRecycleOrderParam();
         return recycleOrderParam.toRecycleOrderParam(tRecycleOrderService.selectTRecycleOrderById(id));
+    }
+
+    @Operation(summary = "回收订单列表查询")
+    @Parameter(name = "userId", description = "用户ID（必填）", required = true)
+    @Parameter(name = "status", description = "订单状态（可选）：1=待接单, 2=待上门, 3=已完成, 4=已取消")
+    @GetMapping("/recycleOrderList")
+    @ResponseBody
+    public AjaxResult recycleOrderList(@RequestParam Long userId,
+                                        @RequestParam(required = false) Long status)
+    {
+        TRecycleOrder query = new TRecycleOrder();
+        query.setUserId(userId);
+        if (status != null && status > 0) {
+            query.setStatus(status);
+        }
+        List<TRecycleOrder> list = tRecycleOrderService.selectTRecycleOrderList(query);
+        TRecycleOrderParam param = new TRecycleOrderParam();
+        List<TRecycleOrderParam> resultList = param.toRecycleOrderParamList(list);
+        return AjaxResult.success(resultList);
     }
 
     @Operation(summary = "取消订单")

@@ -1,0 +1,31 @@
+.sub-tabs {
+  display: flex;
+  background-color: #FFF;
+  border-radius: 10rpx;
+  margin-bottom: 25rpx;
+  overflow: hidden;
+}
+.sub-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 15px;
+  color: #666;
+  border-bottom: 2rpx solid transparent;
+}
+.sub-tab.active {
+  color: #2E7D32;
+  border-bottom-color: #2E7D32;
+  font-weight: 600;
+}
+.form-section {
+  margin-bottom: 30rpx;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+  border-left: 4rpx solid #2E7D32;
+}

@@ -1,0 +1,100 @@
+<view class="form-container">
+  <!-- 子Tab -->
+  <view class="sub-tabs">
+    <view class="sub-tab {{activeTab === 'vehicle' ? 'active' : ''}}" bindtap="switchTab" data-tab="vehicle">车辆信息</view>
+    <view class="sub-tab {{activeTab === 'battery' ? 'active' : ''}}" bindtap="switchTab" data-tab="battery">电池信息</view>
+  </view>
+
+  <!-- 车辆信息表单 -->
+  <view wx:if="{{activeTab === 'vehicle'}}">
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>车架号</text>
+      <input class="input" placeholder="请输入车架号" value="{{frameNo}}" bindinput="onFrameNoInput" />
+    </view>
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>车辆类型（电瓶数）</text>
+      <picker bindchange="onVehicleTypeChange" value="{{vehicleTypeIndex}}" range="{{vehicleTypes}}">
+        <view class="picker-box"><text class="picker-text {{vehicleType ? 'selected' : ''}}">{{vehicleType || '请选择车辆类型'}}</text><text>▼</text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>具体车型</text>
+      <picker bindchange="onModelChange" value="{{modelIndex}}" range="{{modelTypes}}">
+        <view class="picker-box"><text class="picker-text {{modelType ? 'selected' : ''}}" style="{{modelType ? modelStyles[modelIndex] : ''}}">{{modelType || '请选择具体车型'}}</text><text>▼</text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>电池类型</text>
+      <picker bindchange="onBatteryTypeChange" value="{{batteryTypeIndex}}" range="{{batteryTypes}}">
+        <view class="picker-box"><text class="picker-text {{batteryType ? 'selected' : ''}}">{{batteryType || '请选择电池类型'}}</text><text>▼</text></view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>电池数量</text>
+      <input class="input" type="number" placeholder="请输入电池数量" value="{{batteryCount}}" bindinput="onBatteryCountInput" />
+    </view>
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>照片</text>
+      <view class="upload-list">
+        <view class="upload-item" bindtap="choosePhoto" data-field="photoFront"><text class="upload-title">正前脸</text>
+          <image class="upload-img" src="{{photoFront || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+        <view class="upload-item" bindtap="choosePhoto" data-field="photoSide"><text class="upload-title">侧前脸</text>
+          <image class="upload-img" src="{{photoSide || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+        <view class="upload-item" bindtap="choosePhoto" data-field="photoFrame"><text class="upload-title">车架号</text>
+          <image class="upload-img" src="{{photoFrame || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+        <view class="upload-item" bindtap="choosePhoto" data-field="photoBattery"><text class="upload-title">电池照</text>
+          <image class="upload-img" src="{{photoBattery || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="label">身份证</text>
+      <view class="upload-list">
+        <view class="upload-item" bindtap="choosePhoto" data-field="idCardFront"><text class="upload-title">正面(自动)</text>
+          <image class="upload-img" src="{{idCardFront || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+        <view class="upload-item" bindtap="choosePhoto" data-field="idCardBack"><text class="upload-title">反面(自动)</text>
+          <image class="upload-img" src="{{idCardBack || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+        <view class="upload-item" bindtap="choosePhoto" data-field="photoSupplement"><text class="upload-title">补充材料</text>
+          <image class="upload-img" src="{{photoSupplement || '/images/tab/add.png'}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+    <button class="submit-btn" bindtap="submitOrder">提 交 订 单</button>
+  </view>
+
+  <!-- 电池信息表单 -->
+  <view wx:if="{{activeTab === 'battery'}}">
+    <view class="form-section">
+      <text class="section-title">铅酸电池</text>
+      <view class="form-item">
+        <text class="label"><text class="required">*</text>4A款数量</text>
+        <input class="input" type="number" placeholder="请输入数量" value="{{leadAcidCount}}" bindinput="onLeadAcidCountInput" />
+      </view>
+      <view class="form-item">
+        <text class="label"><text class="required">*</text>4A款单价(元)</text>
+        <input class="input" type="digit" placeholder="请输入单价" value="{{leadAcidPrice}}" bindinput="onLeadAcidPriceInput" />
+      </view>
+    </view>
+    <view class="form-section">
+      <text class="section-title">锂电池</text>
+      <view class="form-item">
+        <text class="label"><text class="required">*</text>型号</text>
+        <input class="input" placeholder="如铝60V50A" value="{{lithiumModel}}" bindinput="onLithiumModelInput" />
+      </view>
+      <view class="form-item">
+        <text class="label"><text class="required">*</text>数量</text>
+        <input class="input" type="number" placeholder="请输入数量" value="{{lithiumCount}}" bindinput="onLithiumCountInput" />
+      </view>
+      <view class="form-item">
+        <text class="label"><text class="required">*</text>单价(元)</text>
+        <input class="input" type="digit" placeholder="请输入单价" value="{{lithiumPrice}}" bindinput="onLithiumPriceInput" />
+      </view>
+    </view>
+    <button class="submit-btn" bindtap="submitOrder">提 交</button>
+  </view>
+</view>

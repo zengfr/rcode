@@ -1,0 +1,22 @@
+.menu-section {
+  margin-top: 15rpx;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 25rpx;
+  background-color: #FFFFFF;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.list-item .label {
+  font-size: 15px;
+  color: #333333;
+}
+
+.list-item .arrow {
+  font-size: 16px;
+  color: #CCCCCC;
+}

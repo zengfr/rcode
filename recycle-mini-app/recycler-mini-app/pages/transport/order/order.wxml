@@ -1,0 +1,62 @@
+<view class="page-container">
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      class="tab-item {{currentTab === item ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item}}">
+      {{item}}
+    </view>
+  </view>
+
+  <view class="task-list" wx:if="{{taskList.length > 0}}">
+    <view class="card task-card" wx:for="{{taskList}}" wx:key="id">
+      <view class="card-header">
+        <view class="title">任务单号：{{item.task_no || '-'}}</view>
+        <view class="status-tag" style="background-color: {{item.status === 2 ? '#2196F3' : '#1B5E20'}};">
+          {{item.statusName || '-'}}
+        </view>
+      </view>
+      <view class="card-body">
+        <view class="info-row" wx:if="{{item.store_name}}">
+          <view class="label">门店</view>
+          <view class="value">{{item.store_name}}</view>
+        </view>
+        <view class="info-row">
+          <view class="label">车辆</view>
+          <view class="value">{{item.vehicle_count || 0}} 辆</view>
+        </view>
+        <view class="info-row">
+          <view class="label">电瓶</view>
+          <view class="value">{{item.battery_count || 0}} 个</view>
+        </view>
+        <view class="info-row">
+          <view class="label">创建时间</view>
+          <view class="value">{{item.create_time || '-'}}</view>
+        </view>
+        <view class="info-row" wx:if="{{item.scheduled_time}}">
+          <view class="label">计划时间</view>
+          <view class="value">{{item.scheduled_time}}</view>
+        </view>
+        <view class="info-row" wx:if="{{item.actual_time}}">
+          <view class="label">完成时间</view>
+          <view class="value">{{item.actual_time}}</view>
+        </view>
+      </view>
+      <view class="card-footer" wx:if="{{item.status === 2}}">
+        <button class="submit-btn" bindtap="completeTask" data-id="{{item.id}}" style="width: auto; margin: 0;">确认完成</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip">
+    <text wx:if="{{!loading}}">暂无{{currentTab}}的任务</text>
+  </view>
+
+  <view class="load-more" wx:if="{{hasMore && taskList.length > 0}}">
+    <text bindtap="loadMore">加载更多</text>
+  </view>
+</view>
+
+<custom-tab-bar />

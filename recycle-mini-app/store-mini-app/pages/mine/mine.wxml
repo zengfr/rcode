@@ -1,0 +1,67 @@
+<view class="mine-page">
+  <!-- 未登录 -->
+  <view class="login-area" wx:if="{{!isLogin}}">
+    <view class="login-tips">
+      <image class="login-avatar" src="/images/logo.png" mode="aspectFill" />
+      <text class="login-text">登录后可查看门店信息</text>
+      <button class="login-btn" bindtap="goLogin">立即登录</button>
+    </view>
+  </view>
+
+  <!-- 已登录 -->
+  <block wx:if="{{isLogin}}">
+    <!-- 门店头部 -->
+    <view class="store-header">
+      <image class="store-avatar" src="{{storeInfo.storeImg || ''}}" mode="aspectFill" />
+      <text class="store-name">{{storeInfo.storeName || '未设置门店名称'}}</text>
+      <text class="brand-tag" wx:if="{{storeInfo.brandName}}">{{storeInfo.brandName}}</text>
+    </view>
+
+    <!-- 门店信息 -->
+    <view class="card">
+      <view class="section-title">门店信息</view>
+      <view class="info-row"><text class="label">📍 门店地址</text><text class="value">{{storeInfo.address || '未填写'}}</text></view>
+      <view class="info-row"><text class="label">🕐 营业时间</text><text class="value">{{storeInfo.businessHours || '未填写'}}</text></view>
+      <view class="info-row"><text class="label">👤 联 系 人</text><text class="value">{{storeInfo.contactPerson || '未填写'}}</text></view>
+      <view class="info-row tap" bindtap="callStorePhone">
+        <text class="label">📞 联系电话</text><text class="value">{{storeInfo.contactPhone || '未填写'}}</text><text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 业务数据 -->
+    <view class="card">
+      <view class="section-title">业务数据</view>
+      <view class="data-grid">
+        <view class="data-item">
+          <text class="data-val">¥{{storeData.currentAmount || 0}}</text>
+          <text class="data-label">现有车辆款</text>
+          <text class="data-sub">{{storeData.currentVehicles || 0}}辆</text>
+        </view>
+        <view class="data-item">
+          <text class="data-val">¥{{storeData.totalDealAmount || 0}}</text>
+          <text class="data-label">累计回收款</text>
+          <text class="data-sub">{{storeData.totalDealCount || 0}}单</text>
+        </view>
+        <view class="data-item">
+          <text class="data-val">¥{{storeData.profitAmount || 0}}</text>
+          <text class="data-label">盈利金额</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 平台客服 -->
+    <view class="card">
+      <view class="menu-item" bindtap="callPlatformService">
+        <text class="menu-text">📞 平台客服电话</text><text class="arrow">→</text>
+      </view>
+      <button class="menu-item contact-btn" open-type="contact" session-from="门店客服咨询">
+        <text class="menu-text">💬 平台在线客服</text><text class="arrow">→</text>
+      </button>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-area">
+      <button class="logout-btn" bindtap="logout">退出登录</button>
+    </view>
+  </block>
+</view>

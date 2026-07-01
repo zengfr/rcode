@@ -91,6 +91,21 @@
   background-color: #E8F5E9;
   color: #2E7D32;
 }
+
+/* 在线客服按钮：去掉 button 默认样式，与普通列表项一致 */
+.contact-btn {
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  text-align: left;
+  line-height: normal;
+  font-weight: normal;
+  box-sizing: border-box;
+}
+.contact-btn::after {
+  border: none;
+}
+
 .arrow{
     width: 20rpx;
     height: 20rpx;
@@ -102,3 +117,24 @@
     position: absolute;
     right: 30rpx;
   }
+
+/* 退出登录 */
+.logout-text {
+  color: #E53935;
+}
+
+.logout-area {
+  padding: 40rpx 30rpx 60rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFF;
+  background: linear-gradient(135deg, #E53935, #C62828);
+  border-radius: 44rpx;
+  border: none;
+}

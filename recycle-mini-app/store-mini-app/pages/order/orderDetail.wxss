@@ -1,0 +1,108 @@
+.detail-container {
+  width: 100%;
+  padding: 15rpx;
+  box-sizing: border-box;
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.status-tag {
+  font-size: 14px;
+  padding: 6rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+  border-left: 4rpx solid #2E7D32;
+}
+
+.price-section {
+  margin-top: 25rpx;
+}
+
+.price-card {
+  background-color: #FFFFFF;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  font-size: 14px;
+}
+
+.price-label {
+  color: #666;
+  width: 170rpx;
+}
+
+.price-value {
+  color: #F44336;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price-input {
+  flex: 1;
+  height: 70rpx;
+  border: 1rpx solid #2E7D32;
+  border-radius: 8rpx;
+  padding: 0 15rpx;
+  font-size: 16px;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.unit {
+  color: #666;
+}
+
+.timeline-card {
+  margin-top: 25rpx;
+  background-color: #FFFFFF;
+  border-radius: 10rpx;
+  padding: 25rpx;
+}
+
+.timeline {
+  padding-left: 20rpx;
+}
+
+.tl-item {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 30rpx;
+  position: relative;
+  opacity: 0.4;
+}
+
+.tl-item.done {
+  opacity: 1;
+}
+
+.tl-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  margin-right: 20rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+
+.tl-item:not(.done) .tl-dot {
+  background-color: #E0E0E0;
+}
+
+.tl-text {
+  font-size: 14px;
+  color: #333;
+}

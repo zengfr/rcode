@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "custom-tab-bar": "/custom-tab-bar/index"
+  },
+  "navigationBarTitleText": "门店审核",
+  "enablePullDownRefresh": true
+}

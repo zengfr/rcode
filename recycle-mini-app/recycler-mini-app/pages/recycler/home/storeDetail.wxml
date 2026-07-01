@@ -1,0 +1,113 @@
+<!-- 门店列表/详情页 -->
+<view class="page-container">
+
+  <!-- 门店列表模式 -->
+  <block wx:if="{{mode === 'list'}}">
+    <view class="section-header">
+      <view class="section-title">附近门店</view>
+    </view>
+    <view wx:if="{{storeList.length > 0}}">
+      <view class="card store-card" wx:for="{{storeList}}" wx:key="id" bindtap="goToStoreDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <view class="title">{{item.store_name}}</view>
+          <view class="status-tag" style="background-color: #4CAF50;">营业中</view>
+        </view>
+        <view class="card-body">
+          <view class="info-row" wx:if="{{item.brand_name}}">
+            <view class="label">品牌</view>
+            <view class="value">{{item.brand_name}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">待回收</view>
+            <view class="value highlight">{{item.vehicleCount || 0}}辆车</view>
+          </view>
+          <view class="info-row" wx:if="{{item.distance}}">
+            <view class="label">距离</view>
+            <view class="value">{{item.distance}}km</view>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="btn-primary" catchtap="openNavigation" data-lat="{{item.latitude}}" data-lng="{{item.longitude}}" data-name="{{item.store_name}}">导航</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-tip">
+      <text>暂无待回收的门店</text>
+    </view>
+  </block>
+
+  <!-- 门店详情模式 -->
+  <block wx:if="{{mode === 'detail'}}">
+    <view class="store-info">
+      <view class="store-title">{{store.storeName}}</view>
+      <view class="store-tags">
+        <view class="tag" wx:if="{{store.brandName}}">{{store.brandName}}</view>
+        <view class="tag direct" wx:if="{{store.isSelfOperated === '1' || store.isSelfOperated === '是'}}">直营</view>
+        <view class="tag" style="background-color: #4CAF50; color: #FFFFFF;" wx:if="{{store.businessHours}}">营业中</view>
+      </view>
+      <view class="store-meta">
+        <view class="meta-item">📍 {{store.address || '暂无地址'}}</view>
+        <view class="meta-item" wx:if="{{store.businessHours}}">🕐 {{store.businessHours}}</view>
+        <view class="meta-item" wx:if="{{store.contactPhone}}">📞 {{store.contactPhone}}</view>
+      </view>
+      <view class="store-actions">
+        <view class="action-btn" bindtap="callPhone">
+          <text>📞 电话</text>
+        </view>
+        <view class="action-btn" bindtap="openNavigation">
+          <text>🧭 导航</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="vehicles-section" wx:if="{{vehicles.length > 0}}">
+      <view class="section-header">
+        <view class="section-title">待回收车辆（{{vehicles.length}}辆）</view>
+        <view class="select-all" bindtap="toggleSelectAll">
+          <view class="checkbox {{selectAll ? 'checked' : ''}}"></view>
+          <text>全选</text>
+        </view>
+      </view>
+
+      <view class="vehicle-card card" wx:for="{{vehicles}}" wx:key="id">
+        <view class="vehicle-check" bindtap="toggleCheck" data-id="{{item.id}}">
+          <view class="checkbox {{checkedIds.indexOf(item.id) > -1 ? 'checked' : ''}}"></view>
+        </view>
+        <view class="vehicle-info">
+          <view class="info-row">
+            <view class="label">车架号</view>
+            <view class="value">{{item.frameNo}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">车辆类型</view>
+            <view class="value">{{item.vehicleType}}</view>
+          </view>
+          <view class="info-row">
+            <view class="label">电池</view>
+            <view class="value">{{item.batteryType}} / {{item.batteryCount}}个</view>
+          </view>
+          <view class="info-row" wx:if="{{item.status}}">
+            <view class="label">状态</view>
+            <view class="value">
+              <view class="status-tag" style="background-color: {{item.status === 2 ? '#2196F3' : '#4CAF50'}};">
+                {{item.status === 2 ? '待上门' : '已成交'}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-tip">
+      <text>暂无待回收车辆</text>
+    </view>
+
+    <view class="bottom-bar" wx:if="{{checkedIds.length > 0}}">
+      <view class="bar-info">
+        已选 <text class="num">{{totalVehicles}}</text> 辆车 | <text class="num">{{totalBatteries}}</text> 个电瓶
+      </view>
+      <view class="btn-primary bar-btn" bindtap="confirmRecovery">确认已回收</view>
+    </view>
+  </block>
+
+</view>

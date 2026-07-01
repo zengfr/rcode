@@ -32,6 +32,10 @@ public class TSalesmanParam
     @Schema(title = "状态",description ="1正常 0禁用")
     private Long status;
 
+    /** 是否在线 0否 1是 */
+    @Schema(title = "是否在线",description ="0否 1是")
+    private Long isOnline;
+
     @Schema(title = "负责门店数量")
     private Long responsibleShopCount;
 
@@ -106,6 +110,16 @@ public class TSalesmanParam
     public Long getStatus() 
     {
         return status;
+    }
+
+    public void setIsOnline(Long isOnline) 
+    {
+        this.isOnline = isOnline;
+    }
+
+    public Long getIsOnline() 
+    {
+        return isOnline;
     }
 
     public void setResponsibleShopCount(Long responsibleShopCount) 
@@ -184,6 +198,7 @@ public class TSalesmanParam
             .append("realName", getRealName())
             .append("phone", getPhone())
             .append("status", getStatus())
+            .append("isOnline", getIsOnline())
             .append("responsibleShopCount", getResponsibleShopCount())
             .append("totalCommission", getTotalCommission())
             .append("bankName", getBankName())
