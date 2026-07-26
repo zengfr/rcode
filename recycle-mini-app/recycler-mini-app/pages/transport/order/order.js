@@ -32,10 +32,10 @@ Page({
     const transportStaffId = app.globalData.roleId;
     if (!transportStaffId) return;
 
-    const status = this.data.currentTab === '清运中' ? 2 : 3;
+    const status = this.data.currentTab === '清运中'? 2 : 3;
     const apiPrefix = app.getApiPrefix();
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/transportTaskList',
       data: {
         transportStaffId: transportStaffId,
@@ -62,12 +62,12 @@ Page({
     const taskId = e.currentTarget.dataset.id;
     wx.showModal({
       title: '确认完成',
-      content: '确认该清运任务已完成？',
+      content: '确认该清运任务已完成?',
       success: (modalRes) => {
         if (modalRes.confirm) {
           const apiPrefix = app.getApiPrefix();
           app.loading();
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + apiPrefix + '/completeTask',
             data: {
               taskId: taskId,

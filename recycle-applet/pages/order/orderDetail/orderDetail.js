@@ -48,9 +48,9 @@ Page({
       ? "/order/getVehicleOrderById/" + targetId
       : "/order/getRecycleOrderById/" + targetId;
 
-    wx.showLoading({ title: "加载中..." });
+    wx.showLoading({ title: "加载..." });
 
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPath,
       method: "GET",
       header: { "content-type": "application/json" },
@@ -64,13 +64,11 @@ Page({
             isElectricOrder: targetType === "vehicle"
           });
         } else {
-          // 接口返回异常，兜底使用模拟数据
           this._useMockData(targetType, cachedElectricOrder, cachedOtherOrder);
         }
       },
       fail: () => {
         wx.hideLoading();
-        // 网络异常，兜底使用模拟数据
         console.warn("订单详情接口请求失败，使用模拟数据兜底");
         this._useMockData(targetType, cachedElectricOrder, cachedOtherOrder);
       }
@@ -80,7 +78,8 @@ Page({
   // 格式化订单详情
   _formatOrderDetail(data, orderType) {
     if (orderType === "vehicle") {
-      return {
+      const mappedStatus = this._mapVehicleStatus(data.status);
+      const order = {
         id: data.id,
         orderNo: data.orderNo || ("E" + data.id),
         frameNo: data.frameNo || "",
@@ -89,39 +88,59 @@ Page({
         batteryType: data.batteryType || "",
         batteryNum: data.batteryCount || data.batteryNum || 0,
         createTime: data.createTime || "",
-        status: this._mapVehicleStatus(data.status),
+        status: mappedStatus,
         cancelTime: data.cancelTime || "",
-        quotePrice: data.quotePrice ? data.quotePrice + "元" : "",
+        cancelReason: data.cancelReason || "",
+        quotePrice: data.offerPrice ? data.offerPrice + "元" : "",
+        totalAmount: data.totalAmount || 0,
+        payAmount: data.payAmount || 0,
+        isPaid: data.isPaid || 0,
+        completeTime: data.completeTime || "",
+        payTime: data.payTime || "",
         photos: data.vehiclePhotos ? JSON.parse(data.vehiclePhotos) : {},
         userName: data.userName || "",
         userPhone: data.userPhone || ""
       };
+      order._statusName = this.getStatusName(mappedStatus);
+      order._statusColor = this.getStatusColor(mappedStatus);
+      return order;
     } else {
-      return {
+      const mappedStatus = this._mapRecycleStatus(data.status);
+      const order = {
         id: data.id,
         orderNo: data.orderNo || ("R" + data.id),
         recycleType: data.recycleType || "",
+        recycleCategory: data.recycleCategory || "",
         recyclerName: data.recyclerName || "",
         visitTime: data.visitTime || "",
         createTime: data.createTime || "",
-        status: this._mapRecycleStatus(data.status),
+        status: mappedStatus,
         cancelTime: data.cancelTime || "",
-        quotePrice: data.quotePrice ? data.quotePrice + "元" : "",
+        cancelReason: data.cancelReason || "",
+        quotePrice: data.offerPrice ? data.offerPrice + "元" : "",
+        totalAmount: data.totalAmount || 0,
+        payAmount: data.payAmount || 0,
+        isPaid: data.isPaid || 0,
+        completeTime: data.completeTime || "",
+        payTime: data.payTime || "",
         photos: data.photos ? JSON.parse(data.photos) : {},
         userName: data.userName || "",
         userPhone: data.userPhone || "",
         address: data.address || ""
       };
+      order._statusName = this.getStatusName(mappedStatus);
+      order._statusColor = this.getStatusColor(mappedStatus);
+      return order;
     }
   },
 
-  // 车辆状态码映射
+  // 车辆状态码映射（电动车订单7状态流程）
   _mapVehicleStatus(status) {
-    const map = { 1: "pending_quote", 3: "pending_pay", 4: "completed", 6: "completed", 7: "cancelled" };
-    return map[status] || "pending_quote";
+    const map = { 1: "pending_receive", 2: "pending_visit", 3: "pending_confirm", 4: "dealed", 5: "pending_pay", 6: "completed", 7: "cancelled" };
+    return map[status] || "pending_receive";
   },
 
-  // 回收订单状态码映射
+  // 回收订单状态码映射（回收订单4状态流程）
   _mapRecycleStatus(status) {
     const map = { 1: "pending_receive", 2: "pending_visit", 3: "completed", 4: "cancelled" };
     return map[status] || "pending_receive";
@@ -135,11 +154,11 @@ Page({
         orderNo: "E20251223001",
         frameNo: "1234567890ABCDEF",
         storeName: "小牛电动车回收门店（城东店）",
-        carType: "磷酸铁锂三元锂 (48V，60V，72V)",
+        carType: "磷酸铁锂三元",
         batteryType: "锂电池",
         batteryNum: 2,
         createTime: "2025-12-23 10:00:00",
-        status: "pending_quote",
+        status: "pending_receive",
         cancelTime: "",
         quotePrice: "",
         photos: {}
@@ -149,13 +168,13 @@ Page({
       const order = cachedOtherOrder || {
         id: 1,
         orderNo: "W20251223001",
-        recycleType: "废纸+废金属",
+        recycleType: "废纸+废金",
         visitTime: "2025-12-24 09:00-11:00",
         recyclerName: "李四",
         createTime: "2025-12-23 10:30:00",
         status: "pending_visit",
         cancelTime: "",
-        quotePrice: "50元",
+        quotePrice: "50",
         photos: {}
       };
       this.setData({ order: order, isElectricOrder: false });
@@ -166,48 +185,46 @@ Page({
   getStatusName(status) {
     if (this.data.isElectricOrder) {
       switch (status) {
-        case "pending_quote":
-          return "待报价";
-        case "pending_pay":
-          return "待打款";
-        case "completed":
-          return "已成交";
-        case "cancelled":
-          return "已取消";
-        default:
-          return "未知状态";
+        case "pending_receive":  return "待接单";
+        case "pending_visit":    return "待上门";
+        case "pending_confirm":  return "待确认价格";
+        case "dealed":           return "已成交";
+        case "pending_pay":      return "待打款";
+        case "completed":        return "已完成";
+        case "cancelled":        return "已取消";
+        default:                 return "未知状态";
       }
     } else {
       switch (status) {
-        case "pending_receive":
-          return "待接单";
-        case "pending_visit":
-          return "待上门";
-        case "completed":
-          return "已成交";
-        case "cancelled":
-          return "已取消";
-        default:
-          return "未知状态";
+        case "pending_receive":  return "待接单";
+        case "pending_visit":    return "待上门";
+        case "completed":        return "已完成";
+        case "cancelled":        return "已取消";
+        default:                 return "未知状态";
       }
     }
   },
 
   // 获取订单状态颜色
   getStatusColor(status) {
-    switch (status) {
-      case "pending_quote":
-      case "pending_receive":
-        return "color:#FF9800;";
-      case "pending_pay":
-      case "pending_visit":
-        return "color:#2196F3;";
-      case "completed":
-        return "color:#2E7D32;";
-      case "cancelled":
-        return "color:#F44336;";
-      default:
-        return "color:#666666;";
+    if (this.data.isElectricOrder) {
+      switch (status) {
+        case "pending_receive":  return "color:#FF9800;";
+        case "pending_visit":    return "color:#2196F3;";
+        case "pending_confirm":  return "color:#9C27B0;";
+        case "dealed":           return "color:#4CAF50;";
+        case "pending_pay":      return "color:#2196F3;";
+        case "completed":        return "color:#1B5E20;";
+        case "cancelled":        return "color:#9E9E9E;";
+        default:                 return "color:#666666;";
+      }
     }
-  },
+    switch (status) {
+      case "pending_receive":  return "color:#FF9800;";
+      case "pending_visit":    return "color:#2196F3;";
+      case "completed":        return "color:#1B5E20;";
+      case "cancelled":        return "color:#9E9E9E;";
+      default:                 return "color:#666666;";
+    }
+  }
 });

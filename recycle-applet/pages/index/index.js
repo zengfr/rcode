@@ -3,15 +3,15 @@ Page({
   data: {
     bannerList: [],
     menuList: [],
-    locationName: '定位中...'
+    locationName: '定位�?..'
   },
   onLoad(options) {
-    // 初始化数据
+    // 初始化数�?
     this.getLocation();
     this.loadHomeData();
   },
   onShow() {
-    // 从登录页返回后重新加载数据
+    // 从登录页返回后重新加载数�?
     this.loadHomeData();
   },
 
@@ -23,7 +23,7 @@ Page({
       success: (res) => {
         app.globalData.latitude = res.latitude;
         app.globalData.longitude = res.longitude;
-        wx.request({
+        app.request({
           url: 'https://apis.map.qq.com/ws/geocoder/v1/',
           data: {
             location: `${res.latitude},${res.longitude}`,
@@ -54,7 +54,7 @@ Page({
     }
   },
   getHomeConfig: function() {
-    wx.request({
+    app.request({
         url: app.globalData.urlBase + "/home/config",
         data: {},
         header: {"content-type": "application/json"},

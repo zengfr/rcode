@@ -2,7 +2,7 @@ const app = getApp();
 
 Page({
   data: {
-    locationName: '定位中...',
+    locationName: '定位...',
     wastePendingCount: 0,
     evStoreCount: 0,
     recyclerId: null,
@@ -30,8 +30,8 @@ Page({
       success: (res) => {
         app.globalData.latitude = res.latitude;
         app.globalData.longitude = res.longitude;
-        // 逆地理编码获取地名
-        wx.request({
+        // 逆地理编码获取地�?
+        app.request({
           url: 'https://apis.map.qq.com/ws/geocoder/v1/',
           data: {
             location: `${res.latitude},${res.longitude}`,
@@ -67,8 +67,8 @@ Page({
 
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
 
-    // 加载废品待接单数量
-    wx.request({
+    // 加载废品待接单数�?
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/wasteOrderList',
       data: { pageNum: 1, pageSize: 1 },
       method: 'GET',
@@ -79,8 +79,8 @@ Page({
       }
     });
 
-    // 加载电动车门店数量
-    wx.request({
+    // 加载电动车门店数�?
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/storeList',
       data: { pageNum: 1, pageSize: 1 },
       method: 'GET',
@@ -95,7 +95,7 @@ Page({
     });
   },
 
-  // 进入电动车回收门店列表
+  // 进入电动车回收门店列�?
   goToEvStoreList() {
     wx.navigateTo({
       url: '/pages/recycler/home/storeDetail?mode=list'

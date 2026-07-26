@@ -17,13 +17,20 @@
     <view class="card" bindtap="gotoDetail" data-order="{{item}}">
       <view class="card-header">
         <text class="order-no">订单编号：{{item.orderNo}}</text>
-        <text class="status-tag" style="background-color: {{app.getStatusColor(item.status)}}20; color: {{app.getStatusColor(item.status)}}">{{app.getStatusName(item.status)}}</text>
+        <text class="status-tag" style="background-color: {{item._statusColor}}20; color: {{item._statusColor}}">{{item._statusName}}</text>
       </view>
       <view class="card-body">
         <view class="info-row"><text class="label">车架号：</text><text class="value">{{item.frameNo}}</text></view>
         <view class="info-row"><text class="label">车辆类型：</text><text class="value">{{item.vehicleType}}</text></view>
         <view class="info-row"><text class="label">电池类型/数量：</text><text class="value">{{item.batteryType}} / {{item.batteryCount}}个</text></view>
         <view class="info-row"><text class="label">下单时间：</text><text class="value">{{item.createTime}}</text></view>
+        <view class="info-row" wx:if="{{item.offerPrice && item.offerPrice > 0}}"><text class="label">门店报价：</text><text class="value">¥{{item.offerPrice}}</text></view>
+        <view class="info-row" wx:if="{{item.totalAmount && item.totalAmount > 0}}"><text class="label">成交金额：</text><text class="value">¥{{item.totalAmount}}</text></view>
+        <view class="info-row" wx:if="{{item.payAmount && item.payAmount > 0}}"><text class="label">打款金额：</text><text class="value">¥{{item.payAmount}}</text></view>
+        <view class="info-row" wx:if="{{item.isPaid == 1}}"><text class="label">打款状态：</text><text class="value" style="color:#4CAF50;">已打款</text></view>
+        <view class="info-row" wx:if="{{item.completeTime}}"><text class="label">完成时间：</text><text class="value">{{item.completeTime}}</text></view>
+        <view class="info-row" wx:if="{{item.cancelTime}}"><text class="label">取消时间：</text><text class="value">{{item.cancelTime}}</text></view>
+        <view class="info-row" wx:if="{{item.cancelReason}}"><text class="label">取消原因：</text><text class="value">{{item.cancelReason}}</text></view>
       </view>
       <view class="card-footer">
         <button class="op-btn primary" catchtap="gotoDetail" data-order="{{item}}">查看详情</button>

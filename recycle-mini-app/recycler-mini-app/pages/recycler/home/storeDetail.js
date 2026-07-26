@@ -26,7 +26,7 @@ Page({
   loadStoreList() {
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/storeList',
       data: { pageNum: 1, pageSize: 50 },
       method: 'GET',
@@ -50,13 +50,17 @@ Page({
   loadStoreDetail(storeId) {
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/storeDetail/' + storeId,
       method: 'GET',
       success: (res) => {
         if (res.data.code === 0) {
           const data = res.data.data;
           const vehicles = data.vehicles || [];
+          vehicles.forEach(v => {
+            v._statusName = app.getVehicleStatusName(v.status);
+            v._statusColor = app.getVehicleStatusColor(v.status);
+          });
           this.setData({
             store: {
               storeName: data.storeName,
@@ -129,12 +133,12 @@ Page({
     const { store, checkedIds } = this.data;
     wx.showModal({
       title: '确认回收',
-      content: `确认已回收 ${checkedIds.length} 辆车？`,
+      content: `确认已回�?${checkedIds.length} 辆车？`,
       success: (modalRes) => {
         if (modalRes.confirm) {
           app.loading();
           const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + apiPrefix + '/confirmRecovery',
             data: {
               vehicleIds: checkedIds,

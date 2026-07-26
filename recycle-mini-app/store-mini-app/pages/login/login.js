@@ -7,18 +7,18 @@ Page({
   },
 
   onLoad(options) {
-    // 不再预获取 code，改为每次登录时实时获取
+    // 不再预获�?code，改为每次登录时实时获取
   },
 
   onShow() {
-    // 从其他页面返回时重置状态
+    // 从其他页面返回时重置状�?
     const userInfo = wx.getStorageSync('userInfo');
     if (!userInfo) {
       this.setData({ code: '' });
     }
   },
 
-  // 获取微信用户信息（实时获取 code，避免 code 重复使用）
+  // 获取微信用户信息（实时获�?code，避�?code 重复使用�?
   getUserInfo: function (e) {
     app.loading();
 
@@ -35,7 +35,7 @@ Page({
         wx.getUserProfile({
           desc: '登录授权',
           success: (res) => {
-            wx.request({
+            app.request({
               url: app.globalData.urlBase + "/storeApp/login",
               data: {
                 "code": code,
@@ -48,7 +48,7 @@ Page({
                 wx.hideLoading();
                 if (res3.data.code === 0) {
                   const data = res3.data.data;
-                  // 保存用户信息（与用户端一致，存 userInfo）
+                  // 保存用户信息（与用户端一致，�?userInfo�?
                   wx.setStorageSync('userInfo', data.userInfo);
                   // 保存门店信息
                   if (data.storeId) {
@@ -60,10 +60,10 @@ Page({
                   setTimeout(() => {
                     const pages = getCurrentPages();
                     if (pages.length > 1) {
-                      // 从其他页面跳转来登录，返回上一页继续操作
+                      // 从其他页面跳转来登录，返回上一页继续操�?
                       wx.navigateBack();
                     } else {
-                      // 直接进入登录页，登录后进入首页
+                      // 直接进入登录页，登录后进入首�?
                       wx.switchTab({ url: '/pages/order/orderList' });
                     }
                   }, 500);

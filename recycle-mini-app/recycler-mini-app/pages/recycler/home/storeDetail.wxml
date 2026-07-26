@@ -89,8 +89,8 @@
           <view class="info-row" wx:if="{{item.status}}">
             <view class="label">状态</view>
             <view class="value">
-              <view class="status-tag" style="background-color: {{item.status === 2 ? '#2196F3' : '#4CAF50'}};">
-                {{item.status === 2 ? '待上门' : '已成交'}}
+              <view class="status-tag" style="background-color: {{item._statusColor}};">
+                {{item._statusName}}
               </view>
             </view>
           </view>

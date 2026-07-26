@@ -29,7 +29,7 @@ Page({
   loadOrderList() {
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/wasteOrderList',
       data: { pageNum: 1, pageSize: 50 },
       method: 'GET',
@@ -45,12 +45,14 @@ Page({
   loadOrderDetail(orderId) {
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/wasteOrderDetail/' + orderId,
       method: 'GET',
       success: (res) => {
         if (res.data.code === 0) {
           const order = res.data.data;
+          order._statusName = app.getWasteStatusName(order.status);
+          order._statusColor = app.getWasteStatusColor(order.status);
           this.setData({
             order: order,
             loading: false
@@ -81,7 +83,7 @@ Page({
           }
           app.loading();
           const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + apiPrefix + '/acceptWasteOrder',
             data: { orderId: this.data.orderId, recyclerId: recyclerId },
             method: 'POST',
@@ -120,7 +122,7 @@ Page({
     const recyclerId = app.globalData.roleId || app.globalData.recyclerId;
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/cancelWasteOrder',
       data: {
         orderId: this.data.orderId,
@@ -166,7 +168,7 @@ Page({
       sourceType: ['camera', 'album'],
       success: (res) => {
         const filePath = res.tempFilePaths[0];
-        wx.uploadFile({
+        app.uploadFile({
           url: app.globalData.urlBase + '/upload/upload',
           filePath: filePath,
           name: 'file',
@@ -188,7 +190,7 @@ Page({
   submitComplete() {
     const { offerPrice, payAmount, payVoucher, orderId } = this.data;
     if (!offerPrice || Number(offerPrice) <= 0) {
-      app.errorTip('请填写回收价格');
+      app.errorTip('请填写回收价');
       return;
     }
     if (!payAmount || Number(payAmount) <= 0) {
@@ -196,13 +198,13 @@ Page({
       return;
     }
     if (!payVoucher) {
-      app.errorTip('请上传打款凭证');
+      app.errorTip('请上传打款凭据');
       return;
     }
     const recyclerId = app.globalData.roleId || app.globalData.recyclerId;
     app.loading();
     const apiPrefix = app.getApiPrefix ? app.getApiPrefix() : '/recyclerApp';
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/completeWasteOrder',
       data: {
         orderId: orderId,

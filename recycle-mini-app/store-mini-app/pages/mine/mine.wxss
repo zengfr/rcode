@@ -59,6 +59,13 @@
   font-weight: 600;
   margin-bottom: 10rpx;
 }
+.store-id {
+  background-color: rgba(255,255,255,0.2);
+  color: #FFF;
+  font-size: 12px;
+  padding: 4rpx 20rpx;
+  border-radius: 20rpx;
+}
 .brand-tag {
   background-color: rgba(255,255,255,0.2);
   color: #FFF;

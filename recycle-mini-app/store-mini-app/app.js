@@ -3,6 +3,48 @@ App({
     this.loginCheck();
   },
 
+  // 带日志的请求封装（页面中通过 app.request(...) 调用）
+  request(options) {
+    const { url, method, data, header, success, fail, complete } = options;
+    console.log(`[API] >>> ${method || 'GET'} ${url}`, data || {});
+    wx.request({
+      url,
+      method,
+      data,
+      header: header || { 'content-type': 'application/json' },
+      success: (res) => {
+        console.log(`[API] <<< ${method || 'GET'} ${url}`, res.data);
+        success && success(res);
+      },
+      fail: (err) => {
+        console.error(`[API] xxx ${method || 'GET'} ${url}`, err);
+        fail && fail(err);
+      },
+      complete
+    });
+  },
+
+  // 带日志的上传封装（页面中通过 app.uploadFile(...) 调用）
+  uploadFile(options) {
+    const { url, filePath, name, formData, success, fail, complete } = options;
+    console.log(`[API] >>> UPLOAD ${url}`, { filePath, name, formData });
+    wx.uploadFile({
+      url,
+      filePath,
+      name,
+      formData,
+      success: (res) => {
+        console.log(`[API] <<< UPLOAD ${url}`, res.data);
+        success && success(res);
+      },
+      fail: (err) => {
+        console.error(`[API] xxx UPLOAD ${url}`, err);
+        fail && fail(err);
+      },
+      complete
+    });
+  },
+
   // 登录状态检查（与用户端一致，基于 userInfo 缓存）
   loginCheck() {
     let userInfo = wx.getStorageSync('userInfo');
@@ -89,16 +131,16 @@ App({
     }
   },
 
-  // 获取状态名称
+  // 获取状态名称（电动车回收订单 7 状态流）
   getStatusName(status) {
     const map = {
-      1: '待接单', 2: '待上门', 3: '待确认',
+      1: '待接单', 2: '待上门', 3: '待确认价格',
       4: '已成交', 5: '待打款', 6: '已完成', 7: '已取消'
     };
     return map[status] || '未知状态';
   },
 
-  // 获取状态颜色
+  // 获取状态颜色（电动车回收订单 7 状态流）
   getStatusColor(status) {
     const map = {
       1: '#FF9800', 2: '#2196F3', 3: '#9C27B0',

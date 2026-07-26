@@ -3,6 +3,48 @@ App({
         // this.getSetting();
         // this.loginCheck();
     },
+
+    // 带日志的请求封装（页面中通过 app.request(...) 调用）
+    request(options) {
+        const { url, method, data, header, success, fail, complete } = options;
+        console.log(`[API] >>> ${method || 'GET'} ${url}`, data || {});
+        wx.request({
+            url,
+            method,
+            data,
+            header: header || { 'content-type': 'application/json' },
+            success: (res) => {
+                console.log(`[API] <<< ${method || 'GET'} ${url}`, res.data);
+                success && success(res);
+            },
+            fail: (err) => {
+                console.error(`[API] xxx ${method || 'GET'} ${url}`, err);
+                fail && fail(err);
+            },
+            complete
+        });
+    },
+
+    // 带日志的上传封装（页面中通过 app.uploadFile(...) 调用）
+    uploadFile(options) {
+        const { url, filePath, name, formData, success, fail, complete } = options;
+        console.log(`[API] >>> UPLOAD ${url}`, { filePath, name, formData });
+        wx.uploadFile({
+            url,
+            filePath,
+            name,
+            formData,
+            success: (res) => {
+                console.log(`[API] <<< UPLOAD ${url}`, res.data);
+                success && success(res);
+            },
+            fail: (err) => {
+                console.error(`[API] xxx UPLOAD ${url}`, err);
+                fail && fail(err);
+            },
+            complete
+        });
+    },
 // 模拟登录判断角色
 loginCheck() {
     // 实际项目：请求后端接口获取身份

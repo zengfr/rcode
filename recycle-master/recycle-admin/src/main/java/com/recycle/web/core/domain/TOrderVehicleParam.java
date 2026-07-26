@@ -31,7 +31,7 @@ public class TOrderVehicleParam
     @NotBlank(message = "门店ID不能为空")
     private Long storeId;
 
-    @Schema(title = "状态",description ="1待报价 2待打款 3已成交 4已取消")
+    @Schema(title = "状态",description ="1待接单 2待上门 3待确认价格 4已成交 5待打款 6已完成 7已取消")
     private Long status;
 
     @Schema(title = "成交金额")
@@ -42,6 +42,10 @@ public class TOrderVehicleParam
 
     @Schema(title = "回收员佣金")
     private BigDecimal recyclerCommission;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    @Schema(title = "创建时间")
+    private Date createTime;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @Schema(title = "取消时间")
@@ -180,6 +184,16 @@ public class TOrderVehicleParam
     public BigDecimal getRecyclerCommission() 
     {
         return recyclerCommission;
+    }
+
+    public void setCreateTime(Date createTime) 
+    {
+        this.createTime = createTime;
+    }
+
+    public Date getCreateTime() 
+    {
+        return createTime;
     }
 
     public void setCancelTime(Date cancelTime) 
@@ -373,6 +387,7 @@ public class TOrderVehicleParam
             .append("totalAmount", getTotalAmount())
             .append("shopCommission", getShopCommission())
             .append("recyclerCommission", getRecyclerCommission())
+            .append("createTime", getCreateTime())
             .append("cancelTime", getCancelTime())
             .append("completeTime", getCompleteTime())
             .append("cancelReason", getCancelReason())

@@ -14,12 +14,12 @@ const formatNumber = n => {
 }
 
 /**
- * 统一请求方法，设置默认超时时间
- * @param {Object} options - wx.request 参数（不含 timeout）
- * @param {number} [timeout=10000] - 超时时间（毫秒），默认 10 秒
+ * 统一请求方法，设置默认超时时�?
+ * @param {Object} options - wx.request 参数（不�?timeout�?
+ * @param {number} [timeout=10000] - 超时时间（毫秒），默�?10 �?
  */
 const request = (options, timeout = 10000) => {
-  return wx.request(Object.assign({ timeout }, options))
+  return app.request(Object.assign({ timeout }, options))
 }
 
 module.exports = { formatTime, request }

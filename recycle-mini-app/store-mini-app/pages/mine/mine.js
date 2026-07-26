@@ -20,7 +20,7 @@ Page({
     }
   },
 
-  // 检查登录状态（与用户端一致，基于 userInfo）
+  // 检查登录状态（与用户端一致，基于 userInfo�?
   checkLoginState() {
     const isLogin = app.isLogin();
     const storeId = app.getStoreId();
@@ -44,7 +44,7 @@ Page({
   loadStoreInfo() {
     const that = this;
     if (!this.storeId) return;
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/storeApp/storeInfo/' + this.storeId,
       success(res) {
         if (res.data.code === 0) {
@@ -56,7 +56,7 @@ Page({
         that.setData({
           storeInfo: {
             storeName: 'test小牛电动车回收门店（城东店）', storeImg: '', brandName: '小牛电动车',
-            address: '广东省广州市天河区xxx路xxx号', businessHours: '09:00-18:00', contactPerson: '张老板', contactPhone: '13800138000'
+            address: '广东省广州市天河区xxx路xxx', businessHours: '09:00-18:00', contactPerson: '张老板', contactPhone: '13800138000'
           }
         });
       }
@@ -66,7 +66,7 @@ Page({
   loadStoreData() {
     const that = this;
     if (!this.storeId) return;
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/storeApp/storeData/' + this.storeId,
       timeout: 10000,
       success(res) {

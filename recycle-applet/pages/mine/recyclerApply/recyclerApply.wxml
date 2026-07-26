@@ -9,14 +9,14 @@
     <view class="form-item">
       <text class="required">*</text>
       <text class="label">真实姓名</text>
-      <input class="input" placeholder="请输入真实姓名" name="realName" value="{{realName}}" disabled></input>
+      <input class="input" placeholder="请输入真实姓名" name="realName" value="{{realName}}"></input>
     </view>
 
     <!-- 身份证号（自动填充） -->
     <view class="form-item">
       <text class="required">*</text>
       <text class="label">身份证号码</text>
-      <input class="input" placeholder="请输入身份证号码" name="idCardNo" value="{{idCardNo}}" disabled></input>
+      <input class="input" placeholder="请输入身份证号码" name="idCardNo" value="{{idCardNo}}"></input>
     </view>
 
     <!-- 联系电话 -->

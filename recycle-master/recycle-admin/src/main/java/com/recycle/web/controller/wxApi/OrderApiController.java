@@ -8,6 +8,7 @@ import com.recycle.business.service.ITOrderVehicleService;
 import com.recycle.business.service.ITRecycleOrderService;
 import com.recycle.common.core.controller.BaseController;
 import com.recycle.common.core.domain.AjaxResult;
+import com.recycle.common.enums.OrderStatus;
 import com.recycle.common.utils.DateUtils;
 import com.recycle.common.utils.StringUtils;
 import com.recycle.common.utils.WxPayUtils;
@@ -166,7 +167,7 @@ public class OrderApiController extends BaseController {
             //取消车辆订单
             TOrderVehicle orderVehicle = new TOrderVehicle();
             orderVehicle.setId(orderId);
-            orderVehicle.setStatus(4L);
+            orderVehicle.setStatus(7L);
             orderVehicle.setCancelReason(cancelReason);
             orderVehicle.setCancelTime(DateUtils.getNowDate());
             row = tOrderVehicleService.updateTOrderVehicle(orderVehicle);
@@ -182,7 +183,7 @@ public class OrderApiController extends BaseController {
     {
         TRecycleOrder recycleOrder = new TRecycleOrder();
         recycleOrder.setId(orderId);
-        recycleOrder.setStatus(2L);//待上门
+        recycleOrder.setStatus(OrderStatus.PENDING_VISIT.getCode());//待上门
         recycleOrder.setRecyclerId(recyclerId);
         int row = tRecycleOrderService.updateTRecycleOrder(recycleOrder);
         return toAjax(row);
@@ -193,7 +194,17 @@ public class OrderApiController extends BaseController {
     @ResponseBody
     public AjaxResult orderVehicleComplete(@RequestBody TOrderVehicleParam orderVehicleParam)
     {
-        orderVehicleParam.setStatus(3L);//已完成
+        TOrderVehicle order = tOrderVehicleService.selectTOrderVehicleById(orderVehicleParam.getId());
+        if (order == null) {
+            return AjaxResult.error("订单不存在");
+        }
+        if (order.getStatus() != 5L) {
+            return AjaxResult.error("仅待打款状态的订单可完成");
+        }
+        orderVehicleParam.setStatus(OrderStatus.COMPLETED.getCode());
+        orderVehicleParam.setIsPaid(1L);
+        orderVehicleParam.setPayTime(DateUtils.getNowDate());
+        orderVehicleParam.setCompleteTime(DateUtils.getNowDate());
         int row = tOrderVehicleService.updateTOrderVehicle(orderVehicleParam.toOrderVehicle(orderVehicleParam));
         return toAjax(row);
     }
@@ -203,7 +214,7 @@ public class OrderApiController extends BaseController {
     @ResponseBody
     public AjaxResult completeOrder(@RequestBody TRecycleOrderParam recycleOrderParam)
     {
-        recycleOrderParam.setStatus(3L);//已完成
+        recycleOrderParam.setStatus(OrderStatus.COMPLETED.getCode());//已完成
         int row = tRecycleOrderService.updateTRecycleOrder(recycleOrderParam.toRecycleOrder(recycleOrderParam));
         return toAjax(row);
     }

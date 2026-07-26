@@ -38,7 +38,7 @@ Page({
 
   loadBusinessData(salesmanId) {
     const apiPrefix = app.getApiPrefix();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/salesmanData/' + salesmanId,
       method: 'GET',
       success: (res) => {
@@ -63,7 +63,7 @@ Page({
     const newStatus = this.data.isOnline === 1 ? 0 : 1;
     app.loading();
     const apiPrefix = app.getApiPrefix();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/updateOnlineStatus',
       data: { salesmanId: salesmanId, isOnline: newStatus },
       method: 'POST',
@@ -93,11 +93,11 @@ Page({
     });
   },
 
-  // 退出登录
+  // 退出登�?
   logout() {
     wx.showModal({
       title: '提示',
-      content: '确定要退出登录吗？',
+      content: '确定要退出登录吗',
       success: (res) => {
         if (res.confirm) {
           app.switchRole();

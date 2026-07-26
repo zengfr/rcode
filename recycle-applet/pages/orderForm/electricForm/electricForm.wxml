@@ -63,31 +63,31 @@
         <view class="upload-item">
           <text class="upload-title">正前脸</text>
           <button class="upload-btn" bindtap="uploadImg" data-type="front">
-            <image src="{{imgList.front || '/images/upload.png'}}" class="upload-img"></image>
+            <image src="{{imgList.front || '/images/upload.png'}}" class="upload-img" binderror="onImgError" data-type="front"></image>
           </button>
         </view>
         <view class="upload-item">
           <text class="upload-title">侧前脸</text>
           <button class="upload-btn" bindtap="uploadImg" data-type="side">
-            <image src="{{imgList.side || '/images/upload.png'}}" class="upload-img"></image>
+            <image src="{{imgList.side || '/images/upload.png'}}" class="upload-img" binderror="onImgError" data-type="side"></image>
           </button>
         </view>
         <view class="upload-item">
           <text class="upload-title">车架号</text>
           <button class="upload-btn" bindtap="uploadImg" data-type="frame">
-            <image src="{{imgList.frame || '/images/upload.png'}}" class="upload-img"></image>
+            <image src="{{imgList.frame || '/images/upload.png'}}" class="upload-img" binderror="onImgError" data-type="frame"></image>
           </button>
         </view>
         <view class="upload-item">
           <text class="upload-title">电池照</text>
           <button class="upload-btn" bindtap="uploadImg" data-type="battery">
-            <image src="{{imgList.battery || '/images/upload.png'}}" class="upload-img"></image>
+            <image src="{{imgList.battery || '/images/upload.png'}}" class="upload-img" binderror="onImgError" data-type="battery"></image>
           </button>
         </view>
         <view class="upload-item">
           <text class="upload-title">补充材料</text>
           <button class="upload-btn" bindtap="uploadImg" data-type="supplement">
-            <image src="{{imgList.supplement || '/images/upload.png'}}" class="upload-img"></image>
+            <image src="{{imgList.supplement || '/images/upload.png'}}" class="upload-img" binderror="onImgError" data-type="supplement"></image>
           </button>
         </view>
       </view>

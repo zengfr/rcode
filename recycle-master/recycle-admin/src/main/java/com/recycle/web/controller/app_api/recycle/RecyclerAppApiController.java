@@ -17,6 +17,7 @@ import com.recycle.business.service.ITTransportStaffService;
 import com.recycle.business.service.ITWxUserService;
 import com.recycle.common.core.controller.BaseController;
 import com.recycle.common.core.domain.AjaxResult;
+import com.recycle.common.enums.OrderStatus;
 import com.recycle.common.utils.AesUtils;
 import com.recycle.common.utils.DateUtils;
 import com.recycle.common.utils.StringUtils;
@@ -483,13 +484,13 @@ public class RecyclerAppApiController extends BaseController {
         if (!recyclerId.equals(order.getRecyclerId())) {
             return AjaxResult.error("该订单不属于当前回收员");
         }
-        if (order.getStatus() != 2L) {
+        if (!OrderStatus.PENDING_VISIT.getCode().equals(order.getStatus())) {
             return AjaxResult.error("仅待上门状态的订单可完成");
         }
 
         TRecycleOrder update = new TRecycleOrder();
         update.setId(orderId);
-        update.setStatus(3L);
+        update.setStatus(OrderStatus.COMPLETED.getCode());
         update.setOfferPrice(offerPrice);
         update.setPayAmount(payAmount);
         update.setPayVoucher(payVoucher);
@@ -520,7 +521,8 @@ public class RecyclerAppApiController extends BaseController {
         if (orderType == null || "waste".equals(orderType) || "all".equals(orderType)) {
             // 查询废品订单
             String wasteSql = "select id, order_no, 'waste' as type, status, total_amount, recycle_type, " +
-                    "recycle_category, create_time, complete_time " +
+                    "recycle_category, offer_price, pay_amount, is_paid, create_time, complete_time, " +
+                    "cancel_time, cancel_reason " +
                     "from t_recycle_order where recycler_id = ? order by create_time desc";
             List<Map<String, Object>> wasteOrders = jdbcTemplate.queryForList(wasteSql, recyclerId);
             for (Map<String, Object> row : wasteOrders) {
@@ -534,7 +536,8 @@ public class RecyclerAppApiController extends BaseController {
         // 这里查询status!=1(非待接单)且!=7(非已取消)的车辆订单，表示有回收员在处理
         if (orderType == null || "vehicle".equals(orderType) || "all".equals(orderType)) {
             String vehicleSql = "select v.id, v.order_no, 'vehicle' as type, v.status, v.frame_no as frameNo, " +
-                    "v.vehicle_type, v.battery_type, v.battery_count, v.create_time, v.complete_time, " +
+                    "v.vehicle_type, v.battery_type, v.battery_count, v.total_amount, v.offer_price, " +
+                    "v.pay_amount, v.is_paid, v.create_time, v.complete_time, v.cancel_time, v.cancel_reason, " +
                     "s.store_name " +
                     "from t_order_vehicle v left join t_store s on v.store_id = s.id " +
                     "where v.status in (2,3,4,5,6) order by v.create_time desc";
@@ -693,6 +696,32 @@ public class RecyclerAppApiController extends BaseController {
     // ==================== 辅助方法 ====================
 
     /**
+     * 回收员取消电动车订单（非终态可取消）
+     */
+    @Operation(summary = "回收员取消电动车订单")
+    @PostMapping("/cancelVehicleOrder")
+    public AjaxResult cancelVehicleOrder(@RequestBody Map<String, Object> params) {
+        Long orderId = Long.valueOf(params.get("orderId").toString());
+        String cancelReason = params.get("cancelReason") != null ? params.get("cancelReason").toString() : "";
+
+        TOrderVehicle order = tOrderVehicleService.selectTOrderVehicleById(orderId);
+        if (order == null) {
+            return AjaxResult.error("订单不存在");
+        }
+        if (!OrderStatus.canCancelByRecycler(order.getStatus())) {
+            return AjaxResult.error("当前状态不可取消");
+        }
+
+        TOrderVehicle update = new TOrderVehicle();
+        update.setId(orderId);
+        update.setStatus(7L);
+        update.setCancelReason(cancelReason);
+        update.setCancelTime(DateUtils.getNowDate());
+        tOrderVehicleService.updateTOrderVehicle(update);
+        return AjaxResult.success("订单已取消");
+    }
+
+    /**
      * 更新回收员统计数据（完成一笔后累加）
      */
     private void updateRecyclerStats(Long recyclerId) {
@@ -714,30 +743,16 @@ public class RecyclerAppApiController extends BaseController {
     }
 
     /**
-     * 状态映射
+     * 电动车订单状态名称（委托给 OrderStatus 枚举）
      */
     private String getVehicleStatusName(Long status) {
-        if (status == null) return "未知";
-        switch (status.intValue()) {
-            case 1: return "待接单";
-            case 2: return "待上门";
-            case 3: return "待确认价格";
-            case 4: return "已成交";
-            case 5: return "待打款";
-            case 6: return "已完成";
-            case 7: return "已取消";
-            default: return "未知";
-        }
+        return OrderStatus.getNameByCode(status);
     }
 
+    /**
+     * 废品订单状态名称（委托给 OrderStatus 枚举）
+     */
     private String getWasteStatusName(Long status) {
-        if (status == null) return "未知";
-        switch (status.intValue()) {
-            case 1: return "待接单";
-            case 2: return "待上门";
-            case 3: return "已完成";
-            case 4: return "已取消";
-            default: return "未知";
-        }
+        return OrderStatus.getNameByCode(status);
     }
 }

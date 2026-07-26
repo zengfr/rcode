@@ -27,9 +27,11 @@ Page({
         header: {"content-type": "application/json"},
         success: (res) =>  {
           let rtnData = res.data;
+          const realName = rtnData.realName || rtnData.realAuthName || "";
+          const idCardNo = rtnData.idCardNo || rtnData.idCard || "";
           this.setData({
-            userInfo:rtnData,
-            isRealName:rtnData.isRealAuth
+            userInfo: rtnData,
+            isRealName: (rtnData.isRealAuth && realName && idCardNo) ? "已认证" : "未认证"
           });
         }
     });
@@ -44,10 +46,9 @@ Page({
   },
   // 实名认证
   gotoRealNameAuth() {
-    if (this.data.isRealName) {
-      wx.showToast({
-        title: "已完成实名认证",
-        icon: "success"
+    if (this.data.isRealName === "已认证") {
+      wx.navigateTo({
+        url: "/pages/common/realNameAuth/realNameAuth?mode=view"
       });
       return;
     }

@@ -4,7 +4,7 @@ Page({
   data: {
     // 货物类型列表
     goodsTypeList: [
-      ["旧家具", "旧家电", "装修垃圾", "办公旧物", "住宅杂物", "其他货物"]
+      ["旧家电", "旧家具", "装修垃圾", "办公旧物", "住宅杂物", "其他货物"]
     ],
     selectedGoodsTypes: [],
     goodsAddress: "",
@@ -55,7 +55,7 @@ Page({
   uploadGoodsImg() {
     const { goodsImgs } = this.data;
     if (goodsImgs.length >= 3) {
-      wx.showToast({ title: "最多只能上传3张图片", icon: "none" });
+      wx.showToast({ title: "最多只能上3张图", icon: "none" });
       return;
     }
 
@@ -85,7 +85,7 @@ Page({
   // 上传单个图片到服务器
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
+      app.uploadFile({
         url: app.globalData.urlBase + "/upload/file",
         filePath: filePath,
         name: "file",
@@ -109,13 +109,13 @@ Page({
     const formData = e.detail.value;
     const { selectedGoodsTypes, goodsAddress, visitDate, visitTime, goodsImgs } = this.data;
 
-    // 校验必填项
+    // 校验必填�?
     if (selectedGoodsTypes.length === 0) {
       wx.showToast({ title: "请选择货物类型", icon: "none" });
       return;
     }
     if (!formData.goodsNum) {
-      wx.showToast({ title: "请输入货物数量/体积", icon: "none" });
+      wx.showToast({ title: "请输入货物数和体积", icon: "none" });
       return;
     }
     if (!goodsAddress) {
@@ -127,11 +127,11 @@ Page({
       return;
     }
     if (!visitTime) {
-      wx.showToast({ title: "请选择上门清理时间段", icon: "none" });
+      wx.showToast({ title: "请选择上门清理时间", icon: "none" });
       return;
     }
     if (goodsImgs.length === 0) {
-      wx.showToast({ title: "请上传货物照片", icon: "none" });
+      wx.showToast({ title: "请上传货物照", icon: "none" });
       return;
     }
 
@@ -142,9 +142,9 @@ Page({
       return;
     }
 
-    wx.showLoading({ title: "提交中..." });
+    wx.showLoading({ title: "提交..." });
 
-    // 先上传所有货物图片
+    // 先上传所有货物图�?
     const uploadTasks = goodsImgs.map((imgPath) => this.uploadFileAsync(imgPath));
 
     Promise.all(uploadTasks)
@@ -152,14 +152,14 @@ Page({
         const orderData = {
           userId: userInfo.id,
           orderType: 4,  // 4=清旧货物
-          recycleType: selectedGoodsTypes.join("、"),
-          recycleDesc: "数量/体积: " + formData.goodsNum + ", 地址: " + goodsAddress + ", 备注: " + (formData.remark || "无"),
+          recycleType: selectedGoodsTypes.join(","),
+          recycleDesc: "数量/体积: " + formData.goodsNum + ", 地址: " + goodsAddress + ", 备注: " + (formData.remark || ""),
           photosBefore: JSON.stringify(imgUrls),
           scheduledTime: visitDate + " " + visitTime,
-          status: 1  // 1=待接单
+          status: 1  // 1=待接�?
         };
 
-        wx.request({
+        app.request({
           url: app.globalData.urlBase + "/order/addRecycleOrder",
           method: "POST",
           header: { "content-type": "application/json" },

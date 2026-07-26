@@ -2,7 +2,7 @@
   <view class="card">
     <view class="card-header">
       <text class="order-no">订单编号：{{order.orderNo}}</text>
-      <text class="status-tag" style="background-color:{{app.getStatusColor(order.status)}}20;color:{{app.getStatusColor(order.status)}}">{{app.getStatusName(order.status)}}</text>
+      <text class="status-tag" style="background-color:{{order._statusColor}}20;color:{{order._statusColor}}">{{order._statusName}}</text>
     </view>
     <view class="card-body">
       <view class="info-row"><text class="label">车架号：</text><text class="value">{{order.frameNo}}</text></view>
@@ -14,7 +14,18 @@
       <view class="info-row" wx:if="{{order.cancelReason}}"><text class="label">取消原因：</text><text class="value">{{order.cancelReason}}</text></view>
       <view class="info-row" wx:if="{{order.offerPrice}}"><text class="label">参考价格：</text><text class="value">¥{{order.offerPrice}}</text></view>
       <view class="info-row" wx:if="{{order.totalAmount}}"><text class="label">成交价格：</text><text class="value">¥{{order.totalAmount}}</text></view>
+      <view class="info-row" wx:if="{{order.completeTime}}"><text class="label">完成时间：</text><text class="value">{{order.completeTime}}</text></view>
+      <view class="info-row" wx:if="{{order.payTime}}"><text class="label">打款时间：</text><text class="value">{{order.payTime}}</text></view>
+      <view class="info-row" wx:if="{{order.payAmount && order.payAmount > 0}}"><text class="label">打款金额：</text><text class="value">¥{{order.payAmount}}</text></view>
+      <view class="info-row" wx:if="{{order.isPaid == 1}}"><text class="label">打款状态：</text><text class="value" style="color:#4CAF50;">已打款</text></view>
+      <view class="info-row" wx:if="{{order.isPaid == 0}}"><text class="label">打款状态：</text><text class="value" style="color:#FF9800;">未打款</text></view>
     </view>
+  </view>
+
+  <!-- 待接单时可接单或取消 -->
+  <view class="action-section" wx:if="{{order.status === 1}}">
+    <button class="submit-btn" bindtap="acceptOrder">确认接单</button>
+    <button class="cancel-btn" bindtap="cancelOrder">取消订单</button>
   </view>
 
   <!-- 待确认价格时显示报价操作 -->

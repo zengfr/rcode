@@ -14,7 +14,7 @@ Page({
   },
 
   onLoad() {
-    // 检测是否已有登录缓存
+    // 检测是否已有登录缓�?
     const userRole = wx.getStorageSync('userRole');
     if (userRole && userRole.roleType && userRole.roleId) {
       app.globalData.roleType = userRole.roleType;
@@ -26,7 +26,7 @@ Page({
   },
 
   onShow() {
-    // 从其他页面返回时，重置登录状态（确保退出后重新登录时状态干净）
+    // 从其他页面返回时，重置登录状态（确保退出后重新登录时状态干净�?
     const userRole = wx.getStorageSync('userRole');
     if (!userRole || !userRole.roleId) {
       // 未登录状态：清空残留数据
@@ -34,7 +34,7 @@ Page({
     }
   },
 
-  // 角色选择器
+  // 角色选择�?
   onRoleChange(e) {
     const index = parseInt(e.detail.value);
     this.setData({
@@ -43,7 +43,7 @@ Page({
     });
   },
 
-  // 微信登录（实时获取 code，避免 code 被重复使用）
+  // 微信登录（实时获�?code，避�?code 被重复使用）
   doLogin() {
     const { roleType } = this.data;
 
@@ -57,7 +57,7 @@ Page({
     this.setData({ loading: true });
     app.loading();
 
-    // 第一步：实时获取微信 code（每次登录都获取全新 code，杜绝 code 重复使用）
+    // 第一步：实时获取微信 code（每次登录都获取全新 code，杜�?code 重复使用�?
     wx.login({
       success: (loginRes) => {
         const code = loginRes.code;
@@ -67,12 +67,12 @@ Page({
           return app.errorTip('登录凭证获取失败，请重试');
         }
 
-        // 第二步：获取用户信息（encryptedData + iv）
+        // 第二步：获取用户信息（encryptedData + iv�?
         wx.getUserProfile({
           desc: '登录授权',
           success: (profileRes) => {
             // 第三步：调用回收员端登录接口
-            wx.request({
+            app.request({
               url: app.globalData.urlBase + '/recyclerApp/login',
               data: {
                 code: code,
@@ -86,7 +86,7 @@ Page({
                 app.hideLoading();
                 if (res.data.code === 0) {
                   const data = res.data.data;
-                  // 检查是否需要申请角色
+                  // 检查是否需要申请角�?
                   if (data.needApply || !data.roleId) {
                     const roleNameMap = { recycler: '回收员', salesman: '业务员', transport: '清运人员' };
                     app.errorTip('您还不是' + roleNameMap[roleType] + '，请先申请');
@@ -94,7 +94,7 @@ Page({
                     return;
                   }
 
-                  // 保存角色信息到全局和缓存
+                  // 保存角色信息到全局和缓�?
                   app.saveRoleInfo(roleType, {
                     id: data.roleId,
                     userId: data.userId,
@@ -104,7 +104,7 @@ Page({
                     isOnline: data.isOnline
                   });
 
-                  // 保存 userInfo（与用户端/门店端一致）
+                  // 保存 userInfo（与用户�?门店端一致）
                   wx.setStorageSync('userInfo', data.userInfo);
                   app.globalData.userInfo = data.userInfo;
 

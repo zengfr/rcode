@@ -30,6 +30,9 @@ public class RecycleConfig
     /** 获取地址开关 */
     private static boolean addressEnabled;
 
+    /** 小程序图片域名 */
+    private static String domain;
+
     public static String getName()
     {
         return name;
@@ -88,6 +91,16 @@ public class RecycleConfig
     public void setAddressEnabled(boolean addressEnabled)
     {
         RecycleConfig.addressEnabled = addressEnabled;
+    }
+
+    public static String getDomain()
+    {
+        return domain;
+    }
+
+    public void setDomain(String domain)
+    {
+        RecycleConfig.domain = domain;
     }
 
     /**

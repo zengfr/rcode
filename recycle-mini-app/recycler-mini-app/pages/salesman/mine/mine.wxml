@@ -13,6 +13,7 @@
       </view>
       <view class="role-name">{{salesmanInfo.realName || '业务员'}}</view>
       <view class="role-phone" wx:if="{{salesmanInfo.phone}}">联系电话:{{salesmanInfo.phone || '未知'}}</view>
+      <view class="role-phone">用户ID：{{salesmanInfo.userId}}</view>
       <view class="online-switch" bindtap="toggleOnlineStatus">
         <view class="switch-dot {{isOnline === 1 ? 'online' : 'offline'}}"></view>
         <text>{{isOnline === 1 ? '工作中（点击下线）' : '已下线（点击上线）'}}</text>

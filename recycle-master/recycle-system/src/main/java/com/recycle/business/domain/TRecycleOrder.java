@@ -42,7 +42,7 @@ public class TRecycleOrder extends BaseEntity
     @Excel(name = "回收员ID", readConverterExp = "废=品/设备用")
     private Long recyclerId;
 
-    /** 状态：1待接单 2待上门 3已完成 4已取消 */
+    /** 状态：1待接单 2待上门 3已完成 4已取消（回收订单仅4个状态） */
     @Excel(name = "状态：1待接单 2待上门 3已完成 4已取消")
     private Long status;
 

@@ -49,7 +49,8 @@ public class UploadApiController extends BaseController {
             String filePath = RecycleConfig.getUploadPath();
             // 上传并返回新文件名称
             String fileName = FileUploadUtils.upload(filePath, file);
-            String url = serverConfig.getUrl() + fileName;
+            String domain = RecycleConfig.getDomain();
+            String url = (domain != null ? domain : serverConfig.getUrl()) + fileName;
             AjaxResult ajax = AjaxResult.success();
             ajax.put("url", url);
             ajax.put("fileName", fileName);
@@ -80,7 +81,8 @@ public class UploadApiController extends BaseController {
             {
                 // 上传并返回新文件名称
                 String fileName = FileUploadUtils.upload(filePath, file);
-                String url = serverConfig.getUrl() + fileName;
+                String domain = RecycleConfig.getDomain();
+                String url = (domain != null ? domain : serverConfig.getUrl()) + fileName;
                 urls.add(url);
                 fileNames.add(fileName);
                 newFileNames.add(FileUtils.getName(fileName));

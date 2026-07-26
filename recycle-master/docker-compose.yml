@@ -48,6 +48,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./recycle-admin/target:/app
+      - ./recycle-admin:/home/recycle/uploadPath
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8092/"]
       interval: 30s

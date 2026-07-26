@@ -15,6 +15,7 @@
       <image class="store-avatar" src="{{storeInfo.storeImg || ''}}" mode="aspectFill" />
       <text class="store-name">{{storeInfo.storeName || '未设置门店名称'}}</text>
       <text class="brand-tag" wx:if="{{storeInfo.brandName}}">{{storeInfo.brandName}}</text>
+      <text class="store-id">用户ID：{{userInfo.id}}</text>
     </view>
 
     <!-- 门店信息 -->

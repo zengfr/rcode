@@ -3,6 +3,7 @@
     "pages/mine/mine",
     "pages/index/index",
     "pages/store/store",
+    "pages/order/orderCenter/orderCenter",
     "pages/order/electricOrder/electricOrder",
     "pages/order/otherOrder/otherOrder",
     "pages/order/orderDetail/orderDetail",
@@ -49,7 +50,7 @@
         "selectedIconPath": "images/tab/store1.png"
       },
       {
-        "pagePath": "pages/order/electricOrder/electricOrder",
+        "pagePath": "pages/order/orderCenter/orderCenter",
         "text": "我的订单",
         "iconPath": "images/tab/order.png",
         "selectedIconPath": "images/tab/order1.png"

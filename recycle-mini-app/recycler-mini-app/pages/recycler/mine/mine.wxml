@@ -22,6 +22,7 @@
       </view>
       <view class="recycler-name">{{recyclerInfo.realName || '回收员'}}</view>
       <view class="recycler-phone" wx:if="{{recyclerInfo.phone}}">联系电话:{{recyclerInfo.phone|| '未知'}}</view>
+      <view class="recycler-phone">用户ID：{{recyclerInfo.userId}}</view>
       <view class="online-switch" bindtap="toggleOnlineStatus">
         <view class="switch-dot {{isOnline === 1 ? 'online' : 'offline'}}"></view>
         <text>{{isOnline === 1 ? '工作中（点击下线）' : '已下线（点击上线）'}}</text>

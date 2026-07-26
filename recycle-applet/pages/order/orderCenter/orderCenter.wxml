@@ -1,0 +1,23 @@
+<view class="order-center-container">
+  <!-- 顶部说明 -->
+  <view class="page-header">
+    <text class="page-title">我的订单</text>
+    <text class="page-subtitle">请选择订单类型查看对应订单</text>
+  </view>
+
+  <!-- 订单分类入口 -->
+  <view class="category-list">
+    <block wx:for="{{orderCategoryList}}" wx:key="type">
+      <view class="category-item" bindtap="gotoOrderList" data-path="{{item.path}}">
+        <view class="category-icon-wrap">
+          <image class="category-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        </view>
+        <view class="category-info">
+          <text class="category-name">{{item.name}}</text>
+          <text class="category-desc">{{item.desc}}</text>
+        </view>
+        <view class="category-arrow">›</view>
+      </view>
+    </block>
+  </view>
+</view>

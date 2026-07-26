@@ -6,13 +6,13 @@ Page({
     // 车辆信息
     frameNo: '',
     vehicleTypeIndex: -1, vehicleType: '', vehicleTypes: ['六个电瓶', '五个电瓶', '四个电瓶', '三个电瓶'],
-    modelIndex: -1, modelType: '', modelTypes: ['磷酸铁锂三元锂 (48V，60V，72V)', '14寸电动自行车 (48V12A)', '小鲨代驾电动自行车 (锂电池)', '小公主电动自行车 (12A)'],
+    modelIndex: -1, modelType: '', modelTypes: ['磷酸铁锂三元锂(48V/20V/2V)', '14寸电动自行车 (48V12A)', '小鲨代驾电动自行车(锂电池)', '小公主电动自行车 (12A)'],
     modelStyles: ['color:#F44336;', '', 'color:#F44336;', ''],
     batteryTypeIndex: -1, batteryType: '', batteryTypes: ['铅酸 12A', '铅酸 20A', '锂电池'],
     batteryCount: '',
     // 电池信息
     leadAcidCount: '', leadAcidPrice: '',
-    lithiumModel: '铝60V50A', lithiumCount: '', lithiumPrice: '',
+    lithiumModel: '20V50A', lithiumCount: '', lithiumPrice: '',
     // 照片
     photoFront: '', photoSide: '', photoFrame: '', photoBattery: '',
     idCardFront: '', idCardBack: '', photoSupplement: '',
@@ -23,7 +23,7 @@ Page({
     // 允许未登录浏览体验表单，storeId 在登录后获取
     this.storeId = app.getStoreId();
     this.setData({ storeId: this.storeId });
-    // 读取身份证缓存
+    // 读取身份证缓�?
     const idCardImgs = wx.getStorageSync('idCardImgs') || {};
     if (idCardImgs.front) this.setData({ idCardFront: idCardImgs.front });
     if (idCardImgs.back) this.setData({ idCardBack: idCardImgs.back });
@@ -68,10 +68,10 @@ Page({
     });
   },
 
-  // 上传单张图片到服务器（Promise 封装 wx.uploadFile）
+  // 上传单张图片到服务器（Promise 封装 wx.uploadFile�?
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
+      app.uploadFile({
         url: app.globalData.urlBase + '/upload/file',
         filePath: filePath,
         name: 'file',
@@ -92,12 +92,12 @@ Page({
 
   // 提交订单
   submitOrder() {
-    // 提交订单需要登录，未登录引导授权
+    // 提交订单需要登录，未登录引导授�?
     if (!app.isLogin()) {
       app.needLogin();
       return;
     }
-    // 登录后重新获取 storeId（可能从未登录浏览状态进入）
+    // 登录后重新获�?storeId（可能从未登录浏览状态进入）
     this.storeId = app.getStoreId();
     const that = this;
     const { frameNo, vehicleType, modelType, batteryType, batteryCount,
@@ -107,7 +107,7 @@ Page({
     if (!vehicleType) { app.errorTip('请选择车辆类型'); return; }
     if (!modelType) { app.errorTip('请选择具体车型'); return; }
     if (!batteryType) { app.errorTip('请选择电池类型'); return; }
-    if (!batteryCount) { app.errorTip('请输入电池数量'); return; }
+    if (!batteryCount) { app.errorTip('请输入电池数'); return; }
     if (!photoFront) { app.errorTip('请上传正前脸照片'); return; }
     if (!photoSide) { app.errorTip('请上传侧前脸照片'); return; }
     if (!photoFrame) { app.errorTip('请上传车架号照片'); return; }
@@ -128,7 +128,7 @@ Page({
     if (photoSupplement) uploadTasks.push(this.uploadFileAsync(photoSupplement));
 
     Promise.all(uploadTasks).then((urls) => {
-      // 前4个是车辆照片
+      // �?个是车辆照片
       const vehiclePhotoUrls = urls.slice(0, 4);
       // 后面的是身份证和补充材料
       const idCardUrls = urls.slice(4);
@@ -145,13 +145,13 @@ Page({
         })
       };
 
-      // 身份证（选了才传）
+      // 身份证（选了才传�?
       if (idCardFront) submitData.idCardFront = idCardUrls.shift();
       if (idCardBack) submitData.idCardBack = idCardUrls.shift();
       if (photoSupplement) submitData.photoSupplement = idCardUrls.shift();
 
       app.loading('正在提交订单...');
-      wx.request({
+      app.request({
         url: app.globalData.urlBase + '/storeApp/createOrder',
         method: 'POST', data: submitData,
         header: { 'content-type': 'application/json' },

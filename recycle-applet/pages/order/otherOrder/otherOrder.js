@@ -10,7 +10,7 @@ Page({
       { type: "goods", name: "清旧货物" }
     ],
     activeOrderType: "all",
-    // 订单状态列表
+    // 订单状态列�?
     statusList: [
       { type: "all", name: "全部" },
       { type: "pending_receive", name: "待接单" },
@@ -27,7 +27,7 @@ Page({
     this.getOrderList();
   },
 
-  // 获取订单列表（优先从接口获取，出错时兜底模拟数据）
+  // 获取订单列表（优先从接口获取，出错时兜底模拟数据�?
   getOrderList() {
     const userInfo = wx.getStorageSync("userInfo");
     const userId = userInfo ? userInfo.id : null;
@@ -37,15 +37,19 @@ Page({
       return;
     }
 
-    // 根据当前选中状态计算API的status参数
+    // 根据当前选中状态计算API的status参数（"全部"时不传status，由后端返回所有订单）
     const status = this._getApiStatus(this.data.activeStatus);
+    const data = { userId: userId };
+    if (status !== null) {
+      data.status = status;
+    }
 
-    wx.showLoading({ title: "加载中..." });
+    wx.showLoading({ title: "加载..." });
 
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + "/order/recycleOrderList",
       method: "GET",
-      data: { userId: userId, status: status },
+      data: data,
       header: { "content-type": "application/json" },
       success: (res) => {
         wx.hideLoading();
@@ -54,20 +58,20 @@ Page({
           const orderList = this._formatRecycleOrderList(rtnData.data);
           this.setData({ orderList, filterOrderList: orderList });
         } else {
-          // 接口返回无数据或异常，兜底使用模拟数据
+          // 接口返回无数据或异常，兜底使用模拟数�?
           this._useMockData();
         }
       },
       fail: () => {
         wx.hideLoading();
-        // 网络异常，兜底使用模拟数据
+        // 网络异常，兜底使用模拟数�?
         console.warn("回收订单列表接口请求失败，使用模拟数据兜底");
         this._useMockData();
       }
     });
   },
 
-  // 前端状态字符串 → 后端状态码
+  // 前端状态字符串 �?后端状态码
   _getApiStatus(statusType) {
     const map = {
       "pending_receive": 1,
@@ -80,19 +84,32 @@ Page({
 
   // 格式化后端返回的回收订单数据
   _formatRecycleOrderList(data) {
-    return data.map(item => ({
-      id: item.id,
-      orderNo: item.orderNo || (this._getOrderTypePrefix(item.recycleType) + item.id),
-      recycleType: item.recycleType || "",
-      recyclerName: item.recyclerName || "",
-      visitTime: item.visitTime || "",
-      createTime: item.createTime || "",
-      status: this._mapStatus(item.status),
-      cancelTime: item.cancelTime || "",
-      quotePrice: item.quotePrice ? item.quotePrice + "元" : "",
-      photos: item.photos ? JSON.parse(item.photos) : {},
-      orderType: item.recycleType  // 用于类型过滤
-    }));
+    return data.map(item => {
+      const mappedStatus = this._mapStatus(item.status);
+      const result = {
+        id: item.id,
+        orderNo: item.orderNo || ("R" + item.id),
+        recycleType: item.recycleType || "",
+        recycleCategory: item.recycleCategory || "",
+        recyclerName: item.recyclerName || "",
+        visitTime: item.visitTime || "",
+        createTime: item.createTime || "",
+        status: mappedStatus,
+        cancelTime: item.cancelTime || "",
+        cancelReason: item.cancelReason || "",
+        quotePrice: item.offerPrice ? item.offerPrice + "元" : "",
+        totalAmount: item.totalAmount || 0,
+        payAmount: item.payAmount || 0,
+        isPaid: item.isPaid || 0,
+        completeTime: item.completeTime || "",
+        payTime: item.payTime || "",
+        photos: item.photos ? JSON.parse(item.photos) : {},
+        orderType: item.recycleType
+      };
+      result._statusName = this.getStatusName(mappedStatus);
+      result._statusColor = this.getStatusColor(mappedStatus);
+      return result;
+    });
   },
 
   // 获取订单号前缀
@@ -105,7 +122,7 @@ Page({
     return "W";
   },
 
-  // 状态码映射
+  // 状态码映射（回收订�?4 状态流�?
   _mapStatus(status) {
     const statusMap = {
       1: "pending_receive",
@@ -116,19 +133,19 @@ Page({
     return statusMap[status] || "pending_receive";
   },
 
-  // 兜底：使用模拟数据
+  // 兜底：使用模拟数�?
   _useMockData() {
     const orderList = [
       {
         id: 1,
         orderNo: "W20251223001",
-        recycleType: "废纸+废金属",
+        recycleType: "废纸+废金",
         visitTime: "2025-12-24 09:00-11:00",
         recyclerName: "李四",
         createTime: "2025-12-23 10:30:00",
         status: "pending_visit",
         cancelTime: "",
-        quotePrice: "50元",
+        quotePrice: "50",
         photos: {},
         orderType: "waste"
       },
@@ -144,33 +161,7 @@ Page({
         quotePrice: "",
         photos: {},
         orderType: "device"
-      },
-      {
-        id: 3,
-        orderNo: "C20251223001",
-        recycleType: "轿车",
-        visitTime: "2025-12-25 09:00-11:00",
-        recyclerName: "王五",
-        createTime: "2025-12-23 14:30:00",
-        status: "completed",
-        cancelTime: "",
-        quotePrice: "2000元",
-        photos: {},
-        orderType: "car"
-      },
-      {
-        id: 4,
-        orderNo: "G20251223001",
-        recycleType: "住宅旧家具",
-        visitTime: "2025-12-23 16:00-18:00",
-        recyclerName: "",
-        createTime: "2025-12-23 15:00:00",
-        status: "cancelled",
-        cancelTime: "2025-12-23 15:10:00",
-        quotePrice: "",
-        photos: {},
-        orderType: "goods"
-      }
+      } 
     ];
     this.setData({ orderList, filterOrderList: orderList });
   },
@@ -182,19 +173,19 @@ Page({
     this.filterOrder();
   },
 
-  // 切换订单状态（调用接口获取对应状态的订单）
+  // 切换订单状态（调用接口获取对应状态的订单�?
   changeStatus(e) {
     const type = e.currentTarget.dataset.type;
     this.setData({ activeStatus: type });
     this.getOrderList();
   },
 
-  // 过滤订单（本地过滤，兜底/按类型过滤用）
+  // 过滤订单（本地过滤，兜底/按类型过滤用�?
   filterOrder() {
     const { activeOrderType, activeStatus, orderList } = this.data;
     let filterList = [...orderList];
 
-    // 按订单类型过滤
+    // 按订单类型过�?
     if (activeOrderType !== "all") {
       filterList = filterList.filter(order => {
         if (activeOrderType === "waste" && order.orderNo.startsWith("W")) return true;
@@ -205,7 +196,7 @@ Page({
       });
     }
 
-    // 按订单状态过滤
+    // 按订单状态过�?
     if (activeStatus !== "all") {
       filterList = filterList.filter(order => order.status === activeStatus);
     }
@@ -213,7 +204,7 @@ Page({
     this.setData({ filterOrderList: filterList });
   },
 
-  // 获取订单状态名称
+  // 获取订单状态名�?
   getStatusName(status) {
     switch (status) {
       case "pending_receive":
@@ -229,7 +220,7 @@ Page({
     }
   },
 
-  // 获取订单状态颜色
+  // 获取订单状态颜�?
   getStatusColor(status) {
     switch (status) {
       case "pending_receive":
@@ -255,7 +246,7 @@ Page({
     });
   },
 
-  // 取消订单（优先调接口，出错时本地更新兜底）
+  // 取消订单（优先调接口，出错时本地更新兜底
   cancelOrder(e) {
     const orderNo = e.currentTarget.dataset.orderNo;
     wx.showModal({
@@ -271,11 +262,11 @@ Page({
 
   // 执行取消订单
   _doCancelOrder(orderNo) {
-    wx.showLoading({ title: "取消中..." });
-    wx.request({
+    wx.showLoading({ title: "取消..." });
+    app.request({
       url: app.globalData.urlBase + "/order/cancelOrder/" + orderNo,
       method: "POST",
-      data: { cancelType: "recycle" },
+      data: { cancelType: "recycle", cancelReason: "用户取消" },
       header: { "content-type": "application/json" },
       success: (res) => {
         wx.hideLoading();

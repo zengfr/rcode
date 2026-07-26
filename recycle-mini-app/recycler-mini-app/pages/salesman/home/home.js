@@ -3,7 +3,7 @@ const app = getApp();
 Page({
   data: {
     currentTab: '待审核',
-    tabs: ['待审核', '已通过', '已拒绝'],
+    tabs: ['待审核', '已通过', '已拒单'],
     storeList: [],
     loading: true,
     pageNum: 1,
@@ -31,7 +31,7 @@ Page({
   loadStoreList() {
     const apiPrefix = app.getApiPrefix();
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/storeReviewList',
       data: {
         applyStatus: this.data.currentTab,
@@ -76,7 +76,7 @@ Page({
       success: (res) => {
         app.globalData.latitude = res.latitude;
         app.globalData.longitude = res.longitude;
-        wx.request({
+        app.request({
           url: 'https://apis.map.qq.com/ws/geocoder/v1/',
           data: {
             location: `${res.latitude},${res.longitude}`,

@@ -445,10 +445,13 @@ INSERT INTO `sys_dict_data` VALUES (26, 8, '生成代码', '8', 'sys_oper_type',
 INSERT INTO `sys_dict_data` VALUES (27, 9, '清空数据', '9', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2026-01-07 08:33:53', '', NULL, '清空操作');
 INSERT INTO `sys_dict_data` VALUES (28, 1, '成功', '0', 'sys_common_status', '', 'primary', 'N', '0', 'admin', '2026-01-07 08:33:53', '', NULL, '正常状态');
 INSERT INTO `sys_dict_data` VALUES (29, 2, '失败', '1', 'sys_common_status', '', 'danger', 'N', '0', 'admin', '2026-01-07 08:33:53', '', NULL, '停用状态');
-INSERT INTO `sys_dict_data` VALUES (30, 1, '待报价', '1', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:58:55', '', NULL, NULL);
-INSERT INTO `sys_dict_data` VALUES (31, 2, '待打款', '2', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:07', '', NULL, '待打款');
-INSERT INTO `sys_dict_data` VALUES (32, 3, '已成交', '3', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:21', '', NULL, '已成交');
-INSERT INTO `sys_dict_data` VALUES (33, 4, '已取消', '4', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:34', '', NULL, '已取消');
+INSERT INTO `sys_dict_data` VALUES (30, 1, '待接单', '1', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:58:55', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (31, 2, '待上门', '2', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:07', '', NULL, '待上门');
+INSERT INTO `sys_dict_data` VALUES (32, 3, '待确认价格', '3', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:21', '', NULL, '待确认价格');
+INSERT INTO `sys_dict_data` VALUES (33, 4, '已成交', '4', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:34', '', NULL, '已成交');
+INSERT INTO `sys_dict_data` VALUES (100, 5, '待打款', '5', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-07-01 16:00:00', '', NULL, '待打款');
+INSERT INTO `sys_dict_data` VALUES (101, 6, '已完成', '6', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-07-01 16:00:00', '', NULL, '已完成');
+INSERT INTO `sys_dict_data` VALUES (102, 7, '已取消', '7', 'electric_car_status', NULL, NULL, 'Y', '0', 'admin', '2026-07-01 16:00:00', '', NULL, '已取消');
 INSERT INTO `sys_dict_data` VALUES (34, 1, '待接单', '1', 'recycle_order_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 10:59:55', '', NULL, '待接单');
 INSERT INTO `sys_dict_data` VALUES (35, 2, '待上门', '2', 'recycle_order_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 11:00:07', '', NULL, '待上门');
 INSERT INTO `sys_dict_data` VALUES (36, 3, '已完成', '3', 'recycle_order_status', NULL, NULL, 'Y', '0', 'admin', '2026-01-12 11:00:18', '', NULL, '已完成');
@@ -1482,7 +1485,7 @@ CREATE TABLE `t_order_vehicle`  (
   `order_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '订单号',
   `user_id` bigint NOT NULL COMMENT '用户ID',
   `store_id` bigint NULL DEFAULT NULL COMMENT '门店ID',
-  `status` tinyint NOT NULL COMMENT '状态：1待报价 2待打款 3已成交 4已取消',
+  `status` tinyint NOT NULL COMMENT '状态：1待接单 2待上门 3待确认价格 4已成交 5待打款 6已完成 7已取消',
   `total_amount` decimal(12, 2) NULL DEFAULT 0.00 COMMENT '成交金额',
   `shop_commission` decimal(12, 2) NULL DEFAULT 0.00 COMMENT '商家佣金',
   `recycler_commission` decimal(12, 2) NULL DEFAULT 0.00 COMMENT '回收员佣金',

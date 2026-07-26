@@ -34,8 +34,8 @@ public class TOrderVehicle extends BaseEntity
     @Excel(name = "门店ID")
     private Long storeId;
 
-    /** 状态：1待报价 2待打款 3已成交 4已取消 */
-    @Excel(name = "状态：1待报价 2待打款 3已成交 4已取消")
+    /** 状态：1待接单 2待上门 3待确认价格 4已成交 5待打款 6已完成 7已取消 */
+    @Excel(name = "状态：1待接单 2待上门 3待确认价格 4已成交 5待打款 6已完成 7已取消")
     private Long status;
 
     /** 成交金额 */

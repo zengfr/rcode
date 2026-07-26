@@ -51,13 +51,22 @@ Page({
     }
 
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/myOrders',
       data: params,
       method: 'GET',
       success: (res) => {
         if (res.data.code === 0) {
           const list = res.data.data.list || [];
+          // 预计算状态显示信息，避免 WXML 调用函数可能不渲染
+          list.forEach(item => {
+            item._statusName = item.orderType === 'waste'
+              ? app.getWasteStatusName(item.status)
+              : app.getVehicleStatusName(item.status);
+            item._statusColor = item.orderType === 'waste'
+              ? app.getWasteStatusColor(item.status)
+              : app.getVehicleStatusColor(item.status);
+          });
           this.setData({
             orderList: list,
             hasMore: list.length >= 20,

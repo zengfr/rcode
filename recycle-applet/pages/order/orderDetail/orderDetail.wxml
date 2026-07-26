@@ -2,11 +2,11 @@
   <!-- 订单头部（区分电动车订单和其他订单） -->
   <view class="order-header" wx:if="{{isElectricOrder}}">
     <text class="order-no">订单编号：{{order.orderNo}}</text>
-    <text class="order-status" style="{{getStatusColor(order.status)}}">{{getStatusName(order.status)}}</text>
+    <text class="order-status" style="{{order._statusColor}}">{{order._statusName}}</text>
   </view>
   <view class="order-header" wx:else>
     <text class="order-no">订单编号：{{order.orderNo}}</text>
-    <text class="order-status" style="{{getStatusColor(order.status)}}">{{getStatusName(order.status)}}</text>
+    <text class="order-status" style="{{order._statusColor}}">{{order._statusName}}</text>
   </view>
 
   <!-- 电动车订单详情 -->
@@ -41,13 +41,37 @@
         <text class="label">取消时间：</text>
         <text class="value">{{order.cancelTime}}</text>
       </view>
+      <view class="info-row" wx:if="{{order.completeTime}}">
+        <text class="label">完成时间：</text>
+        <text class="value">{{order.completeTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.cancelReason}}">
+        <text class="label">取消原因：</text>
+        <text class="value">{{order.cancelReason}}</text>
+      </view>
     </view>
 
     <view class="detail-section">
       <text class="section-title">价格信息</text>
       <view class="info-row">
-        <text class="label">回收预价：</text>
+        <text class="label">回收报价：</text>
         <text class="value">{{order.quotePrice || "待门店报价"}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.totalAmount > 0}}">
+        <text class="label">成交金额：</text>
+        <text class="value">¥{{order.totalAmount}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payAmount > 0}}">
+        <text class="label">打款金额：</text>
+        <text class="value">¥{{order.payAmount}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.isPaid == 1}}">
+        <text class="label">打款状态：</text>
+        <text class="value" style="color:#4CAF50;">已打款</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payTime}}">
+        <text class="label">打款时间：</text>
+        <text class="value">{{order.payTime}}</text>
       </view>
     </view>
 
@@ -98,6 +122,18 @@
         <text class="label">取消时间：</text>
         <text class="value">{{order.cancelTime}}</text>
       </view>
+      <view class="info-row" wx:if="{{order.recycleCategory}}">
+        <text class="label">回收类别：</text>
+        <text class="value">{{order.recycleCategory}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.completeTime}}">
+        <text class="label">完成时间：</text>
+        <text class="value">{{order.completeTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.cancelReason}}">
+        <text class="label">取消原因：</text>
+        <text class="value">{{order.cancelReason}}</text>
+      </view>
     </view>
 
     <view class="detail-section">
@@ -105,6 +141,22 @@
       <view class="info-row">
         <text class="label">回收报价：</text>
         <text class="value">{{order.quotePrice || "待报价"}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.totalAmount > 0}}">
+        <text class="label">成交金额：</text>
+        <text class="value">¥{{order.totalAmount}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payAmount > 0}}">
+        <text class="label">打款金额：</text>
+        <text class="value">¥{{order.payAmount}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.isPaid == 1}}">
+        <text class="label">打款状态：</text>
+        <text class="value" style="color:#4CAF50;">已打款</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payTime}}">
+        <text class="label">打款时间：</text>
+        <text class="value">{{order.payTime}}</text>
       </view>
     </view>
 

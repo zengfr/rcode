@@ -18,7 +18,7 @@ Page({
         status: "营业中",
         businessTime: "08:00-20:00",
         distance: "1.2",
-        address: "XX市XX区城东街道XX路100号",
+        address: "XX市XX区城东街道XX",
         phone: "13800138000",
         latitude: 30.5928,
         longitude: 114.3055
@@ -29,29 +29,18 @@ Page({
         status: "休息中",
         businessTime: "08:00-20:00",
         distance: "2.5",
-        address: "XX市XX区城西街道XX路200号",
+        address: "XX市XX区城西街道XX",
         phone: "13900139000",
         latitude: 30.5828,
         longitude: 114.2955
-      },
-      {
-        id: 3,
-        name: "爱玛电动车回收门店（城南店）",
-        status: "营业中",
-        businessTime: "08:00-21:00",
-        distance: "3.1",
-        address: "XX市XX区城南街道XX路300号",
-        phone: "13700137000",
-        latitude: 30.5728,
-        longitude: 114.3155
       }
     ];
   },
 
-  // 获取门店列表（优先走接口，失败时兜底使用模拟数据）
+  // 获取门店列表（优先走接口，失败时兜底使用模拟数据�?
   getStoreList() {
     const app = getApp();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + "/store/list",
       method: "GET",
       data: { status: "已通过" },
@@ -74,18 +63,18 @@ Page({
             filterStoreList: apiData
           });
         } else {
-          // 接口返回异常，使用模拟数据兜底
+          // 接口返回异常，使用模拟数据兜�?
           this.useMockData();
         }
       },
       fail: () => {
-        // 接口请求失败，使用模拟数据兜底
+        // 接口请求失败，使用模拟数据兜�?
         this.useMockData();
       }
     });
   },
 
-  // 兜底：使用模拟数据
+  // 兜底：使用模拟数�?
   useMockData() {
     const storeList = this.mockStoreData();
     this.setData({

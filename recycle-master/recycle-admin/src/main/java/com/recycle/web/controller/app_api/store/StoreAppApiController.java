@@ -9,6 +9,7 @@ import com.recycle.business.service.ITStoreService;
 import com.recycle.business.service.ITWxUserService;
 import com.recycle.common.core.controller.BaseController;
 import com.recycle.common.core.domain.AjaxResult;
+import com.recycle.common.enums.OrderStatus;
 import com.recycle.common.utils.AesUtils;
 import com.recycle.common.utils.DateUtils;
 import com.recycle.common.utils.StringUtils;
@@ -219,6 +220,34 @@ public class StoreAppApiController extends BaseController {
     }
 
     /**
+     * 门店确认接单（status 1→2），标记车辆为待上门状态
+     * 回收员端即可在门店列表中看到该车辆
+     */
+    @Operation(summary = "门店确认接单")
+    @PostMapping("/acceptOrder")
+    public AjaxResult acceptOrder(@RequestBody Map<String, Object> params) {
+        Long orderId = Long.valueOf(params.get("orderId").toString());
+        Long storeId = Long.valueOf(params.get("storeId").toString());
+
+        TOrderVehicle order = tOrderVehicleService.selectTOrderVehicleById(orderId);
+        if (order == null) {
+            return AjaxResult.error("订单不存在");
+        }
+        if (!storeId.equals(order.getStoreId())) {
+            return AjaxResult.error("该订单不属于当前门店");
+        }
+        if (order.getStatus() != 1L) {
+            return AjaxResult.error("仅待接单状态的订单可操作");
+        }
+
+        TOrderVehicle update = new TOrderVehicle();
+        update.setId(orderId);
+        update.setStatus(2L);
+        tOrderVehicleService.updateTOrderVehicle(update);
+        return AjaxResult.success("已接单，等待回收员上门");
+    }
+
+    /**
      * 店主取消订单（仅status=1待接单可取消）
      */
     @Operation(summary = "店主取消订单")
@@ -290,7 +319,7 @@ public class StoreAppApiController extends BaseController {
         if (!storeId.equals(order.getStoreId())) {
             return AjaxResult.error("该订单不属于当前门店");
         }
-        if (order.getStatus() != 3L) {
+        if (!OrderStatus.PENDING_CONFIRM.getCode().equals(order.getStatus())) {
             return AjaxResult.error("仅待确认价格状态的订单可操作");
         }
         if (dealPrice.compareTo(BigDecimal.ZERO) <= 0) {
@@ -299,7 +328,7 @@ public class StoreAppApiController extends BaseController {
 
         TOrderVehicle update = new TOrderVehicle();
         update.setId(orderId);
-        update.setStatus(4L);
+        update.setStatus(OrderStatus.DEALED.getCode());
         update.setTotalAmount(dealPrice);
         tOrderVehicleService.updateTOrderVehicle(update);
         return AjaxResult.success("已确认成交");
@@ -355,18 +384,9 @@ public class StoreAppApiController extends BaseController {
     }
 
     /**
-     * 状态映射
+     * 状态映射（委托给 OrderStatus 枚举）
      */
     private String getStatusKey(Long status) {
-        switch (status.intValue()) {
-            case 1: return "pendingReceive";
-            case 2: return "pendingVisit";
-            case 3: return "pendingConfirm";
-            case 4: return "dealed";
-            case 5: return "pendingPay";
-            case 6: return "completed";
-            case 7: return "cancelled";
-            default: return "unknown";
-        }
+        return OrderStatus.toStoreKey(status);
     }
 }

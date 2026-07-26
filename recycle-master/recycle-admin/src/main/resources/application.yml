@@ -10,6 +10,8 @@ recycle:
   demoEnabled: true
   # 文件路径 示例（ Windows配置D:/recycle/uploadPath，Linux配置 /home/recycle/uploadPath）
   profile: /home/recycle/uploadPath
+  # 小程序图片域名（用于拼接完整图片URL，必须为HTTPS）
+  domain: https://www.opspub.com
   # 获取ip地址开关
   addressEnabled: false
 

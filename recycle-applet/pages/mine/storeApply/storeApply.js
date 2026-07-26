@@ -60,7 +60,7 @@ Page({
     });
   },
 
-  // 上传图片（营业执照/身份证）
+  // 上传图片（营业执�?身份证）
   uploadImg(e) {
     const type = e.currentTarget.dataset.type;
     wx.chooseImage({
@@ -86,10 +86,10 @@ Page({
     });
   },
 
-  // 上传单个文件到服务器，返回 Promise
+  // 上传单个文件到服务器，返�?Promise
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
+      app.uploadFile({
         url: app.globalData.urlBase + "/upload/file",
         filePath: filePath,
         name: "file",
@@ -113,7 +113,7 @@ Page({
     const formData = e.detail.value;
     const { storeImgs, storeAddress, storeLatitude, storeLongitude, licenseImg, contactIdImgs } = this.data;
 
-    // 校验必填项
+    // 校验必填�?
     if (!formData.storeName) {
       wx.showToast({ title: "请输入门店名称", icon: "none" });
       return;
@@ -154,7 +154,7 @@ Page({
       return;
     }
 
-    wx.showLoading({ title: "提交中..." });
+    wx.showLoading({ title: "提交..." });
 
     // 上传所有图片，获取图片URL
     const uploadTasks = [];
@@ -167,7 +167,7 @@ Page({
     // 上传营业执照
     uploadTasks.push(this.uploadFileAsync(licenseImg));
 
-    // 上传联系人身份证正反面
+    // 上传联系人身份证正反�?
     uploadTasks.push(this.uploadFileAsync(contactIdImgs.front));
     uploadTasks.push(this.uploadFileAsync(contactIdImgs.back));
 
@@ -197,7 +197,7 @@ Page({
         };
 
         return new Promise((resolve, reject) => {
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + "/store/apply",
             method: "POST",
             data: requestData,

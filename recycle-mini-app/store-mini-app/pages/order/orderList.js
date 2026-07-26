@@ -5,7 +5,7 @@ Page({
     statusTabs: [
       { status: 1, name: '待接单', key: 'pendingReceive' },
       { status: 2, name: '待上门', key: 'pendingVisit' },
-      { status: 3, name: '待确认', key: 'pendingConfirm' },
+      { status: 3, name: '待确认价格', key: 'pendingConfirm' },
       { status: 4, name: '已成交', key: 'dealed' },
       { status: 5, name: '待打款', key: 'pendingPay' },
       { status: 6, name: '已完成', key: 'completed' },
@@ -26,7 +26,7 @@ Page({
     this.checkLoginAndLoad();
   },
 
-  // 检查登录状态并加载数据（未登录也允许浏览体验，使用示例数据）
+  // 检查登录状态并加载数据（未登录也允许浏览体验，使用示例数据�?
   checkLoginAndLoad() {
     const isLogin = app.isLogin();
     this.setData({ isLogin });
@@ -34,7 +34,7 @@ Page({
     if (isLogin && this.storeId) {
       this.loadOrders();
     } else {
-      // 未登录时加载示例数据供用户体验浏览
+      // 未登录时加载示例数据供用户体验浏�?
       this.setData({
         orderList: this.getMockOrders(),
         statusCounts: { pendingReceive: 3, pendingVisit: 2, pendingConfirm: 5, dealed: 4, pendingPay: 2, completed: 8, cancelled: 1 }
@@ -42,7 +42,7 @@ Page({
     }
   },
 
-  // 跳转登录页（体验浏览后自行选择登录）
+  // 跳转登录页（体验浏览后自行选择登录�?
   goLogin() {
     wx.navigateTo({ url: '/pages/login/login' });
   },
@@ -51,7 +51,7 @@ Page({
     app.loading();
     const that = this;
     console.log(app.globalData.urlBase);
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/storeApp/orderList',
       data: { storeId: this.storeId, status: this.data.activeStatus },
       method: 'GET',
@@ -60,8 +60,13 @@ Page({
         app.hideLoading();
         if (res.data.code === 0) {
           const data = res.data.data;
+          const list = (data.list || []).map(item => {
+            item._statusName = app.getStatusName(item.status);
+            item._statusColor = app.getStatusColor(item.status);
+            return item;
+          });
           that.setData({
-            orderList: data.list || [],
+            orderList: list,
             statusCounts: data.statusCounts || {}
           });
         } else {
@@ -83,10 +88,14 @@ Page({
       { id: 1, orderNo: 'V20260115001', frameNo: '1234567890ABCDEF', vehicleType: '五个电瓶（铅酸电池）', batteryType: '铅酸 20A', batteryCount: 5, status: 3, offerPrice: 350, createTime: '2026-01-15 10:00' },
       { id: 2, orderNo: 'V20260115002', frameNo: '0987654321FEDCBA', vehicleType: '六个电瓶（锂电池）', batteryType: '锂电池', batteryCount: 6, status: 1, createTime: '2026-01-15 11:00' },
       { id: 3, orderNo: 'V20260115003', frameNo: '1122334455667788', vehicleType: '四个电瓶（铅酸电池）', batteryType: '铅酸 12A', batteryCount: 4, status: 2, createTime: '2026-01-14 15:00' },
-      { id: 4, orderNo: 'V20260114004', frameNo: '8877665544332211', vehicleType: '磷酸铁锂三元锂 (48V，60V，72V)', batteryType: '锂电池', batteryCount: 2, status: 4, totalAmount: 380, createTime: '2026-01-13 09:00' },
+      { id: 4, orderNo: 'V20260114004', frameNo: '8877665544332211', vehicleType: '磷酸铁锂三元锂(48V/20V/2V)', batteryType: '锂电池', batteryCount: 2, status: 4, totalAmount: 380, createTime: '2026-01-13 09:00' },
       { id: 5, orderNo: 'V20260112005', frameNo: '5566778899001122', vehicleType: '三个电瓶（锂电池）', batteryType: '锂电池', batteryCount: 3, status: 6, totalAmount: 200, createTime: '2026-01-10 14:00' }
     ];
-    return allOrders.filter(o => o.status === this.data.activeStatus);
+    return allOrders.filter(o => o.status === this.data.activeStatus).map(item => {
+      item._statusName = app.getStatusName(item.status);
+      item._statusColor = app.getStatusColor(item.status);
+      return item;
+    });
   },
 
   changeStatus(e) {
@@ -123,7 +132,7 @@ Page({
       content: '确定要取消该订单吗？',
       success(res) {
         if (res.confirm) {
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + '/storeApp/cancelOrder',
             method: 'POST',
             data: { orderId, storeId: that.storeId, cancelReason: '店主取消' },

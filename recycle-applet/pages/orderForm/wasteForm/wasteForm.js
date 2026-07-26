@@ -39,7 +39,7 @@ Page({
   uploadWasteImg() {
     const { wasteImgs } = this.data;
     if (wasteImgs.length >= 3) {
-      wx.showToast({ title: "最多只能上传3张图片", icon: "none" });
+      wx.showToast({ title: "最多只能上3张图", icon: "none" });
       return;
     }
 
@@ -69,7 +69,7 @@ Page({
   // 上传单个图片到服务器
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
+      app.uploadFile({
         url: app.globalData.urlBase + "/upload/file",
         filePath: filePath,
         name: "file",
@@ -94,7 +94,7 @@ Page({
     const formData = e.detail.value;
     const { selectedWasteTypes, visitDate, visitTime, wasteImgs } = this.data;
 
-    // 校验必填项
+    // 校验必填�?
     if (selectedWasteTypes.length === 0) {
       wx.showToast({ title: "请选择废品类型", icon: "none" });
       return;
@@ -104,11 +104,11 @@ Page({
       return;
     }
     if (!visitTime) {
-      wx.showToast({ title: "请选择上门时间段", icon: "none" });
+      wx.showToast({ title: "请选择上门时间", icon: "none" });
       return;
     }
     if (wasteImgs.length === 0) {
-      wx.showToast({ title: "请上传废品照片", icon: "none" });
+      wx.showToast({ title: "请上传废品照", icon: "none" });
       return;
     }
 
@@ -119,25 +119,25 @@ Page({
       return;
     }
 
-    wx.showLoading({ title: "提交中..." });
+    wx.showLoading({ title: "提交..." });
 
-    // 先上传所有废品图片
+    // 先上传所有废品图�?
     const uploadTasks = wasteImgs.map((imgPath) => this.uploadFileAsync(imgPath));
 
     Promise.all(uploadTasks)
       .then((imgUrls) => {
-        // 组装订单数据提交到后端
+        // 组装订单数据提交到后�?
         const orderData = {
           userId: userInfo.id,
           orderType: 1,  // 1=废品
-          recycleType: selectedWasteTypes.join("、"),
-          recycleDesc: "数量: " + (formData.wasteNum || "未填写") + ", 备注: " + (formData.remark || "无"),
+          recycleType: selectedWasteTypes.join(","),
+          recycleDesc: "数量: " + (formData.wasteNum || "未填") + ", 备注: " + (formData.remark || ""),
           photosBefore: JSON.stringify(imgUrls),
           scheduledTime: visitDate + " " + visitTime,
-          status: 1  // 1=待接单
+          status: 1  // 1=待接�?
         };
 
-        wx.request({
+        app.request({
           url: app.globalData.urlBase + "/order/addRecycleOrder",
           method: "POST",
           header: { "content-type": "application/json" },

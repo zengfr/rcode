@@ -8,13 +8,13 @@ Page({
       "五个电瓶（铅酸电池）",
       "四个电瓶（铅酸电池）",
       "三个电瓶（铅酸电池）",
-      "六个电瓶（锂电池）",
-      "五个电瓶（锂电池）",
-      "四个电瓶（锂电池）",
-      "三个电瓶（锂电池）",
-      "磷酸铁锂三元锂 (48V，60V，72V)",
+      "六个电瓶（锂电电池）",
+      "五个电瓶（锂电电池）",
+      "四个电瓶（锂电电池）",
+      "三个电瓶（锂电电池）",
+      "磷酸铁锂三元锂(48V/10V/2V)",
       "14 寸电动自行车 (48V12A)",
-      "小鲨代驾电动自行车 (锂电池)",
+      "小鲨代驾电动自行车(锂电池)",
       "小公主电动自行车 (48V12A)"
     ],
     selectedCarType: "",
@@ -46,7 +46,7 @@ Page({
   },
 
   onShow() {
-    // 每次页面显示时重新读取签名（从签名页 navigateBack 返回后会触发）
+    // 每次页面显示时重新读取签名（从签名页 navigateBack 返回后会触发�?
     const signatureImg = wx.getStorageSync("signatureImg") || "";
     this.setData({ signatureImg });
   },
@@ -77,33 +77,23 @@ Page({
   // 上传图片
   uploadImg(e) {
     const type = e.currentTarget.dataset.type;
+    console.log('[electricForm] 选择图片类型:', type);
     wx.chooseImage({
       count: 1,
       sizeType: ["original", "compressed"],
       sourceType: ["album", "camera"],
       success: (res) => {
         const tempFilePath = res.tempFilePaths[0];
+        console.log('[electricForm] 选择图片成功 type=' + type + ', tempFilePath=' + tempFilePath);
         // 缓存图片
         const imgList = this.data.imgList;
         imgList[type] = tempFilePath;
         this.setData({
           imgList
         });
-
-        // 实际项目中上传到服务器
-        // wx.uploadFile({
-        //   url: "你的上传接口",
-        //   filePath: tempFilePath,
-        //   name: "file",
-        //   formData: { type: type },
-        //   success: (res) => {
-        //     const data = JSON.parse(res.data);
-        //     if (data.code === 0) {
-        //       imgList[type] = data.data.url;
-        //       this.setData({ imgList });
-        //     }
-        //   }
-        // });
+      },
+      fail: (err) => {
+        console.error('[electricForm] 选择图片失败 type=' + type, err);
       }
     });
   },
@@ -115,22 +105,45 @@ Page({
     });
   },
 
+  // 图片加载失败处理
+  onImgError(e) {
+    const type = e.currentTarget.dataset.type;
+    const errMsg = e.detail && e.detail.errMsg ? e.detail.errMsg : '未知错误';
+    console.error('[electricForm] 图片加载失败 type=' + type + ', errMsg=' + errMsg + ', src=' + (e.currentTarget.dataset.src || ''));
+  },
+
   // 上传单个图片到服务器
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
-        url: app.globalData.urlBase + "/upload/file",
+      const uploadUrl = app.globalData.urlBase + "/upload/file";
+      console.log('[electricForm] uploadFileAsync 开始上�? filePath=' + filePath + ', uploadUrl=' + uploadUrl);
+      app.uploadFile({
+        url: uploadUrl,
         filePath: filePath,
         name: "file",
         success: (res) => {
-          const data = JSON.parse(res.data);
-          if (data.code === 0) {
-            resolve(data.url || data.data);
-          } else {
-            reject(new Error(data.msg || "图片上传失败"));
+          console.log('[electricForm] uploadFileAsync 上传响应 statusCode=' + res.statusCode + ', data=' + res.data);
+          try {
+            const data = JSON.parse(res.data);
+            if (data.code === 0) {
+              let imgUrl = data.url || data.data;
+              console.log('[electricForm] uploadFileAsync 上传成功, 原始返回URL=' + imgUrl);
+              if (imgUrl && imgUrl.startsWith('http://')) {
+                imgUrl = imgUrl.replace('http://', 'https://');
+                console.log('[electricForm] uploadFileAsync HTTP→HTTPS转换后URL=' + imgUrl);
+              }
+              resolve(imgUrl);
+            } else {
+              console.error('[electricForm] uploadFileAsync 上传失败, code=' + data.code + ', msg=' + data.msg);
+              reject(new Error(data.msg || "图片上传失败"));
+            }
+          } catch (e) {
+            console.error('[electricForm] uploadFileAsync 解析响应异常', e, 'rawData=' + res.data);
+            reject(new Error('解析响应失败'));
           }
         },
         fail: (err) => {
+          console.error('[electricForm] uploadFileAsync 网络异常', err);
           reject(err);
         }
       });
@@ -142,7 +155,7 @@ Page({
     const formData = e.detail.value;
     const { selectedStore, selectedCarType, selectedBatteryType, imgList, signatureImg } = this.data;
 
-    // 校验必填项
+    // 校验必填�?
     if (!selectedStore.name) {
       wx.showToast({ title: "请选择门店", icon: "none" });
       return;
@@ -156,7 +169,7 @@ Page({
       return;
     }
     if (!formData.userName) {
-      wx.showToast({ title: "请输入用户姓名", icon: "none" });
+      wx.showToast({ title: "请输入用户名", icon: "none" });
       return;
     }
     if (!selectedBatteryType) {
@@ -164,11 +177,11 @@ Page({
       return;
     }
     if (!formData.batteryNum) {
-      wx.showToast({ title: "请输入电池数量", icon: "none" });
+      wx.showToast({ title: "请输入电池数", icon: "none" });
       return;
     }
     if (!imgList.front || !imgList.side || !imgList.frame || !imgList.battery) {
-      wx.showToast({ title: "请上传完整车辆照片", icon: "none" });
+      wx.showToast({ title: "请上传完整车辆照", icon: "none" });
       return;
     }
     if (!signatureImg) {
@@ -187,7 +200,7 @@ Page({
       return;
     }
 
-    wx.showLoading({ title: "提交中..." });
+    wx.showLoading({ title: "提交..." });
 
     // 上传所有图片（车辆正面、侧面、车架号、电池、补充照片、签名）
     const uploadTasks = [];
@@ -205,6 +218,7 @@ Page({
         // urls按上传顺序排列，最后一个是签名图片
         const signatureUrl = urls[urls.length - 1];
         const vehiclePhotoUrls = urls.slice(0, urls.length - 1);
+        console.log('[electricForm] 所有图片上传完成 vehiclePhotoUrls=', vehiclePhotoUrls, 'signatureUrl=', signatureUrl);
 
         const orderData = {
           userId: userInfo.id,
@@ -214,16 +228,17 @@ Page({
           batteryType: selectedBatteryType,
           batteryCount: Number(formData.batteryNum),
           vehiclePhotos: JSON.stringify(vehiclePhotoUrls),
-          status: 1  // 1=待报价
+          status: 1  // 1=待报�?
         };
 
-        wx.request({
+        app.request({
           url: app.globalData.urlBase + "/order/addOrderVehicle",
           method: "POST",
           header: { "content-type": "application/json" },
           data: orderData,
           success: (res) => {
             wx.hideLoading();
+            console.log('[electricForm] 订单提交响应:', res.data);
             if (res.data.code === 0) {
               wx.showToast({ title: "订单提交成功", icon: "success" });
               // 清除缓存
@@ -247,7 +262,7 @@ Page({
       })
       .catch((err) => {
         wx.hideLoading();
-        console.error("图片上传失败:", err);
+        console.error('[electricForm] 图片上传失败:', err.message || err);
         wx.showToast({ title: "图片上传失败，请重试", icon: "none" });
       });
   }

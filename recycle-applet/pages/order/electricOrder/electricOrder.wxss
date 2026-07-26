@@ -6,20 +6,28 @@
   min-height: 100vh;
 }
 
-/* 状态筛选 */
+/* 状态筛选（横向滚动，防止过多 tab 变形换行） */
 .order-filter {
-  display: flex;
-  justify-content: space-around;
+  width: 100%;
+  white-space: nowrap;
   background-color: #FFFFFF;
   border-radius: 10rpx;
-  padding: 10rpx 0;
   margin-bottom: 20rpx;
 }
 
+.filter-inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
 .filter-item {
-  padding: 10rpx 15rpx;
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  margin: 0 8rpx;
   border-radius: 20rpx;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .filter-item.active {

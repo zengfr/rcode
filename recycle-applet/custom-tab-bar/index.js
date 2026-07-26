@@ -22,7 +22,7 @@ Component({
         } else if(role === '回收员'){
           tabList = [
             {pagePath: "pages/index/index",text: "首页",iconPath: "images/tab/home.png",selectedIconPath: "images/tab/home1.png"},
-            {pagePath: "pages/order/electricOrder/electricOrder",text: "我的订单",iconPath: "images/tab/order.png",selectedIconPath:"images/tab/order1.png"},
+            {pagePath: "pages/order/orderCenter/orderCenter",text: "我的订单",iconPath: "images/tab/order.png",selectedIconPath:"images/tab/order1.png"},
             {pagePath: "pages/mine/mine",text: "我的",iconPath: "images/tab/mine.png",selectedIconPath: "images/tab/mine1.png"}
           ];
         } else if(role === '清运员'){
@@ -33,7 +33,7 @@ Component({
             tabList = [
                 {pagePath: "pages/index/index",text: "首页",iconPath: "images/tab/home.png",selectedIconPath: "images/tab/home1.png"},
                 {pagePath: "pages/store/store",text: "电动车门店",iconPath: "images/tab/store.png",selectedIconPath: "images/tab/store1.png"},
-                {pagePath: "pages/order/electricOrder/electricOrder",text: "我的订单",iconPath: "images/tab/order.png",selectedIconPath:"images/tab/order1.png"},
+                {pagePath: "pages/order/orderCenter/orderCenter",text: "我的订单",iconPath: "images/tab/order.png",selectedIconPath:"images/tab/order1.png"},
                 {pagePath: "pages/mine/mine",text: "我的",iconPath: "images/tab/mine.png",selectedIconPath: "images/tab/mine1.png"}
               ];
         }

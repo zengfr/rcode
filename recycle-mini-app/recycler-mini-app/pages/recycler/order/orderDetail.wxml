@@ -1,13 +1,13 @@
-<!-- 订单详情 -->
 <view class="page-container">
   <block wx:if="{{!loading}}">
+    <view class="order-type-title">{{orderType === 'vehicle' ? '电动车回收单' : '废品回收单'}}</view>
+
     <view class="status-bar">
-      <view class="status-badge" style="background-color: {{orderType === 'vehicle' ? (order.status === 1 ? '#FF9800' : order.status === 2 ? '#2196F3' : order.status === 3 ? '#9C27B0' : order.status === 4 ? '#4CAF50' : order.status === 5 ? '#2196F3' : order.status === 6 ? '#1B5E20' : '#9E9E9E') : (order.status === 1 ? '#FF9800' : order.status === 2 ? '#2196F3' : order.status === 3 ? '#1B5E20' : '#9E9E9E')}};">
-        {{orderType === 'vehicle' ? (order.status === 1 ? '待接单' : order.status === 2 ? '待上门' : order.status === 3 ? '待确认价格' : order.status === 4 ? '已成交' : order.status === 5 ? '待打款' : order.status === 6 ? '已完成' : '已取消') : (order.status === 1 ? '待接单' : order.status === 2 ? '待上门' : order.status === 3 ? '已完成' : '已取消')}}
+      <view class="status-badge" style="background-color: {{order._statusColor}};">
+        {{order._statusName}}
       </view>
     </view>
-
-    <view class="order-type-title">{{orderType === 'vehicle' ? '电动车回收单' : '废品回收单'}}</view>
+    <view wx:if="{{!order._statusName}}" style="text-align:center;padding:10rpx;font-size:14px;color:#999;">订单状态加载中...</view>
 
     <view class="card info-card">
       <view class="card-header">
@@ -58,10 +58,18 @@
             <view class="value">{{order.recycleDesc}}</view>
           </view>
         </block>
+        <view class="info-row" wx:if="{{order.isPaid == 1}}">
+          <view class="label">打款状态</view>
+          <view class="value"><text style="color:#4CAF50;">已打款</text></view>
+        </view>
+        <view class="info-row" wx:if="{{order.isPaid == 0 && order.status == 3}}">
+          <view class="label">打款状态</view>
+          <view class="value"><text style="color:#FF9800;">未打款</text></view>
+        </view>
       </view>
     </view>
 
-    <view class="card" wx:if="{{order.totalAmount || order.offerPrice || order.payAmount}}">
+    <view class="card" wx:if="{{order.totalAmount || order.offerPrice || order.payAmount || order.recyclerCommission}}">
       <view class="card-header">
         <view class="title">金额信息</view>
       </view>
@@ -94,6 +102,18 @@
           <view class="label">创建时间</view>
           <view class="value">{{order.createTime || '-'}}</view>
         </view>
+        <view class="info-row" wx:if="{{order.scheduledTime}}">
+          <view class="label">预约上门</view>
+          <view class="value">{{order.scheduledTime}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.actualTime}}">
+          <view class="label">实际上门</view>
+          <view class="value">{{order.actualTime}}</view>
+        </view>
+        <view class="info-row" wx:if="{{order.payTime}}">
+          <view class="label">打款时间</view>
+          <view class="value">{{order.payTime}}</view>
+        </view>
         <view class="info-row" wx:if="{{order.completeTime}}">
           <view class="label">完成时间</view>
           <view class="value">{{order.completeTime}}</view>
@@ -114,6 +134,23 @@
       </view>
     </view>
 
+    <!-- 废品订单操作按钮 -->
+    <block wx:if="{{orderType === 'waste'}}">
+      <view class="action-section" wx:if="{{order.status === 2}}">
+        <button class="btn-outline" bindtap="showCancelModal">取消订单</button>
+        <button class="submit-btn" bindtap="showCompleteForm" style="width: auto; flex: 1; margin-left: 20rpx;">回 收 完 成</button>
+      </view>
+      <view class="complete-tip" wx:if="{{order.status === 3}}">
+        <view class="card" style="text-align: center;">
+          <view style="font-size: 40rpx; margin-bottom: 15rpx;">✅</view>
+          <view style="font-size: 16px; color: #1B5E20;">订单已完成</view>
+          <view style="font-size: 14px; color: #999999; margin-top: 10rpx;" wx:if="{{order.completeTime}}">完成时间：{{order.completeTime}}</view>
+          <view style="font-size: 14px; color: #FF6700; margin-top: 6rpx;" wx:if="{{order.payAmount && order.payAmount > 0}}">打款金额：¥{{order.payAmount}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 电动车订单操作按钮 -->
     <view class="card" wx:if="{{orderType === 'vehicle' && storePhone}}">
       <view class="card-header">
         <view class="title">联系门店</view>
@@ -122,5 +159,55 @@
         <button class="btn-primary" bindtap="callStore">📞 拨打门店电话</button>
       </view>
     </view>
+    <view class="card" wx:if="{{orderType === 'vehicle' && order.status && order.status < 6}}">
+      <view class="card-body">
+        <button class="btn-danger" bindtap="cancelVehicleOrder">取消订单</button>
+      </view>
+    </view>
   </block>
+
+  <!-- 取消弹窗 -->
+  <view class="modal-mask" wx:if="{{isCancelling}}" bindtap="hideCancelModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">取消订单</view>
+      <view class="form-item">
+        <view class="label"><text class="required">*</text>取消原因</view>
+        <textarea class="textarea" bindinput="onCancelReasonInput" value="{{cancelReason}}" placeholder="请填写取消原因，供平台核实" maxlength="200"></textarea>
+      </view>
+      <view class="modal-btns">
+        <button class="btn-outline" bindtap="hideCancelModal">返回</button>
+        <button class="submit-btn" bindtap="confirmCancel" style="width: auto; flex: 1; margin-left: 20rpx;">确认取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完成回收弹窗 -->
+  <view class="modal-mask" wx:if="{{isCompleting}}" bindtap="hideCompleteForm">
+    <view class="modal-content large" catchtap="">
+      <view class="modal-title">完成回收</view>
+      <view class="form-item">
+        <view class="label"><text class="required">*</text>回收价格(元)</view>
+        <input class="input" type="digit" bindinput="onPriceInput" value="{{offerPrice}}" placeholder="请输入回收价格" />
+      </view>
+      <view class="form-item">
+        <view class="label"><text class="required">*</text>打款金额(元)</view>
+        <input class="input" type="digit" bindinput="onPayAmountInput" value="{{payAmount}}" placeholder="请输入实际打款金额" />
+      </view>
+      <view class="form-item">
+        <view class="label"><text class="required">*</text>打款凭证</view>
+        <view class="upload-list">
+          <view class="upload-item">
+            <view class="upload-btn" bindtap="uploadVoucher">
+              <image wx:if="{{payVoucher}}" src="{{payVoucher}}" class="upload-img" mode="aspectFill"></image>
+              <text wx:else style="font-size: 30rpx; color: #CCCCCC;">+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="btn-outline" bindtap="hideCompleteForm">取消</button>
+        <button class="submit-btn" bindtap="submitComplete" style="width: auto; flex: 1; margin-left: 20rpx;">提交</button>
+      </view>
+    </view>
+  </view>
 </view>

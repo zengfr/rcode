@@ -7,6 +7,7 @@
     <view class="user-base" bindtap="editUserInfo">
       <text class="nickname">{{userInfo.nickname || "未设置昵称"}}</text>
       <text class="user-id">手机号：{{userInfo.phone || "未绑定"}}</text>
+      <text class="user-id">用户ID：{{userInfo.id}}</text>
     </view>
   </view>
 

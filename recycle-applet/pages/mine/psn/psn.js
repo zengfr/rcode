@@ -31,7 +31,7 @@ Page({
   onChooseAvatar(e) {
     var detail = e.detail.avatarUrl ;
     var that = this.data;
-    wx.uploadFile({
+    app.uploadFile({
       url: app.globalData.urlBase+"/upload/avatar",
       filePath: detail,
       name: 'file',
@@ -45,9 +45,9 @@ Page({
     })
   },
 
-  //获取手机号
+  //获取手机�?
   getPhoneNumber(e) {
-    wx.request({
+    app.request({
       url: app.globalData.urlBase+"/user/getPhoneNumber",
       data: {"code":  e.detail.code},
       success: (res3) =>  {
@@ -75,7 +75,7 @@ Page({
       "phone": that.phoneNum
     };
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + "/user/updateWxUser",
       data: params,
       method: 'POST',
@@ -93,7 +93,7 @@ Page({
         }
       },
       fail: fail => {
-        app.errorTip("提交失败！");
+        app.errorTip("提交失败");
       }
     })
   },
@@ -138,14 +138,14 @@ Page({
   },
 
   /**
-   * 页面上拉触底事件的处理函数
+   * 页面上拉触底事件的处理函�?
    */
   onReachBottom() {
 
   },
 
   /**
-   * 用户点击右上角分享
+   * 用户点击右上角分�?
    */
   onShareAppMessage() {
 

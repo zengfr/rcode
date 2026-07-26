@@ -3,6 +3,7 @@ const app = getApp();
 Page({
   data: {
     transportStaffId: null,
+    userId: null,
     staffInfo: {},
     isOnline: 0,
     businessData: {},
@@ -26,6 +27,7 @@ Page({
       this.setData({
         staffInfo: roleInfo,
         transportStaffId: roleInfo.id,
+        userId: roleInfo.userId,
         isOnline: roleInfo.isOnline || 0
       });
       this.loadBusinessData(roleInfo.id);
@@ -36,7 +38,7 @@ Page({
 
   loadBusinessData(id) {
     const apiPrefix = app.getApiPrefix();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/transportData/' + id,
       method: 'GET',
       success: (res) => {
@@ -58,7 +60,7 @@ Page({
     const newStatus = this.data.isOnline === 1 ? 0 : 1;
     app.loading();
     const apiPrefix = app.getApiPrefix();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/updateOnlineStatus',
       data: { transportStaffId: id, isOnline: newStatus },
       method: 'POST',
@@ -79,11 +81,11 @@ Page({
     wx.stopPullDownRefresh();
   },
 
-  // 退出登录
+  // 退出登�?
   logout() {
     wx.showModal({
       title: '提示',
-      content: '确定要退出登录吗？',
+      content: '确定要退出登录吗',
       success: (res) => {
         if (res.confirm) {
           app.switchRole();

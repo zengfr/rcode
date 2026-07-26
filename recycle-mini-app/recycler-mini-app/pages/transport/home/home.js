@@ -20,7 +20,7 @@ Page({
     this.loadTaskList();
   },
 
-  // Tab 状态映射
+  // Tab 状态映�?
   getStatusMap() {
     return { pending: 1, progress: 2, completed: 3 };
   },
@@ -33,7 +33,7 @@ Page({
     this.loadTaskList();
   },
 
-  // 获取测试兜底数据（按当前tab返回不同数据）
+  // 获取测试兜底数据（按当前tab返回不同数据
   getTestTaskList() {
     const testData = {
       pending: [
@@ -95,7 +95,7 @@ Page({
 
     const apiPrefix = app.getApiPrefix();
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + apiPrefix + '/transportTaskList',
       data: {
         transportStaffId: transportStaffId,
@@ -122,7 +122,7 @@ Page({
             });
           }
         } else {
-          // 接口返回错误，使用测试数据兜底
+          // 接口返回错误，使用测试数据
           this.setData({
             taskList: this.getTestTaskList(),
             hasMore: false,
@@ -131,7 +131,7 @@ Page({
         }
       },
       fail: () => {
-        // 接口请求失败，使用测试数据兜底
+        // 接口请求失败，使用测试数据兜
         this.setData({
           taskList: this.getTestTaskList(),
           hasMore: false,
@@ -151,7 +151,7 @@ Page({
         if (modalRes.confirm) {
           const apiPrefix = app.getApiPrefix();
           app.loading();
-          wx.request({
+          app.request({
             url: app.globalData.urlBase + apiPrefix + '/acceptTask',
             data: {
               taskId: taskId,
@@ -197,7 +197,7 @@ Page({
       success: (res) => {
         app.globalData.latitude = res.latitude;
         app.globalData.longitude = res.longitude;
-        wx.request({
+        app.request({
           url: 'https://apis.map.qq.com/ws/geocoder/v1/',
           data: {
             location: `${res.latitude},${res.longitude}`,

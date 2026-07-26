@@ -39,7 +39,7 @@ Page({
   uploadCarImg() {
     const { carImgs } = this.data;
     if (carImgs.length >= 4) {
-      wx.showToast({ title: "最多只能上传4张图片", icon: "none" });
+      wx.showToast({ title: "最多只能上3张图", icon: "none" });
       return;
     }
 
@@ -69,7 +69,7 @@ Page({
   // 上传单个图片到服务器
   uploadFileAsync(filePath) {
     return new Promise((resolve, reject) => {
-      wx.uploadFile({
+      app.uploadFile({
         url: app.globalData.urlBase + "/upload/file",
         filePath: filePath,
         name: "file",
@@ -93,13 +93,13 @@ Page({
     const formData = e.detail.value;
     const { selectedCarType, selectedCarStatus, registerDate, carImgs } = this.data;
 
-    // 校验必填项
+    // 校验必填�?
     if (!selectedCarType) {
       wx.showToast({ title: "请选择车辆类型", icon: "none" });
       return;
     }
     if (!formData.carNo) {
-      wx.showToast({ title: "请输入车牌号码", icon: "none" });
+      wx.showToast({ title: "请输入车牌号", icon: "none" });
       return;
     }
     if (!formData.carModel) {
@@ -126,23 +126,23 @@ Page({
       return;
     }
 
-    wx.showLoading({ title: "提交中..." });
+    wx.showLoading({ title: "提交..." });
 
-    // 先上传所有车辆图片
+    // 先上传所有车辆图�?
     const uploadTasks = carImgs.map((imgPath) => this.uploadFileAsync(imgPath));
 
     Promise.all(uploadTasks)
       .then((imgUrls) => {
         const orderData = {
           userId: userInfo.id,
-          orderType: 3,  // 3=报废机动车
+          orderType: 3,  // 3=报废机动�?
           recycleType: selectedCarType,
-          recycleDesc: "车牌号: " + formData.carNo + ", 品牌型号: " + formData.carModel + ", 登记日期: " + registerDate + ", 车辆状况: " + selectedCarStatus + ", 备注: " + (formData.remark || "无"),
+          recycleDesc: "车牌号" + formData.carNo + ", 品牌型号: " + formData.carModel + ", 登记日期: " + registerDate + ", 车辆状况: " + selectedCarStatus + ", 备注: " + (formData.remark || ""),
           photosBefore: JSON.stringify(imgUrls),
-          status: 1  // 1=待接单
+          status: 1  // 1=待接�?
         };
 
-        wx.request({
+        app.request({
           url: app.globalData.urlBase + "/order/addRecycleOrder",
           method: "POST",
           header: { "content-type": "application/json" },
@@ -150,7 +150,7 @@ Page({
           success: (res) => {
             wx.hideLoading();
             if (res.data.code === 0) {
-              wx.showToast({ title: "报废机动车回收订单提交成功", icon: "success" });
+              wx.showToast({ title: "报废机动车回收订单提交成交", icon: "success" });
               setTimeout(() => {
                 wx.navigateTo({
                   url: "/pages/order/otherOrder/otherOrder"

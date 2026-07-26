@@ -1,0 +1,87 @@
+.order-center-container {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 30rpx;
+  background-color: #F5F5F5;
+}
+
+/* 顶部说明 */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30rpx;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #999999;
+  margin-top: 10rpx;
+}
+
+/* 订单分类入口 */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.category-item:active {
+  background-color: #FAFAFA;
+}
+
+.category-icon-wrap {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  background-color: #E8F5E9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.category-icon {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.category-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.category-desc {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.category-arrow {
+  font-size: 24px;
+  color: #CCCCCC;
+  margin-left: 10rpx;
+}

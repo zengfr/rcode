@@ -7,6 +7,7 @@ import com.recycle.common.core.controller.BaseController;
 import com.recycle.common.core.domain.AjaxResult;
 import com.recycle.common.core.page.TableDataInfo;
 import com.recycle.common.enums.BusinessType;
+import com.recycle.common.utils.DateUtils;
 import com.recycle.common.utils.poi.ExcelUtil;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,6 +88,32 @@ public class TOrderVehicleController extends BaseController
     public AjaxResult editSave(TOrderVehicle tOrderVehicle)
     {
         return toAjax(tOrderVehicleService.updateTOrderVehicle(tOrderVehicle));
+    }
+
+    /**
+     * 平台确认打款（status 5→6）
+     */
+    @RequiresPermissions("business:orderVehicle:pay")
+    @Log(title = "电动车订单", businessType = BusinessType.UPDATE)
+    @PostMapping("/confirmPay")
+    @ResponseBody
+    public AjaxResult confirmPay(Long id)
+    {
+        TOrderVehicle order = tOrderVehicleService.selectTOrderVehicleById(id);
+        if (order == null) {
+            return AjaxResult.error("订单不存在");
+        }
+        if (order.getStatus() != 5L) {
+            return AjaxResult.error("仅待打款状态的订单可操作");
+        }
+
+        TOrderVehicle update = new TOrderVehicle();
+        update.setId(id);
+        update.setStatus(6L);
+        update.setIsPaid(1L);
+        update.setPayTime(DateUtils.getNowDate());
+        update.setCompleteTime(DateUtils.getNowDate());
+        return toAjax(tOrderVehicleService.updateTOrderVehicle(update));
     }
 
     /**

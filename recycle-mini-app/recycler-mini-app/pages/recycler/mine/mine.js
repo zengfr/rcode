@@ -11,7 +11,7 @@ Page({
   },
 
   onLoad() {
-    // 优先从 globalData 读取（登录时已写入）
+    // 优先globalData 读取（登录时已写入）
     const roleInfo = app.globalData.roleInfo;
     if (roleInfo && app.globalData.roleType === 'recycler') {
       this.setData({
@@ -21,7 +21,7 @@ Page({
         isOnline: roleInfo.isOnline || 0
       });
     } else {
-      // 兼容旧缓存
+      // 兼容旧缓
       const cached = wx.getStorageSync('recyclerInfo');
       if (cached) {
         this.setData({
@@ -66,7 +66,7 @@ Page({
     this.setData({ userId: userId });
 
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/recyclerApp/recyclerInfo/' + userId,
       method: 'GET',
       success: (res) => {
@@ -101,7 +101,7 @@ Page({
   },
 
   loadBusinessData(recyclerId) {
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/recyclerApp/recyclerData/' + recyclerId,
       method: 'GET',
       success: (res) => {
@@ -121,7 +121,7 @@ Page({
 
     const newStatus = this.data.isOnline === 1 ? 0 : 1;
     app.loading();
-    wx.request({
+    app.request({
       url: app.globalData.urlBase + '/recyclerApp/updateOnlineStatus',
       data: { recyclerId: recyclerId, isOnline: newStatus },
       method: 'POST',
@@ -156,11 +156,11 @@ Page({
     wx.stopPullDownRefresh();
   },
 
-  // 退出登录
+  // 退出登�?
   logout() {
     wx.showModal({
       title: '提示',
-      content: '确定要退出登录吗？',
+      content: '确定要退出登录吗',
       success: (res) => {
         if (res.confirm) {
           app.switchRole();

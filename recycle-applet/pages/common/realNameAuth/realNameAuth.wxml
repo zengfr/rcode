@@ -1,5 +1,25 @@
 <view class="form-container">
-  <form bindsubmit="submitRealName">
+  <!-- 已认证查看模式 -->
+  <view wx:if="{{mode === 'view'}}">
+    <view class="tips-box" style="background-color: #E8F5E9; padding: 15rpx; border-radius: 8rpx; margin-bottom: 30rpx;">
+      <text style="font-size: 13px; color: #2E7D32;">已完成实名认证</text>
+    </view>
+    <view class="form-item">
+      <text class="label">真实姓名</text>
+      <input class="input" value="{{realName}}" disabled></input>
+    </view>
+    <view class="form-item">
+      <text class="label">身份证号码</text>
+      <input class="input" value="{{idCardNo}}" disabled></input>
+    </view>
+    <view class="form-item">
+      <text class="label">认证状态</text>
+      <text class="input" style="line-height: 44px; color: #2E7D32;">已认证</text>
+    </view>
+  </view>
+
+  <!-- 认证表单模式 -->
+  <form wx:else bindsubmit="submitRealName">
     <!-- 真实姓名 -->
     <view class="form-item">
       <text class="required">*</text>
